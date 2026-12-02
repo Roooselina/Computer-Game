@@ -33,6 +33,11 @@ namespace EW
         string hint = "";
         public string SuggestText { get; private set; } = "";
 
+        internal void PushSkillWindow(float offset)
+        {
+            if (skillRt != null) skillRt.anchoredPosition = new Vector2(-8f + offset, 8f);
+        }
+
         public Hud(Transform parent, UIRoot owner)
         {
             ui = owner;
@@ -102,6 +107,7 @@ namespace EW
                 sl.name.rectTransform.anchorMin = new Vector2(0, 1); sl.name.rectTransform.anchorMax = new Vector2(1, 1);
                 sl.name.rectTransform.offsetMin = new Vector2(-6, 1); sl.name.rectTransform.offsetMax = new Vector2(6, 12);
                 sl.name.horizontalOverflow = HorizontalWrapMode.Overflow;
+                sl.name.gameObject.SetActive(false);   // 2026-11-26 플레이 메모 A4: 기술 이름은 보이지 않는다. 키 글자 칩만 남긴다
                 for (int c = 0; c < 3; c++)
                 {
                     var pr = UIKit.Rect("Cost" + c, sl.rt, new Vector2(1, 0), new Vector2(1, 0), Vector2.zero, Vector2.zero);
@@ -147,9 +153,11 @@ namespace EW
             targetRt.gameObject.SetActive(false);
 
             // ---- 상황 안내 (짧게)
-            hintRt = UIKit.Rect("Hint", root, new Vector2(0, 0), new Vector2(0, 0), Vector2.zero, Vector2.zero);
-            UIKit.Place(hintRt, new Vector2(0, 0), new Vector2(0, 0), new Vector2(8, 8), new Vector2(330, 16));
-            hintText = UIKit.Label(hintRt, "T", "", 10, TextAnchor.LowerLeft, UIKit.Dim);
+            // 2026-11-26 플레이 메모 1-C: 목표와 상황 안내는 화면 위 가운데에 잘 보이게 (예전: 왼쪽 아래 흐린 글씨, 머리 위 말풍선)
+            hintRt = UIKit.Rect("Goal", root, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, Vector2.zero);
+            UIKit.Place(hintRt, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(380, 20));
+            UIKit.Panel(hintRt, "Bg", new Color(0.05f, 0.07f, 0.12f, 0.82f), true);
+            hintText = UIKit.Label(hintRt, "T", "", 12, TextAnchor.MiddleCenter, UIKit.Accent);
         }
 
         RectTransform bossRoot; Image bossFill, bossTrail; Text bossName;
@@ -189,21 +197,6 @@ namespace EW
             bossName.text = "베넬   ·   " + (ratio <= 0.45f ? "불안정한 혼합" : "화학 개조체") + "                         " + b.Hp + " / " + ActionTuning.I.venelle.hp;
         }
 
-        Text reviewTag;
-        /// <summary>검수 모드 표시 (작게, 오른쪽 위 경보 아래).</summary>
-        void UpdateReviewTag()
-        {
-            if (reviewTag == null)
-            {
-                reviewTag = UIKit.Label(ui.Root, "ReviewTag", "", 9, TextAnchor.UpperRight, new Color(1f, 0.8f, 0.4f));
-                UIKit.Place(reviewTag.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-8, -26), new Vector2(300, 12));
-                reviewTag.raycastTarget = false;
-            }
-            bool on = ReviewMode.Active;
-            reviewTag.gameObject.SetActive(on);
-            if (on) reviewTag.text = "검수 모드 · " + ReviewMode.Destination;
-        }
-
         RectTransform MakeBracket(string name, Image[] cs, out Text key, Color c)
         {
             var rt = UIKit.Rect(name, ui.worldLayer, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
@@ -235,6 +228,11 @@ namespace EW
         }
 
         public void SetHint(string s) { hint = s ?? ""; }
+        public string Hint => hint;
+        /// <summary>현재 목표 (화면 위 가운데). 상황 안내(SetHint)가 있으면 그쪽을 먼저 보인다.</summary>
+        public void SetGoal(string s) { goal = s ?? ""; }
+        public string Goal => goal;
+        string goal = "";
         public void Pulse() { }
 
         /// <summary>호환용: 상태 갱신은 Tick 에서 매 프레임 한다.</summary>
@@ -249,7 +247,6 @@ namespace EW
         public void Tick()
         {
             UpdateBossBar();
-            UpdateReviewTag();
             var g = Game.I;
             if (!visible || g == null || g.State == null) { HideMarks(); return; }
             var s = g.State; var lu = s.D.lu;
@@ -317,10 +314,10 @@ namespace EW
             bool blink = (Time.unscaledTime * 4f % 1f) < 0.6f;
             switch (worst)
             {
-                case SensorState.Alert: det = "! 발견됨 — 시야를 끊어!"; dc = new Color(1f, 0.45f, 0.4f); break;
-                case SensorState.Searching: det = "?? 수색 중"; dc = new Color(1f, 0.75f, 0.35f); break;
-                case SensorState.Checking: det = "? 확인하러 온다"; dc = new Color(1f, 0.8f, 0.35f); break;
-                case SensorState.Suspicious: det = "? 의심"; dc = new Color(1f, 0.92f, 0.5f); break;
+                case SensorState.Alert: det = "! 발견됨 !"; dc = new Color(1f, 0.45f, 0.4f); break;
+                case SensorState.Searching: det = "- 수색 중 -"; dc = new Color(1f, 0.75f, 0.35f); break;
+                case SensorState.Checking: det = " ? 확인 중 ?"; dc = new Color(1f, 0.8f, 0.35f); break;
+                case SensorState.Suspicious: det = "의심"; dc = new Color(1f, 0.92f, 0.5f); break;
             }
             if (Time.time - Sensors.LastCallTime < 2.5f && worst != SensorState.Idle) { det = Sensors.LastCallText; dc = new Color(1f, 0.45f, 0.4f); }
             bool hidden = g.Player != null && (g.Player.HiddenInCover || (g.Player.Crouching && Cover.Near(g.Player.transform.position) != null && NearSensor(g.Player.transform.position) && !AnySees()));
@@ -335,10 +332,20 @@ namespace EW
             if (alarm) alarmText.text = blink ? "▲ 경보" : "△ 경보";
 
             // 상황 안내
-            dashText.text = g.CurrentMapId == "P03" ? "" : GameInput.Label(Act.Dodge) + " · 대시";
-            string h = hint;
+            dashText.text = "";   // 2026-11-26 플레이 메모 1-C: 조작 키 글자는 화면에 쓰지 않는다
+            string h = !string.IsNullOrEmpty(hint) ? hint : goal;
             hintText.text = h;
-            hintRt.gameObject.SetActive(!string.IsNullOrEmpty(h));
+            bool on = !string.IsNullOrEmpty(h);
+            hintRt.gameObject.SetActive(on);
+            if (on)
+            {
+                hintRt.sizeDelta = new Vector2(Mathf.Clamp(hintText.preferredWidth + 24, 120, 600), 20);
+                // 감지 표시와 보스 체력바(둘 다 위 가운데)와 겹치지 않게 그 아래로
+                float y = -8;
+                if (detectRt.gameObject.activeSelf) y = -28;
+                if (bossRoot != null && bossRoot.gameObject.activeSelf) y = -64;
+                hintRt.anchoredPosition = new Vector2(0, y);
+            }
 
             UpdateMarks(g);
         }
@@ -355,8 +362,8 @@ namespace EW
                 for (int i = 0; i < 4; i++)
                 {
                     var s = sk.SlotSkill(i); if (s == null) continue;
-                    if (s.kind == "targeted" && sk.SuggestJam != null) { a = sk.SuggestJam; ka = GameInput.Label(GameInput.SkillAct(i)) + " " + (s.shortName ?? s.name); }
-                    if (s.kind == "source" && sk.SuggestPullTarget != null) { b = sk.SuggestPullTarget; kb = GameInput.Label(GameInput.SkillAct(i)) + " " + (s.shortName ?? s.name); }
+                    if (s.kind == "targeted" && sk.SuggestJam != null) { a = sk.SuggestJam; ka = GameInput.Label(GameInput.SkillAct(i)); }   // 플레이 메모 A4: 키 이름만
+                    if (s.kind == "source" && sk.SuggestPullTarget != null) { b = sk.SuggestPullTarget; kb = GameInput.Label(GameInput.SkillAct(i)); }
                 }
                 if (a != null && a == b) { ka = ka + " / " + kb; b = null; }
             }

@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace EW
 {
     /// <summary>
-    /// Esc → '검수 도구'. 목적지를 보고 고른다 (Esc 를 누를 때마다 다음 맵으로 보내지 않는다).
+    /// Esc 두 번으로 일시정지 목록에 검수 도구를 표시한다. 검수 메뉴에서 이동할 목적지를 고른다.
     /// 고른 이동은 일시정지 메뉴를 닫은 뒤 ReviewMode 가 정리 후 실행한다.
     /// </summary>
     public static class ReviewMenu
@@ -59,6 +59,7 @@ namespace EW
         static IEnumerator Pick(Game g, string name, IList<string> items, IList<bool> en, float width, System.Action<int> result)
         {
             var menu = new MenuList(g.UI.Root, name, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -10), width, 15, 10);
+            menu.MaxVisible = 16;   // 2026-11-26 플레이 메모 C2: 화면 안에 16줄, 넘치면 선택 줄을 따라 스크롤 (스크롤바, 위치/전체)
             menu.SetItems(items, en);
             yield return null;
             int r;

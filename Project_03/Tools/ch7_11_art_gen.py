@@ -7,7 +7,7 @@ ch4_6_art_gen.py 와 같은 규칙: 기존 임시 그림 함수(placeholder_gen.
 - 사람 크기 인물 48x64 프레임, 하단 중앙 피벗, 32 PPU.
 - 괴물 토끼 라비엘 80x96, 아우렐리우스 64x96 (EWArtSpecs 의 접두어 규칙과 일치).
 - 소품은 Assets/Game/Art/Placeholder/Scene/U_*.png (개별 스프라이트, 통짜 배경 아님).
-- 최종 아트가 아니다. 최종 그림 목록: Docs/ART_REQUESTS.md §0.000.
+- 최종 아트가 아니다.
 
 실행: python Tools/ch7_11_art_gen.py   (Pillow 필요)
 """

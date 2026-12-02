@@ -19,7 +19,10 @@ namespace EW
         Material signalMaterial;
         public void SetSignalDistortion(float amount) { if(signalMaterial!=null)signalMaterial.SetFloat("_Amount",amount*Mathf.Lerp(0.35f,1,GameSettings.Flash)); }
         RectTransform imgRt;
-        Camera clearCam;
+        Camera worldCamera;
+        RenderTexture previousTarget;
+        bool previousOrthographic;
+        float previousSize;
         public Rect DisplayRect { get; private set; }
         /// <summary>화면 확대 배율 (창이 640×360 이상이면 정수).</summary>
         public float Scale { get; private set; } = 1f;
@@ -59,22 +62,48 @@ namespace EW
             cam.backgroundColor = Color.black;
             cam.cullingMask = 0;
             cam.depth = -100;
-            clearCam = cam;
             Fit();
         }
 
         public void Attach(Camera worldCam)
         {
+            if (worldCam == null || rt == null || worldCamera == worldCam) return;
+            Detach();
+            worldCamera = worldCam;
+            previousTarget = worldCam.targetTexture;
+            previousOrthographic = worldCam.orthographic;
+            previousSize = worldCam.orthographicSize;
             worldCam.orthographic = true;
             worldCam.orthographicSize = OrthoSize;
             worldCam.targetTexture = rt;
         }
 
+        void Detach()
+        {
+            if (worldCamera != null && worldCamera.targetTexture == rt)
+            {
+                worldCamera.targetTexture = previousTarget;
+                worldCamera.orthographic = previousOrthographic;
+                worldCamera.orthographicSize = previousSize;
+            }
+            worldCamera = null;
+            previousTarget = null;
+        }
+
         void Update() { Fit(); }
-        void OnDestroy() { if(rt!=null){
-            foreach(var camera in Object.FindObjectsByType<Camera>(FindObjectsInactive.Include)) if(camera.targetTexture==rt)camera.targetTexture=null;
-            if(RenderTexture.active==rt)RenderTexture.active=null;
-            rt.Release();Destroy(rt);} if(signalMaterial!=null)Destroy(signalMaterial); if(I==this)I=null; }
+
+        void OnDestroy()
+        {
+            Detach();
+            if (rt != null)
+            {
+                if (RenderTexture.active == rt) RenderTexture.active = null;
+                rt.Release();
+                Destroy(rt);
+            }
+            if (signalMaterial != null) Destroy(signalMaterial);
+            if (I == this) I = null;
+        }
 
         void Fit()
         {

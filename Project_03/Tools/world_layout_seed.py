@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 배치 데이터 첫 생성기 (2026-11-15). Assets/Game/Resources/EW/world_layout.json 을 만든다.
-이후로는 JSON 이 원본이다 — 도면 반영 때는 JSON 을 직접 고치거나 이 파일을 고쳐 다시 만든다 (Docs/BUILDING_LAYOUT_GUIDE.md).
+이후로는 JSON 이 원본이다 — 도면 반영 때는 JSON 을 직접 고치거나 이 파일을 고쳐 다시 만든다 (Docs/가이드/BUILDING_LAYOUT_GUIDE.md).
 주의: 다시 실행하면 JSON 을 통째로 덮어쓴다.
 """
 import json, io, os
@@ -148,7 +148,7 @@ ev('ch11_talk', '마지막 대화 (무너진 중정)', 'ch11', 'M46', on=('aur_p
    off=('c11_talk_done', 'c11_stood', 'raviel_dead'), before='ch10_phase3', chap='ch11', ven=V8, rav='injured', sets=('limitReleases=3',))
 ev('ch11_ending', '마지막 방출과 엔딩', 'ch11', 'M47', on=('c11_talk_done', 'raviel_dead', 'c11_stood', 'c11_hand'), before='ch11_talk', chap='ch11', ven=V8, rav='dead')
 
-data = dict(version=1, note='건물 배치 데이터 — Docs/BUILDING_LAYOUT_GUIDE.md. 현재는 GDD 기준 임시 배치.', maps=M, storyLinks=links, remap=remap, chapterSafe=chsafe, events=EV)
+data = dict(version=1, note='건물 배치 데이터 — Docs/가이드/BUILDING_LAYOUT_GUIDE.md. 현재는 GDD 기준 임시 배치.', maps=M, storyLinks=links, remap=remap, chapterSafe=chsafe, events=EV)
 with io.open(OUT, 'w', encoding='utf-8', newline='\n') as f:
     json.dump(data, f, ensure_ascii=False, indent=1)
 print('maps', len(M), 'events', len(EV))

@@ -136,6 +136,10 @@ namespace EW
         public int index;
         public Text help;
         Image highlight;
+        /// <summary>2026-11-26 플레이 메모 C2: 한 번에 보일 줄 수 (0 이면 전부). 넘치면 선택 줄을 따라 목록이 내려가고 스크롤바와 위치/전체 개수를 보인다.</summary>
+        public int MaxVisible;
+        public int Scroll { get; private set; }
+        Image track, thumb; Text counter;
         readonly int fontSize;
         readonly float rowH;
 
@@ -168,26 +172,56 @@ namespace EW
                 items.Add(t);
                 enabled.Add(en == null || en[i]);
             }
-            root.sizeDelta = new Vector2(root.sizeDelta.x, 12 + labels.Count * rowH);
+            int vis = MaxVisible > 0 ? Mathf.Min(MaxVisible, labels.Count) : labels.Count;
+            bool scrolling = vis < labels.Count;
+            root.sizeDelta = new Vector2(root.sizeDelta.x, 12 + vis * rowH + (scrolling ? 14 : 0));
+            if (scrolling && track == null)
+            {
+                track = UIKit.Solid(root, "ScrollTrack", new Color(1f, 1f, 1f, 0.08f));
+                thumb = UIKit.Solid(root, "ScrollThumb", new Color(1f, 0.86f, 0.35f, 0.7f));
+                counter = UIKit.Label(root, "ScrollCount", "", Mathf.Max(8, fontSize - 1), TextAnchor.LowerRight, UIKit.Dim);
+            }
+            if (track != null) { track.gameObject.SetActive(scrolling); thumb.gameObject.SetActive(scrolling); counter.gameObject.SetActive(scrolling); }
             index = Mathf.Clamp(index, 0, Mathf.Max(0, labels.Count - 1));
             Refresh();
         }
 
         public void Refresh()
         {
+            int vis = MaxVisible > 0 ? Mathf.Min(MaxVisible, items.Count) : items.Count;
+            // 선택 줄이 항상 보이게 목록을 따라 내린다
+            if (index < Scroll) Scroll = index;
+            if (index >= Scroll + vis) Scroll = index - vis + 1;
+            Scroll = Mathf.Clamp(Scroll, 0, Mathf.Max(0, items.Count - vis));
             for (int i = 0; i < items.Count; i++)
             {
                 bool sel = i == index;
                 string raw = items[i].text.TrimStart('▶', ' ');
                 items[i].text = (sel ? "▶ " : "  ") + raw;
                 items[i].color = !enabled[i] ? UIKit.Dim * 0.8f : sel ? UIKit.Accent : UIKit.Ink;
+                bool show = i >= Scroll && i < Scroll + vis;
+                items[i].gameObject.SetActive(show);
+                if (show) items[i].rectTransform.anchoredPosition = new Vector2(4, -6 - (i - Scroll) * rowH);
             }
             if (highlight != null)
             {
                 highlight.gameObject.SetActive(items.Count > 0);
                 highlight.rectTransform.offsetMin = new Vector2(4, 0); highlight.rectTransform.offsetMax = new Vector2(-4, 0);
-                highlight.rectTransform.anchoredPosition = new Vector2(0, -6 - index * rowH);
+                highlight.rectTransform.anchoredPosition = new Vector2(0, -6 - (index - Scroll) * rowH);
                 highlight.rectTransform.sizeDelta = new Vector2(-8, rowH);
+            }
+            if (track != null && track.gameObject.activeSelf)
+            {
+                float trackH = vis * rowH;
+                var tr = track.rectTransform; tr.anchorMin = tr.anchorMax = new Vector2(1, 1); tr.pivot = new Vector2(1, 1);
+                tr.sizeDelta = new Vector2(3, trackH); tr.anchoredPosition = new Vector2(-2, -6);
+                float thumbH = Mathf.Max(8, trackH * vis / Mathf.Max(1, items.Count));
+                float k = items.Count > vis ? (float)Scroll / (items.Count - vis) : 0;
+                var th = thumb.rectTransform; th.anchorMin = th.anchorMax = new Vector2(1, 1); th.pivot = new Vector2(1, 1);
+                th.sizeDelta = new Vector2(3, thumbH); th.anchoredPosition = new Vector2(-2, -6 - k * (trackH - thumbH));
+                var cr = counter.rectTransform; cr.anchorMin = new Vector2(0, 0); cr.anchorMax = new Vector2(1, 0); cr.pivot = new Vector2(0.5f, 0);
+                cr.sizeDelta = new Vector2(-12, 13); cr.anchoredPosition = new Vector2(0, 2);
+                counter.text = (index + 1) + " / " + items.Count;
             }
         }
 
@@ -195,7 +229,7 @@ namespace EW
         public static readonly Queue<int> ScriptedChoices = new Queue<int>();
 
         /// <summary>-1 없음, -2 취소, 0 이상 선택. 비활성 항목은 선택되지 않는다.</summary>
-        public int Tick(bool allowCancel = true)
+        public int Tick(bool allowCancel = true, bool playCancelSound = true)
         {
             if (ScriptedChoices.Count > 0)
             {
@@ -214,6 +248,7 @@ namespace EW
                 Vector2 mp = mouse.position.ReadValue();
                 for (int i = 0; i < items.Count; i++)
                 {
+                    if (!items[i].gameObject.activeSelf) continue;   // 스크롤로 가려진 줄
                     if (RectTransformUtility.RectangleContainsScreenPoint(items[i].rectTransform, mp, null))
                     {
                         if (mouse.delta.ReadValue().sqrMagnitude > 0.1f && index != i) { index = i; Refresh(); }
@@ -226,7 +261,7 @@ namespace EW
                 if (enabled[index]) { Sfx.Play("ok"); return index; }
                 Sfx.Play("no");
             }
-            if (allowCancel && GameInput.CancelDown) { Sfx.Play("cancel"); return -2; }
+            if (allowCancel && GameInput.CancelDown) { if (playCancelSound) Sfx.Play("cancel"); return -2; }
             return -1;
         }
 

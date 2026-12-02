@@ -188,7 +188,7 @@ MonoBehaviour:
     iconSprite: medkit_item
   - id: chocolate
     name: "\uCD08\uCF5C\uB9BF"
-    desc: "\uC555\uC218\uD488 \uBC14\uAD6C\uB2C8\uC758 \uAC89\uC637 \uC8FC\uBA38\uB2C8\uC5D0 \uB0A8\uC544 \uC788\uB358 \uCD08\uCF5C\uB9BF \uD55C \uAC1C. \uB204\uAD70\uAC00\uC5D0\uAC8C \uAC74\uB12C \uC218 \uC788\uB2E4."
+    desc: "\uB8E8\uC758 \uC637 \uC8FC\uBA38\uB2C8\uC5D0 \uC788\uB358 \uCD08\uCF5C\uB9BF. \uB204\uAD70\uAC00\uC5D0\uAC8C \uAC74\uB12C \uC218 \uC788\uB2E4."
     healPct: 0
     charge: 0
     battleUse: 1
@@ -218,6 +218,38 @@ MonoBehaviour:
     battleUse: 0
     fieldUse: 0
     iconSprite: Prop_Doc
+  - id: battery_once
+    name: "\uC77C\uD68C\uC6A9 \uBC30\uD130\uB9AC"
+    desc: "F \uAC00 \uC900 \uB2E8 \uD55C \uBC88 \uC4F8 \uC218 \uC788\uB294 \uC804\uC9C0. \uC804\uD558\uB97C \uAC00\uB4DD \uCC44\uC6B4\uB2E4."
+    healPct: 0
+    charge: 99
+    battleUse: 1
+    fieldUse: 1
+    iconSprite: Prop_Snack
+  - id: silicone_spray
+    name: "\uC2E4\uB9AC\uCF58 \uC2A4\uD504\uB808\uC774"
+    desc: "008 \uC774 \uC900 \uC120\uBB3C. \uBC14\uD034\uB97C \uBBF8\uB044\uB7EC\uC9C0\uAC8C \uD55C\uB2E4."
+    healPct: 0
+    charge: 0
+    battleUse: 0
+    fieldUse: 0
+    iconSprite: Prop_Doc
+  - id: exit_card
+    name: "\uBE44\uC0C1\uAD6C \uCE74\uB4DC\uD0A4"
+    desc: "\uC4F0\uB808\uAE30\uC7A5 \uAD00\uC81C\uC2E4\uC5D0\uC11C \uCC3E\uC740 \uBE44\uC0C1\uAD6C \uCE74\uB4DC\uD0A4."
+    healPct: 0
+    charge: 0
+    battleUse: 0
+    fieldUse: 0
+    iconSprite: Prop_Doc
+  - id: chocobar
+    name: "\uCD08\uCF54\uBC14"
+    desc: "\uB77C\uBE44\uC5D8\uC758 \uCC45\uC0C1 \uC11C\uB78D\uC5D0 \uC788\uB358 \uCD08\uCF54\uBC14. \uC548\uC815\uB3C4 30% \uD68C\uBCF5."
+    healPct: 0.3
+    charge: 0
+    battleUse: 1
+    fieldUse: 1
+    iconSprite: Prop_Snack
   props:
   - kind: 0
     name: "\uB04A\uC5B4\uC9C4 \uB178\uCD9C \uC804\uC120"

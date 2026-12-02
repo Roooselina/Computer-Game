@@ -22,7 +22,7 @@ MonoBehaviour:
   panelInlay: {fileID: -4197728725034674780, guid: c6199eac14a02984eada9c5778308b37, type: 3}
   selectFrame: {fileID: -4958120187079686692, guid: 625b875bfbbbee4428bc57b27b32d04e, type: 3}
   pixel: {fileID: 2848699042292247044, guid: 9a08ae859e5679442b18ba11546092c4, type: 3}
-  reviewToolsInRelease: 1
+  reviewToolsInRelease: 0
   lineMaterial: {fileID: 2100000, guid: eec9d69934704714f89926cf791da540, type: 2}
   titleBgm: {fileID: 8300000, guid: cc02108a6204ab7499dc72c1cbfe51f0, type: 3}
   additive: {fileID: 2100000, guid: bfa05837f81ac224e841a1cc42b56657, type: 2}
@@ -202,6 +202,16 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 3bcb1daaece1af54b8c28ca45d18fe09, type: 3}
   - id: researcher_smirk
     sprite: {fileID: 21300000, guid: 30d75f32505c9bf47ab32bf8143abac2, type: 3}
+  - id: venelle_battle
+    sprite: {fileID: 21300000, guid: 2586987fb7da4985bb5088f71c91cdf5, type: 3}
+  - id: venelle_battle_confused
+    sprite: {fileID: 21300000, guid: 8cbab2f1544d4504bb2033d262d12574, type: 3}
+  - id: venelle_battle_excited
+    sprite: {fileID: 21300000, guid: 95e9a1b38db54780be92b51612e69cc6, type: 3}
+  - id: venelle_battle_gentle
+    sprite: {fileID: 21300000, guid: 97b12d5f0c0e4615adc1eba686d4e8b1, type: 3}
+  - id: venelle_battle_quiet
+    sprite: {fileID: 21300000, guid: 5c9053bd461643c28c690177b7ff3dbf, type: 3}
   - id: venelle_blank
     sprite: {fileID: 21300000, guid: 9418335b36e714142ad9edaeb49e51b6, type: 3}
   - id: venelle_confused
@@ -270,6 +280,10 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 3df1fffaab5cc714daf1af518c627938, type: 3}
   - id: raviel_surprised
     sprite: {fileID: 21300000, guid: a0205b5d53273614196dc27674b81e87, type: 3}
+  venellePortraitScale: 1
+  venellePortraitRaiseTiles: 1
+  meilinPortraitScale: 1.2
+  meilinPortraitRaiseTiles: 1
   characters:
   - {fileID: 11400000, guid: 5a606ec067a737449a8913cd422d419c, type: 2}
   - {fileID: 11400000, guid: c93c09e49bacfea4d8b7d39791c84802, type: 2}
@@ -982,127 +996,118 @@ MonoBehaviour:
   - id: C01
     scene: C01_TankLab
     title: "\uC2E4\uD5D8\uC2E4"
+  - id: M58
+    scene: M58_IsolationHall
+    title: "\uACA9\uB9AC \uC2E4\uD5D8\uB3D9 \uBCF5\uB3C4"
+  - id: M63
+    scene: M63_WiringRoom
+    title: "\uC2E4\uD5D8\uB3D9 \uBC30\uC120\uC2E4"
   - id: C02
     scene: C02_EscapeWing
-    title: "\uACA9\uB9AC \uC2E4\uD5D8\uB3D9 \uBCF5\uB3C4"
-  - id: C03
-    scene: C03_SpecimenArchive
-    title: "\uC124\uBE44\uC2E4 \xB7 \uC790\uB8CC\uC2E4"
-  - id: M09
-    scene: M09_StaffCafeteria
-    title: "\uC9C1\uC6D0 \uC2DD\uB2F9"
-  - id: C04
-    scene: C04_CargoBay
-    title: "\uD654\uBB3C \uC801\uC7AC\uC7A5"
-  - id: C05
-    scene: C05_CultureRoom
-    title: "\uBC30\uC591\uC2E4"
-  - id: C06
-    scene: C06_LongCorridor
-    title: "\uC5F0\uACB0 \uBCF5\uB3C4"
-  - id: M14
-    scene: M14_ChemGreenhouse
-    title: "\uC57D\uD488 \uC628\uC2E4"
-  - id: M13
-    scene: M13_MixingRoom
-    title: "\uD63C\uD569\uC2E4"
+    title: "\uACA9\uB9AC \uBCF5\uB3C4"
   - id: M15
     scene: M15_ObservationLounge
-    title: "\uAD00\uCC30 \uD734\uAC8C\uC2E4"
+    title: "\uC0C1\uC790\uAC00 \uC788\uB294 \uBC29"
+  - id: M59
+    scene: M59_LiftLanding
+    title: "\uD654\uBB3C \uC2B9\uAC15\uAE30 \uC2B9\uAC15\uC7A5"
   - id: M16
     scene: M16_CargoLift
-    title: "\uD654\uBB3C \uC2B9\uAC15\uC7A5"
+    title: "\uD654\uBB3C \uC2B9\uAC15\uAE30"
   - id: M17
     scene: M17_WasteShelter
-    title: "\uD3D0\uAE30\uC18C \uAC70\uCC98"
+    title: "\uC0DD\uC874\uC790 \uAC70\uCC98"
   - id: M18
     scene: M18_PumpRoom
-    title: "\uBB3C \uD38C\uD504\uC2E4"
-  - id: M19
-    scene: M19_JunkMarket
-    title: "\uD3D0\uD488 \uC2DC\uC7A5"
+    title: "\uD150\uD2B8"
+  - id: M60
+    scene: M60_ConcretePipe
+    title: "\uD30C\uC774\uD504 \uD2C8 \uD1B5\uB85C"
   - id: M20
     scene: M20_MaintTunnel
-    title: "\uC720\uC9C0\uBCF4\uC218 \uD130\uB110"
+    title: "\uC9C0\uD558 \uCC98\uB9AC\uC18C 1"
   - id: M21
     scene: M21_Workshop
-    title: "\uC815\uBE44 \uC791\uC5C5\uC7A5"
+    title: "\uC9C0\uD558 \uCC98\uB9AC\uC18C 2"
   - id: M22
     scene: M22_ConveyorHall
-    title: "\uCEE8\uBCA0\uC774\uC5B4 \uD640"
+    title: "\uD3EC\uC2DD\uC790 \uCD94\uACA9 \uC218\uB85C"
   - id: M23
     scene: M23_VerticalShaft
-    title: "\uC218\uC9C1 \uBC30\uC120\uD1B5\uB85C"
+    title: "\uBE44\uC0C1 \uACC4\uB2E8"
   - id: M24
     scene: M24_Laundry
-    title: "\uACF5\uB3D9 \uC138\uD0C1\uC2E4"
+    title: "\uC219\uC18C \uBCF5\uB3C4"
   - id: M25
     scene: M25_VenelleRoom
-    title: "\uC219\uC18C 3\uD638"
-  - id: M26
-    scene: M26_DormRoof
-    title: "\uAE30\uC219\uC0AC \uC625\uC0C1"
+    title: "\uBCA0\uB12C\uC758 \uBC29"
   - id: M27
     scene: M27_HoldingBlock
-    title: "\uC218\uC6A9\uB3D9"
+    title: "\uC784\uC2DC \uC218\uC6A9\uC18C"
   - id: M28
     scene: M28_ReceptionHall
-    title: "\uC811\uC218 \uD640"
-  - id: M29
-    scene: M29_CounselBooth
-    title: "\uC0C1\uB2F4 \uBD80\uC2A4"
-  - id: M30
-    scene: M30_VideoRoom
-    title: "\uC601\uC0C1\uC2E4"
+    title: "2F-C03 \uC778\uCCB4 \uAC1C\uC870\uC2E4"
+  - id: M61
+    scene: M61_ObservationStairs
+    title: "\uAD00\uCC30\uC2E4 \uACC4\uB2E8"
   - id: M31
     scene: M31_ControlTower
-    title: "\uAD00\uC81C\uD0D1"
+    title: "\uAD00\uCC30\uC2E4"
+  - id: M64
+    scene: M64_UpperCorridorEntry
+    title: "\uC0C1\uCE35 \uD68C\uB791 \uC785\uAD6C"
   - id: M32
     scene: M32_UpperCorridor
     title: "\uC0C1\uCE35 \uD68C\uB791"
   - id: M33
     scene: M33_RavielRoom
-    title: "\uB77C\uBE44\uC5D8\uC758 \uBC29"
-  - id: M34
-    scene: M34_CommRoom
-    title: "\uD1B5\uC2E0\uC2E4"
-  - id: M35
-    scene: M35_SkyBridge
-    title: "\uC5F0\uACB0 \uAD50\uB7C9"
-  - id: M36
-    scene: M36_WaitingRoom
-    title: "\uB300\uAE30\uC2E4"
+    title: "\uB77C\uBE44\uC5D8 \uC5F0\uAD6C\uC2E4"
   - id: M37
     scene: M37_ResonanceHall
-    title: "\uACF5\uBA85 \uACF5\uC5F0\uC7A5"
-  - id: M38
-    scene: M38_RecordArchive
-    title: "\uB179\uC74C \uBCF4\uAD00\uC2E4"
-  - id: M39
-    scene: M39_ServerRoom
-    title: "\uC11C\uBC84\uC2E4"
+    title: "5\uCE35 \uBCF5\uB3C4"
   - id: M40
     scene: M40_CaptureTerminal
-    title: "\uD3EC\uD68D \uB2E8\uB9D0"
-  - id: M41
-    scene: M41_RecycleList
-    title: "\uD734\uC9C0\uD1B5 \uBAA9\uB85D"
-  - id: M42
-    scene: M42_BoardingLounge
-    title: "\uC2B9\uC120 \uB300\uAE30\uC2E4"
-  - id: M43
-    scene: M43_CapsuleCorridor
-    title: "\uCEA1\uC290 \uD68C\uB791"
+    title: "\uBC14\uC774\uB108\uB9AC \uBD84\uC11D\uAE30"
   - id: M44
     scene: M44_TransferChamber
-    title: "\uC804\uC774 \uC7A5\uCE58\uC2E4"
-  - id: M45
-    scene: M45_CollapseWay
-    title: "\uBD95\uAD34 \uC5F0\uACB0\uB85C"
+    title: "\uCD5C\uC885 \uD640"
   - id: M46
     scene: M46_CollapsedCourt
-    title: "\uBB34\uB108\uC9C4 \uC911\uC815"
-  - id: M47
-    scene: M47_RubblePile
-    title: "\uC794\uD574 \uB354\uBBF8"
+    title: "\uCF58\uD06C\uB9AC\uD2B8 \uC544\uB798"
+  - id: M48
+    scene: M48_PlatformRush
+    title: "\uC2B9\uAC15\uC7A5 \uBCF5\uB3C4"
+  - id: M49
+    scene: M49_TrashHall
+    title: "\uAC70\uB300 \uC4F0\uB808\uAE30 \uD640"
+  - id: M50
+    scene: M50_GrinderHall
+    title: "\uBD84\uC1C4\uAE30 \uD640"
+  - id: M51
+    scene: M51_ControlRoom
+    title: "\uC4F0\uB808\uAE30\uC7A5 \uAD00\uC81C\uC2E4"
+  - id: M52
+    scene: M52_LabWing
+    title: "\uC2E4\uD5D8\uB3D9 \uBCF5\uB3C4"
+  - id: M53
+    scene: M53_WaitStation
+    title: "\uB300\uAE30\uC18C"
+  - id: M54
+    scene: M54_ForestClearing
+    title: "\uC232 \uACF5\uD130"
+  - id: M62
+    scene: M62_ForestBerries
+    title: "\uC232 \uC5F4\uB9E4\uD130"
+  - id: M55
+    scene: M55_RavielHouse
+    title: "\uB77C\uBE44\uC5D8\uC758 \uC9D1"
+  - id: M56
+    scene: M56_ExitHall
+    title: "\uBE44\uC0C1\uAD6C \uBCF5\uB3C4"
+  - id: M57
+    scene: M57_LiftShaft
+    title: "\uC0C1\uCE35 \uC2B9\uAC15\uC7A5"
+  - id: M65
+    scene: M65_LiftShaftInside
+    title: "\uC2B9\uAC15\uAE30 \uD1B5\uB85C \uC548"
   autosaveOnMapEnter: 1

@@ -4,7 +4,7 @@ using UnityEngine;
 namespace EW.EditorTools
 {
     /// <summary>
-    /// 스프라이트 시트 분할 규격. 실제 파일의 픽셀 크기를 확인한 값이다 (Docs/ASSET_INVENTORY.md).
+    /// 스프라이트 시트 분할 규격. 실제 파일의 픽셀 크기를 확인한 값이다.
     /// 모든 시트를 32×32로 자르지 않는다: 시트마다 프레임 크기·피벗이 다르다.
     /// </summary>
     public class SheetSpec
@@ -37,7 +37,8 @@ namespace EW.EditorTools
         {
             string n = System.IO.Path.GetFileNameWithoutExtension(file);
             var s = new SheetSpec { path = file, pivot = Bottom };
-            if (n.StartsWith("Lu_") || n.StartsWith("Venelle_") || n.StartsWith("Researcher_") || n.StartsWith("Researcher2_")
+            if (n == "Lu_Down" || n == "Lu_Pressed") { s.frameW = 56; s.frameH = 64; }
+            else if (n.StartsWith("Lu_") || n.StartsWith("Venelle_") || n.StartsWith("Researcher_") || n.StartsWith("Researcher2_")
                 || n.StartsWith("F_") || n.StartsWith("Kid008_") || n.StartsWith("SurvivorA_") || n.StartsWith("SurvivorB_") || n.StartsWith("Ivy_") || n.StartsWith("Linden_") || n.StartsWith("Adult_")
                 || n.StartsWith("Raviel_") || n.StartsWith("Meilin_") || n.StartsWith("Lacrimosa_") || n.StartsWith("Edward_") || n.StartsWith("EdwardKid_") || n.StartsWith("MemberA_") || n.StartsWith("MemberB_") || n.StartsWith("Warden_")) { s.frameW = 48; s.frameH = 64; }
             else if (n.StartsWith("RavielBeast_")) { s.frameW = 80; s.frameH = 96; }
@@ -182,6 +183,7 @@ namespace EW.EditorTools
                     {
                         case "Idle": fps = 3; break;
                         case "Walk": fps = 8; break;
+                        case "Run": if (id == "edwardKid") fps = 9; break;
                         case "Climb": fps = 6; break;
                         case "Carry": case "Supported": fps = 5; break;
                         case "Charge": fps = 6; break;
@@ -237,7 +239,7 @@ namespace EW.EditorTools
             }
             l.Add(H("lu", "루", "Idle", "Walk", "Jump", "Fall", "Climb", "Hurt", "Down", "Sit", "Flick", "Point", "Swing", "Kick", "Charge", "Discharge", "Carry",
                 "BackIdle", "BackLook", "Limp", "LimpIdle", "Sad", "ReachPC", "Connect", "Land", "GetUp", "LookAround", "Knock", "BackAway", "Fear", "ChargeEyes", "Recover", "Squeeze", "Crouch", "CrouchWalk", "Dodge", "WallLean",
-                "TankCrouch", "TankStruggle", "TankCower", "EyesClosed", "Electrify", "Disgust", "HeadHold", "Lifted", "Thrown", "HoldHand",
+                "TankCrouch", "TankStruggle", "TankCower", "PainCrouch", "PainRise", "Pressed", "EyesClosed", "Electrify", "Disgust", "HeadHold", "Lifted", "Thrown", "HoldHand",
                 "HairUp", "Share", "HandsUp", "Wind", "Cold", "Limit", "Lie", "Kneel", "HandHold", "Release"));
             l.Add(H("venelle", "베넬", "Idle", "Walk", "Jump", "Fall", "Climb", "Hurt", "Down", "Sit", "Attack", "Collapsed", "Supported", "Dizzy", "Stalk", "Windup", "Dash", "Pant", "Laugh",
                 "Grab", "Throw", "Spray", "Mix", "Toss", "Downed", "TalkWalk", "Comb", "Wind", "SitQuiet", "Share"));
@@ -263,7 +265,7 @@ namespace EW.EditorTools
               foreach (var st in new[] { "Idle", "Talk", "Windup", "Cast", "Hurt", "Broken", "Ruined", "Down" })
                   a.anims.Add(new AnimDef(st, Placeholder + "Aurelius_" + st + ".png", st == "Windup" ? 6 : 3, st != "Cast" && st != "Hurt" && st != "Down"));
               l.Add(a); }
-            l.Add(H("edwardKid", "어린 에드워드", "Idle", "Hide", "Listen"));
+            l.Add(H("edwardKid", "어린 에드워드", "Idle", "Hide", "Listen", "Run"));
             l.Add(H("edward", "에드워드", "Idle", "Write"));
             foreach (var mb in new[] { "memberA", "memberB" })
                 l.Add(H(mb, "단원", "Idle", "Walk", "Hurt", "Sit", "Down", "Wait", "Scared", "Cheer"));

@@ -38,11 +38,16 @@ namespace EW
 
             db.items.Clear();
             db.items.Add(new ItemDef { id = "snack", name = "과자", healPct = 0.3f, charge = 2, desc = "안정도 30%·전하 2 회복.", iconSprite = "Prop_Snack" });
-            db.items.Add(new ItemDef { id = "chocolate", name = "초콜릿", healPct = 0f, charge = 0, fieldUse = false, desc = "압수품 바구니의 겉옷 주머니에 남아 있던 초콜릿 한 개. 누군가에게 건넬 수 있다.", iconSprite = "Prop_Snack" });
+            db.items.Add(new ItemDef { id = "chocolate", name = "초콜릿", healPct = 0f, charge = 0, fieldUse = false, desc = "루의 옷 주머니에 있던 초콜릿. 누군가에게 건넬 수 있다.", iconSprite = "Prop_Snack" });
             db.items.Add(new ItemDef { id = "pump_part", name = "이음쇠 부품", healPct = 0f, charge = 0, battleUse = false, fieldUse = false, desc = "물 펌프의 깨진 연결 부품을 바꿀 새 이음쇠. 펌프실 선반에서 찾았다.", iconSprite = "Prop_Snack" });
             db.items.Add(new ItemDef { id = "staff_card", name = "직원 카드", healPct = 0f, charge = 0, battleUse = false, fieldUse = false, desc = "수용·접수동 직원 카드. 영상실 문이 열린다. (경비 책상 / 상담 부스 분실물 상자)", iconSprite = "Prop_Doc" });
             db.items.Add(new ItemDef { id = "edward_tape", name = "녹음 테이프", healPct = 0f, charge = 0, battleUse = false, fieldUse = false, desc = "녹음 보관실의 오래된 테이프. 이름표에 'E.' 라고만 적혀 있다.", iconSprite = "Prop_Doc" });
             db.items.Add(new ItemDef { id = "bandage", name = "회복 붕대", healPct = 0.45f, charge = 0, desc = "안정도 45% 회복.", iconSprite = "medkit_item" });
+            // 2026-11-25 스토리 재구성 (Notes L, R)
+            db.items.Add(new ItemDef { id = "battery_once", name = "일회용 배터리", healPct = 0f, charge = 99, desc = "F 가 준 단 한 번 쓸 수 있는 전지. 전하를 가득 채운다.", iconSprite = "Prop_Snack" });
+            db.items.Add(new ItemDef { id = "silicone_spray", name = "실리콘 스프레이", healPct = 0f, charge = 0, battleUse = false, fieldUse = false, desc = "008 이 준 선물. 바퀴를 미끄러지게 한다.", iconSprite = "Prop_Doc" });
+            db.items.Add(new ItemDef { id = "exit_card", name = "비상구 카드키", healPct = 0f, charge = 0, battleUse = false, fieldUse = false, desc = "쓰레기장 관제실에서 찾은 비상구 카드키.", iconSprite = "Prop_Doc" });
+            db.items.Add(new ItemDef { id = "chocobar", name = "초코바", healPct = 0.3f, charge = 0, desc = "라비엘의 책상 서랍에 있던 초코바. 안정도 30% 회복.", iconSprite = "Prop_Snack" });
 
             db.props.Clear();
             db.props.Add(new PropDef { kind = PropKind.ExposedWire, name = "끊어진 노출 전선", cost = 1, coef = 1.3f, maxTargets = 2, desc = "전선 끝에서 아크를 일으켜 근처 적 2명을 공격.", firstLine = "이쪽이야! 반짝반짝!" });

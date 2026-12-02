@@ -34,7 +34,7 @@ namespace EW
         protected PlayerController P => g != null ? g.Player : null;
         protected float Dt => Hazard.Dt;
         protected LuBubble bubble;
-        readonly List<GameObject> tele = new List<GameObject>();
+        protected readonly List<GameObject> tele = new List<GameObject>();
 
         public virtual bool BarVisible => Active && !Defeated;
         public virtual string BarName => bossName;
@@ -77,14 +77,19 @@ namespace EW
             if (View != null) View.Flash(mul > 1.2f ? new Color(1f, 1f, 0.5f) : new Color(1f, 0.6f, 0.6f), 0.12f);
             Sfx.Play(mul > 1.2f ? "sfx_hit_elec" : "sfx_robot_hit", 0.7f, Random.Range(0.95f, 1.1f));
             OnHit(d, stagger, kind);
-            if (hp <= 0) { ClearTele(); OnZero(); }
+            if (hp <= 0) { ClearTele(); BossEndCue(); OnZero(); }
         }
 
         /// <summary>빈틈(경직) 중 2배. 하위 클래스가 외피·보호 등을 더한다.</summary>
         protected virtual float DamageMul(string kind) => stun > 0 ? 2f : 1f;
         protected virtual void OnHit(int dealt, float stagger, string kind) { }
+        /// <summary>2026-11-30: 체력이 다했을 때 사운드 신호 (PatternBoss 가 보스 id 로 보낸다).</summary>
+        protected virtual void BossEndCue() { }
         /// <summary>HP 가 0 이 되었을 때 (죽이지 않는다 — 각 인물의 장면으로 넘어간다).</summary>
         protected virtual void OnZero() { Defeated = true; Active = false; OnDefeated?.Invoke(); }
+        /// <summary>검수: 지금 전투를 바로 이긴 것으로 (전투 직후 대사와 연출부터 본다).</summary>
+        public virtual void DebugWin() { if (!Active) return; ClearTeleSafe(); OnZero(); }
+        protected virtual void ClearTeleSafe() { }
 
         // ------------------------------------------------------------ 이동·방향
         protected void FaceLu()
@@ -155,6 +160,8 @@ namespace EW
     public class EnemyShot : MonoBehaviour
     {
         Vector2 vel; float life; int damage; string kind;
+        /// <summary>2026-11-28 7차: 검수 봇이 날아오는 탄을 읽는다.</summary>
+        public Vector2 Velocity => vel;
         public static EnemyShot Fire(Vector2 from, Vector2 vel, int damage, string kind = "electric", float life = 3f, Color? tint = null)
         {
             var go = new GameObject("EnemyShot");

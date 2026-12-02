@@ -18,32 +18,88 @@ namespace EW
         public static bool WindowClosed { get; private set; }
         public static float WaitSeconds = 5f;
 
-        static readonly string[] credits =
-        {
-            "ELECTRIC WORLD: LAST LIGHT", "",
-            "원안 · 기획", "프로젝트 작성자", "",
-            "등장인물", "루 · 베넬(아이비) · 린든 · 라비엘 · 메이린 · 라크리모사(에드워드) · 아우렐리우스 · F · 008", "",
-            "개발 중 임시 그래픽", "개별 도트 임시 그림 (Tools 생성기) · Foozle Sci-Fi Lab · ansimuz", "",
-            "임시 효과음", "개발용 생성 효과음", "",
-            "",
-        };
+        /// <summary>
+        /// 2026-11-28 6차 7번: 크레딧 내용 교체 (예전 내용은 Assets/Game/Tests/PlayMode/Data/credits_old.txt 에 보존, 외부 에셋 표기 Foozle, ansimuz 포함).
+        /// 마지막 줄은 기울임: 본문 글꼴(Pretendard)에 기울임 글꼴 파일이 없어 동적 글꼴의 합성 기울임(rich text i 태그)과 조금 다른 색으로 표시한다.
+        /// 밑줄 문자(_)는 쓰지 않는다.
+        /// </summary>
+        public const string CreditsItalicLine = "컴퓨터 게임 과제 최종 제출물";
+        public static readonly string[] CreditsLines = { "2026년 순천향대학교 컴퓨터 공학과", "20234014 이은정", "", CreditsItalicLine };
+        static string CreditsText => string.Join("\n", CreditsLines, 0, CreditsLines.Length - 1) + "\n<i><color=#B8C4DE>" + CreditsItalicLine + "</color></i>";
 
-        public static IEnumerator Credits(Game g)
+        /// <summary>예전 크레딧의 화면 높이당 속도 (4차 7번: 22줄 분량 글을 20초에 화면 아래에서 위까지). 6차 7번 측정에서 쓰는 값은 테스트가 다시 잰다.</summary>
+        public static float CreditsSpeed => ActionTuning.I.ui.creditsScrollSpeed;
+
+        /// <summary>예전 크레딧 스크롤 시간 (초). 2026-11-27 4차 7번 측정: 22초 스크롤 + 1초 대기 = 23초, 글자는 화면 중간에서 멈춘 채 사라졌다.</summary>
+        public const float OldCreditsSeconds = 22f;
+        /// <summary>테스트·스크린샷용: 크레딧 진행 중인가, 진행률 (0~1), 마지막 재생에 걸린 시간 (초).</summary>
+        public static bool CreditsRunning { get; private set; }
+        public static float CreditsProgress { get; private set; }
+        public static float LastCreditsSeconds { get; private set; }
+
+        /// <summary>
+        /// 크레딧: 검은 화면 아래 가장자리 바로 밑에서 글자가 시작해 일정한 속도로 올라가 위 가장자리 밖으로 완전히 나간다.
+        /// 시간은 action_tuning.json 의 ui.creditsScrollSeconds (실제 시간, 시간 배율과 무관). Enter(건너뛰기)로 넘길 수 있다.
+        /// 2026-11-27 4차 7번: 예전에는 글자 상자를 화면 위쪽 기준으로 정해진 거리(760)만 올려, 글이 화면 가운데쯤에서 멈춘 채 1초 뒤 사라졌다.
+        /// </summary>
+        public static IEnumerator Credits(Game g, System.Action<float> onProgress = null)
         {
-            var canvas = UIKit.MakeCanvas("Credits", 60, g.transform);
-            UIKit.Solid(canvas.transform, "Black", Color.black);
-            var t = UIKit.Label(canvas.transform, "T", string.Join("\n", credits), 12, TextAnchor.UpperCenter, new Color(0.85f, 0.86f, 0.9f));
-            t.lineSpacing = 1.3f;
-            var rt = t.rectTransform; rt.offsetMin = new Vector2(0, -600); rt.offsetMax = new Vector2(0, -360);
-            float dur = 22f;
-            for (float k = 0; k < dur; k += Time.unscaledDeltaTime)
+            var c = BuildCredits(g.transform, null);
+            CreditsRunning = true; CreditsProgress = 0;
+            yield return null;   // 레이아웃 (글 높이, 캔버스 크기)
+            // 2026-11-28 6차 7번: 속도(화면 높이 / 초, creditsScrollSpeed)로 정한다. 글이 화면 아래 밖에서 위 밖까지 (화면 높이 + 글 높이) 를 일정한 속도로
+            float dur = CreditsDuration(c), k = 0;
+            while (k < dur)
             {
-                rt.anchoredPosition = new Vector2(0, Mathf.Lerp(0, 760, k / dur));
+                k += Time.unscaledDeltaTime;
+                CreditsProgress = Mathf.Clamp01(k / dur);
+                SetCreditsProgress(c, CreditsProgress);
+                onProgress?.Invoke(CreditsProgress);
                 if (GameInput.SkipDown) break;
                 yield return null;
             }
-            yield return new WaitForSecondsRealtime(1f);
-            Object.Destroy(canvas.gameObject);
+            LastCreditsSeconds = k;
+            CreditsProgress = 1f; SetCreditsProgress(c, 1f);
+            onProgress?.Invoke(1f);
+            yield return new WaitForSecondsRealtime(0.6f);
+            CreditsRunning = false;
+            Object.Destroy(c.gameObject);
+        }
+
+        /// <summary>크레딧 전체 시간 (초): (화면 높이 + 글 높이) / (속도 x 화면 높이). 속도가 0 이하이면 예전 creditsScrollSeconds.</summary>
+        public static float CreditsDuration(Canvas c)
+        {
+            float sp = CreditsSpeed;
+            if (sp <= 0f || c == null) return Mathf.Max(1f, ActionTuning.I.ui.creditsScrollSeconds);
+            var t = c.transform.Find("T"); var text = t != null ? t.GetComponent<Text>() : null;
+            float canvasH = ((RectTransform)c.transform).rect.height, textH = text != null ? text.preferredHeight : 0f;
+            return Mathf.Max(1f, (canvasH + textH) / (sp * Mathf.Max(1f, canvasH)));
+        }
+
+        /// <summary>크레딧 화면을 만든다. cam 을 주면 그 카메라에 그리는 캔버스로 (화면 비율별 스크린샷 확인용). lines 를 주면 그 글로 (예전 속도 측정용).</summary>
+        public static Canvas BuildCredits(Transform parent, Camera cam, string overrideText = null)
+        {
+            var canvas = UIKit.MakeCanvas("Credits", 60, parent);
+            if (cam != null) { canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = cam; canvas.planeDistance = 1f; }
+            UIKit.Solid(canvas.transform, "Black", Color.black);
+            var t = UIKit.Label(canvas.transform, "T", overrideText ?? CreditsText, 12, TextAnchor.UpperCenter, new Color(0.85f, 0.86f, 0.9f));
+            t.lineSpacing = 1.3f;
+            var rt = t.rectTransform;
+            rt.anchorMin = new Vector2(0, 0); rt.anchorMax = new Vector2(1, 0); rt.pivot = new Vector2(0.5f, 1f);
+            rt.sizeDelta = new Vector2(0, 10); rt.anchoredPosition = Vector2.zero;
+            return canvas;
+        }
+
+        /// <summary>진행률 k (0~1): 글 맨 윗줄이 화면 아래 가장자리에 있을 때 0, 맨 아랫줄이 위 가장자리를 넘었을 때 1. 속도는 일정.</summary>
+        public static void SetCreditsProgress(Canvas canvas, float k)
+        {
+            if (canvas == null) return;
+            var t = canvas.transform.Find("T"); if (t == null) return;
+            var rt = (RectTransform)t; var text = t.GetComponent<Text>();
+            float textH = text.preferredHeight;
+            rt.sizeDelta = new Vector2(0, textH);
+            float canvasH = ((RectTransform)canvas.transform).rect.height;
+            rt.anchoredPosition = new Vector2(0, Mathf.Lerp(0, canvasH + textH, k));
         }
 
         public static IEnumerator Desktop(Game g)

@@ -1,0 +1,49 @@
+{
+  "atlases": {
+    "a": [
+      "Atlas.png",
+      6,
+      3
+    ]
+  },
+  "sheets": {
+    "Researcher2_BatonIdle": [
+      "a:0",
+      "a:1"
+    ],
+    "Researcher2_BatonOut": [
+      "a:0",
+      "a:7",
+      "a:8"
+    ],
+    "Researcher2_BatonWalk": [
+      "a:2",
+      "a:3",
+      "a:4",
+      "a:5"
+    ],
+    "Researcher2_Down": [
+      "a:10"
+    ],
+    "Researcher2_Hurt": [
+      "a:9"
+    ],
+    "Researcher2_Idle": [
+      "a:0",
+      "a:1"
+    ],
+    "Researcher2_Scared": [
+      "a:11"
+    ],
+    "Researcher2_Talk": [
+      "a:1",
+      "a:8"
+    ],
+    "Researcher2_Walk": [
+      "a:2",
+      "a:3",
+      "a:4",
+      "a:5"
+    ]
+  }
+}

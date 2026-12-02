@@ -1,0 +1,43 @@
+{
+  "atlases": {
+    "a": [
+      "Atlas.png",
+      6,
+      2
+    ]
+  },
+  "sheets": {
+    "Ivy_Carry": [
+      "a:6",
+      "a:6",
+      "a:7",
+      "a:6"
+    ],
+    "Ivy_Give": [
+      "a:7"
+    ],
+    "Ivy_Hurt": [
+      "a:8"
+    ],
+    "Ivy_Idle": [
+      "a:0",
+      "a:1"
+    ],
+    "Ivy_Kneel": [
+      "a:9"
+    ],
+    "Ivy_Sit": [
+      "a:10"
+    ],
+    "Ivy_Walk": [
+      "a:2",
+      "a:3",
+      "a:4",
+      "a:5"
+    ],
+    "Ivy_Wave": [
+      "a:11",
+      "a:1"
+    ]
+  }
+}

@@ -6,7 +6,7 @@ namespace EW
 {
     /// <summary>
     /// 루의 스킬: Q/E/R/F 고정 슬롯을 누르면 바로 쓴다 (순환 메뉴 없음). (2026-11-15 개편)
-    /// 기본 배치 (SaveData.slots, 메뉴 '기술 장착'에서 바꿀 수 있다):
+    /// 기본 배치 (SaveData.slots. 2026-11-30: 일시정지 메뉴의 '기술 장착'을 없애 기본 배치를 그대로 쓴다. 이야기 코드가 잠깐 바꾸는 경우만 있다):
     ///  Q 톡!            — 즉시 근접 전기. 전하 없이 쓴다. 경비를 짧게 경직.
     ///  W 약한 간섭      — 바라보는 쪽의 가장 알맞은 기계·CCTV 를 자동으로 골라 잠깐 끈다 (조용함).
     ///  E 외부 전력 방전 — 화면 안의 '끌어올 전력 있음' 전원과 닿는 목표를 자동으로 이어 강하게 방전 (파괴·개방, 시끄러움).
@@ -161,6 +161,15 @@ namespace EW
 
         void Used(int slot) { LastUsedSlot = slot; LastUsedTime = Time.unscaledTime; }
 
+        /// <summary>2026-11-30 사운드 설정: 슬롯 키 소리 (Q -> 루 q키, F -> 루 f키). 그 슬롯의 신호 code:skill_q / e / r / f 가 있으면 신호를, 없으면 기술의 예전 소리를 낸다.</summary>
+        static readonly string[] SkillCues = { "code:skill_q", "code:skill_e", "code:skill_r", "code:skill_f" };
+        void SkillSfx(ActionTuning.SkillT s, float volume, float pitch = 1f)
+        {
+            int slot = Slots != null ? Slots.IndexOf(s.id) : -1;
+            if (slot >= 0 && slot < SkillCues.Length && SoundDirector.FireIf(SkillCues[slot])) return;
+            Sfx.Play(s.sfx, volume, pitch);
+        }
+
         /// <summary>슬롯 사용 (자동 대상). 테스트에서도 직접 부른다.</summary>
         public void UseSlot(int slot) { var s = SlotSkill(slot); if (s == null) { Fail(slot, "비어 있음"); return; } UpdateSuggestions(); UseAuto(slot, s); }
 
@@ -171,7 +180,7 @@ namespace EW
             busy = s.windup + s.recovery;
             p.ActionLock = s.windup;
             p.View.Play(p.View.HasState("Charge") ? "Charge" : "Idle", true);
-            Sfx.Play(s.sfx, 0.7f);
+            SkillSfx(s, 0.7f);
             yield return Wait(s.windup);
             var lu = g.State.D.lu;
             lu.charge = Mathf.Min(MaxCharge, lu.charge + 2);
@@ -310,7 +319,7 @@ namespace EW
             yield return Wait(s.windup);
             int f = p.Facing;
             Vector2 origin = (Vector2)p.transform.position + new Vector2(0, p.CurrentHeight * 0.6f);
-            Sfx.Play(s.sfx, 0.85f, Random.Range(0.95f, 1.08f));
+            SkillSfx(s, 0.85f, Random.Range(0.95f, 1.08f));
             Noise.Emit(origin, s.noise, s.id);
             if (s.kind == "projectile")
             {
@@ -362,7 +371,7 @@ namespace EW
             yield return Wait(s.windup);
             Vector2 c = p.Chest;
             float r = s.range;
-            Sfx.Play(s.sfx, 1f, 0.9f);
+            SkillSfx(s, 1f, 0.9f);
             Noise.Emit(c, s.noise, s.id);
             Cutscene.Shake(0.05f, 0.25f);
             for (int i = 0; i < 10; i++)
@@ -552,7 +561,7 @@ namespace EW
             if (t == null) yield break;
             if (s.kind == "targeted")
             {
-                Sfx.Play(s.sfx, 0.6f, 1.2f);
+                SkillSfx(s, 0.6f, 1.2f);
                 yield return Bolt(p.Chest, t.AimPoint, 0.16f, new Color(0.7f, 0.95f, 1f), 0.6f);
                 t.Jam(s.effectTime);
                 Noise.Emit(t.AimPoint, s.noise, "jam");
@@ -565,7 +574,7 @@ namespace EW
                 src.Consume(1.4f);
                 Sfx.Play("sfx_charge_up", 0.6f, 1.4f);
                 yield return Bolt(p.Chest, src.Tap, 0.2f, new Color(1f, 0.95f, 0.6f), 0.5f);
-                Sfx.Play(s.sfx, 1f);
+                SkillSfx(s, 1f);
                 yield return Bolt(src.Tap, t.AimPoint, 0.3f, new Color(1f, 0.95f, 0.5f), 1f);
                 t.Pull(src);
                 g.State.SetVar("strong_uses", g.State.GetVar("strong_uses") + 1);

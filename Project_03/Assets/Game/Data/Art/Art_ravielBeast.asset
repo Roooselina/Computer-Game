@@ -16,9 +16,10 @@ MonoBehaviour:
   displayName: "\uB77C\uBE44\uC5D8 (\uBCC0\uC2E0)"
   controller: {fileID: 9100000, guid: 2ba0887c4cb07b74f89bca1f24561949, type: 2}
   defaultSprite: {fileID: 4672602678776390696, guid: 3023b249e16af3d4ab1e43ced0569635, type: 3}
-  facesRight: 0
+  facesRight: 1
   flipForLeft: 1
   leftController: {fileID: 0}
   height: 2.6
   hover: 0
+  visualScale: 1.6
   sortingOrder: 10

@@ -16,6 +16,12 @@ namespace EW
 
         void Start() { Init(); }
 
+        public void Rebase()
+        {
+            basePos = transform.position;
+            init = true;
+        }
+
         void Init()
         {
             if (init) return;

@@ -20,6 +20,17 @@ namespace EW
             return null;
         }
 
+        /// <summary>id 그대로, 없으면 'id_' 로 시작하는 보이는 인물 (f -> f_hall, survivor -> survivor_tent 등).</summary>
+        public static Actor FindLike(string id)
+        {
+            var a = Find(id);
+            if (a != null) return a;
+            // 2026-11-26 플레이 메모 B3: 같은 이름의 숨은 인물(예: kid008_hall)보다 지금 보이는 인물(kid008_meet)을 먼저 고른다
+            foreach (var x in all) if (x != null && x.isActiveAndEnabled && x.actorId != null && x.actorId.StartsWith(id + "_") && x.view != null && x.view.sr != null && x.view.sr.enabled) return x;
+            foreach (var x in all) if (x != null && x.isActiveAndEnabled && x.actorId != null && x.actorId.StartsWith(id + "_")) return x;
+            return null;
+        }
+
         public Vector3 HeadPos => transform.position + Vector3.up * ((view != null ? view.Height : 1.4f) + (view != null && view.art != null ? view.art.hover : 0) + 0.1f);
     }
 }

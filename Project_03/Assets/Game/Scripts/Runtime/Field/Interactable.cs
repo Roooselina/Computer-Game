@@ -14,6 +14,8 @@ namespace EW
         public float rangeY = 0.8f;
         public string promptText = "조사";
         public Vector2 promptOffset = new Vector2(0, 1.3f);
+        [Tooltip("2026-11-26 플레이 메모 B3: 조사(Space) 대신 쓰는 키. Interact 가 아니면 머리 위 안내에 키 이름을 함께 띄우고, Space(점프)를 먹지 않는다")]
+        public Act key = Act.Interact;
 
         protected virtual void OnEnable() { if (!All.Contains(this)) All.Add(this); }
         protected virtual void OnDisable() { All.Remove(this); }

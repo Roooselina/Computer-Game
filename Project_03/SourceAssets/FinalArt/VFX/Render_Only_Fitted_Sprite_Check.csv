@@ -1,0 +1,5 @@
+﻿resource,px_width,px_height,ppu,world_width,world_height,alpha_min,alpha_max,png_sha256
+LaserDroneContact,40,40,320,0.125,0.125,0,254,020510a44173069f3d7fdc3b2bf209d31c3bad28cf67461f5d8f5ee0c943659b
+AnalyzerSecurityBody,48,48,384,0.125,0.125,0,255,edb26b92c052619a76b2bc10186cd1a6fc5147ee90917a7754fa9bc182343ac0
+PredatorTorso,64,64,512,0.125,0.125,0,254,8c3cff8b2008fc3e5a8f3ac4be48cdc41f7547b3c45f031f78e026df0bb6e5f7
+PredatorFoot,64,64,512,0.125,0.125,0,254,802debebceebfaf1994f6bb27f3388acae37b330a17e7b857f63372ea21448dd

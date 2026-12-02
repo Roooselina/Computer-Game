@@ -26,7 +26,15 @@ namespace EW.EditorTools
         /// <summary>'=' 발판 그림을 그리지 않는다 (컴퓨터 안: 아이콘·창 제목줄 그림이 발판).</summary>
         public bool hidePlatforms;
         /// <summary>컴퓨터·포획 단말 안 (WASD 무중력). 동료는 따라오지 않는다.</summary>
-        public bool zeroG, noCompanion, sealSkills;
+        public bool zeroG, noCompanion, sealSkills, limp; public float heroScale;
+        /// <summary>2026-11-27 4차 2번: 어두운 장면 (어둠 막을 유지하고 루만 빛난다). 이 표시가 없는 맵에서는 루가 빛나지 않는다.</summary>
+        public bool darkScene;
+        /// <summary>2026-11-27 5차 6번: 루의 발광을 낮은 밝기로 깜빡이게 (MapController.dimGlow)</summary>
+        public bool dimGlow;
+        /// <summary>2026-11-30 맵 수정본 PPT: 벽면 유리창(유리 띠)을 지우고 어두운 철판 벽으로 (LabLayers).</summary>
+        public bool steelWall;
+        /// <summary>2026-11-26 카메라 구도 예외 (기본 Auto).</summary>
+        public MapController.CameraFramingOverride cameraFraming;
         public int W => rows[0].Length;
         public int H => rows.Length;
     }
@@ -176,6 +184,14 @@ namespace EW.EditorTools
         }
 
         // ---------------- 실시간 잠입: 경비·CCTV·기물·엄폐
+        /// <summary>2026-11-26 플레이 메모 B1: 기능 안내 (처음 들어오면 키 이름과 짧은 설명을 한 번만 띄운다).</summary>
+        public TutorialTip Tip(float x, float floorY, string flag, string text, float w = 2.4f, float seconds = 2.6f)
+        {
+            var go = Obj("Tip_" + flag, new Vector2(x, floorY));
+            var t = go.AddComponent<TutorialTip>(); t.flag = flag; t.text = text; t.size = new Vector2(w, 3f); t.seconds = seconds;
+            return t;
+        }
+
         /// <summary>순찰 경비 (x0~x1 사이 순찰). 바닥 칸 (c, r) 에 선다.</summary>
         public Guard Guard(int c, int r, string id, string enemyId, float x0, float x1, int facing = 1, string requireFlag = null, bool flying = false, float flyHeight = 3f)
         {
@@ -238,6 +254,23 @@ namespace EW.EditorTools
             return ps;
         }
 
+        /// <summary>
+        /// 2026-11-30 R 키 기믹 (외부 전력 방전): 끊어진 굵은 전선(전원) + 셔터 제어판 + 전력이 끊긴 문. R 로 전선의 전력을 제어판에 넣으면 문이 열리고 안의 배터리를 쓸 수 있다.
+        /// 선택 기믹 전용 (ShutterPanel 규칙: 필수 통로에 쓰지 않는다). 열린 상태는 진행 플래그 r_&lt;id&gt; 로 저장된다.
+        /// </summary>
+        public ShutterPanel RPowerDoor(string id, float boxX, float panelX, float doorX, float floorY, Sprite closedDoor, int batteryCol, int batteryRow)
+        {
+            PowerSrc(new Vector2(boxX, floorY), id + "_power", 3, "끊어진 굵은 전선");
+            var panel = Panel(new Vector2(panelX, floorY + 0.9f), id, "r_" + id);
+            var door = Decor(new Vector2(doorX, floorY), closedDoor, -3, 1, "RPowerDoor_" + id);
+            var dark = Obj("RPowerDoorway_" + id, new Vector2(doorX, floorY + 1.1f));
+            var px = P0("Tile_Pixel"); float ps = px != null ? px.bounds.size.x : 0.125f;
+            var dsr = Sprite(dark, px, -4); dsr.color = new Color(0.04f, 0.05f, 0.06f); dark.transform.localScale = new Vector3(1.2f / ps, 2.2f / ps, 1);
+            var bat = Battery(batteryCol, batteryRow, "r_" + id, 100);
+            FlagSwitch("RPowerDoor_" + id, "r_" + id, new[] { dark, bat.gameObject }, new[] { door });
+            return panel;
+        }
+
         public NoiseMaker Tray(Vector2 at, string id)
         {
             var go = Obj("Tray_" + id, at);
@@ -298,12 +331,16 @@ namespace EW.EditorTools
         public AlarmLight Alarm(Vector2 at)
         {
             var go = Obj("AlarmLight", at);
-            Sprite(go, S("S_AlarmLamp"), 20);
-            var beam = Obj("Beam", at, go.transform);
+            // 2026-11-30 맵 수정본 PPT (슬라이드 5, 18): "경고등은 오른쪽 것처럼 아래를 보게" -> 검은 받침 + 빨간 사다리꼴 갓, 빛은 아래로
+            var px0 = Ctx.P0("Tile_Pixel"); float ps0 = px0 != null ? px0.bounds.size.x : 0.125f;
+            var housing = Obj("Housing", at + new Vector2(0, 0.12f), go.transform); var hsr = Sprite(housing, px0, 20); hsr.color = new Color(0.04f, 0.04f, 0.05f); housing.transform.localScale = new Vector3(1.0f / ps0, 0.18f / ps0, 1);
+            for (int i = 0; i < 3; i++) { var lens = Obj("Lens", at + new Vector2(0, -0.05f - i * 0.1f), go.transform); var lsr = Sprite(lens, px0, 21); lsr.color = new Color(1f, 0.08f, 0.06f); lens.transform.localScale = new Vector3((0.62f - i * 0.12f) / ps0, 0.1f / ps0, 1); }
+            var beam = Obj("Beam", at + new Vector2(0, -0.3f), go.transform);
             var bsr = Sprite(beam, S("S_AlarmBeam"), 42);
+            beam.transform.localRotation = Quaternion.Euler(0, 0, -90f);
             var mat = AssetDatabase.LoadAssetAtPath<Material>(EWAssetSetup.AdditivePath); if (mat != null) bsr.sharedMaterial = mat;
             var glow = Glow(at, 2.2f, new Color(1f, 0.2f, 0.15f, 0f), 41, go.transform, true);
-            var al = go.AddComponent<AlarmLight>(); al.beam = beam.transform; al.beamSr = bsr; al.glow = glow;
+            var al = go.AddComponent<AlarmLight>(); al.beam = beam.transform; al.beamSr = bsr; al.glow = glow; al.down = true;
             return al;
         }
 
@@ -550,6 +587,9 @@ namespace EW.EditorTools
 
     public static class EWSceneBuilder
     {
+        /// <summary>2026-11-27 4차 2번: 루가 빛나는 어두운 장면 맵. 지하 쓰레기 처리소(입구 M20, 처리소 M21, 추격 M22, 쓰레기 홀 M49, 파이프 틈 M60)와 마지막 콘크리트 아래(M46).</summary>
+        public static readonly HashSet<string> DarkSceneMaps = new HashSet<string> { "M20", "M21", "M22", "M49", "M60", "M46" };
+
         public const string SceneDir = "Assets/Game/Scenes";
         public const string GeneratedRoot = "__Generated";
 
@@ -582,7 +622,7 @@ namespace EW.EditorTools
                 if (path.Contains("/_Obsolete/")) continue;
                 string name = System.IO.Path.GetFileNameWithoutExtension(path);
                 if (live.Contains(name)) continue;
-                if (!System.Text.RegularExpressions.Regex.IsMatch(name, "^M\\d\\d_")) continue;   // 이 도구가 만든 옛 맵만
+                if (!System.Text.RegularExpressions.Regex.IsMatch(name, "^[MC]\\d\\d_")) continue;   // 이 도구가 만든 옛 맵만 (2026-11-25: C03~C06 포함)
                 if (!AssetDatabase.IsValidFolder(obs)) AssetDatabase.CreateFolder(SceneDir, "_Obsolete");
                 string err = AssetDatabase.MoveAsset(path, obs + "/" + name + ".unity");
                 Debug.Log("[EW] 옛 씬 이동: " + path + (string.IsNullOrEmpty(err) ? "" : " 실패: " + err));
@@ -651,12 +691,14 @@ namespace EW.EditorTools
             if (map == null) map = mapGo.AddComponent<MapController>();
             map.mapId = r.id; map.title = r.title; map.background = r.bg;
             map.bounds = new Rect(0, 0, r.W, r.H);
-            map.ambience = r.ambience; map.music = r.music; map.altAmbienceFlag = r.altAmbienceFlag; map.altAmbience = r.altAmbience; map.hideHud = r.hideHud; map.useAlarmAmbience = r.useAlarmAmbience; map.zeroG = r.zeroG || r.id == "P03"; map.noCompanion = r.noCompanion || r.zeroG; map.sealSkills = r.sealSkills;
+            map.ambience = r.ambience; map.music = r.music; map.altAmbienceFlag = r.altAmbienceFlag; map.altAmbience = r.altAmbience; map.hideHud = r.hideHud; map.useAlarmAmbience = r.useAlarmAmbience; map.zeroG = r.zeroG || r.id == "P03"; map.noCompanion = r.noCompanion || r.zeroG; map.sealSkills = r.sealSkills; map.limp = r.limp; map.darkScene = DarkSceneMaps.Contains(r.id) || r.darkScene; map.heroScale = r.heroScale; map.cameraFraming = r.cameraFraming; map.dimGlow = r.dimGlow;
             var oldGen = map.transform.Find(GeneratedRoot);
             if (oldGen != null) UnityEngine.Object.DestroyImmediate(oldGen.gameObject);
             var gen = new GameObject(GeneratedRoot).transform;
             gen.SetParent(map.transform, false);
             EnsureCamera(r.bg);
+            EWFinalPolishMaps.PreBuild(r);   // 2026-11-30 맵 수정본 PPT: 칸 구조 (계단, 바닥 구멍, 벽)
+            map.bounds = new Rect(0, 0, r.W, r.H);
             var ctx = new Ctx { root = gen, room = r };
             if (r.layers != null) r.layers(ctx); else BuildBackground(ctx);
             BuildSolids(ctx);
@@ -668,6 +710,8 @@ namespace EW.EditorTools
                     if (r.legend.TryGetValue(ch, out var a)) a(ctx, col, row);
                 }
             r.extra?.Invoke(ctx);
+            EWFinalPolishMaps.Apply(ctx, gen, map);   // 2026-11-30 맵 수정본 PPT: 장식 추가·삭제 (방 코드 위, 맵 편집 아래)
+            EWMapEdits.ApplyToRoom(r.id, gen, map.bounds);   // 2026-11-27 5차 8번: 맵 구조 편집 데이터 (Assets/Game/Data/MapEdits) 를 방 코드 위에 적용
             EWLayoutCheck.Record(r, gen);
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, path);
@@ -731,8 +775,26 @@ namespace EW.EditorTools
             var lsr = lower.GetComponent<SpriteRenderer>(); lsr.drawMode = SpriteDrawMode.Tiled; lsr.size = new Vector2(r.W, glassBottom - floorY);
             var upper = ctx.Layer(wall, new Vector2(r.W / 2f, (glassTop + r.H) / 2f), -40, 0, null, 1, "WallUpper");
             var usr = upper.GetComponent<SpriteRenderer>(); usr.drawMode = SpriteDrawMode.Tiled; usr.size = new Vector2(r.W, Mathf.Max(0.5f, r.H - glassTop));
-            // 유리 띠: 얇은 반사광과 창틀
             var px = Ctx.P0("Tile_Pixel"); float pxs = px != null ? px.bounds.size.x : 0.125f;
+            if (r.steelWall)
+            {
+                // 2026-11-30 맵 수정본 PPT: 유리 띠 대신 어두운 철판 (같은 벽 판 그림을 이어 붙이고 조금 어둡게, 판 이음매)
+                var steel = ctx.Layer(wall, new Vector2(r.W / 2f, (glassBottom + glassTop) / 2f), -39, 0, new Color(0.72f, 0.76f, 0.8f), 1, "SteelWall");
+                var ssr = steel.GetComponent<SpriteRenderer>(); ssr.drawMode = SpriteDrawMode.Tiled; ssr.size = new Vector2(r.W, glassTop - glassBottom);
+                foreach (float y in new[] { glassBottom, glassTop })
+                {
+                    var bar = ctx.Layer(px, new Vector2(r.W / 2f, y), -38, 0, new Color(0.19f, 0.23f, 0.24f), 1, "Frame");
+                    bar.transform.localScale = new Vector3(r.W / pxs, 0.25f / pxs, 1);
+                }
+                for (float x = 3; x < r.W; x += 4.5f)
+                {
+                    var seam = ctx.Layer(px, new Vector2(x, (glassBottom + glassTop) / 2f), -38, 0, new Color(0.09f, 0.1f, 0.11f), 1, "SteelSeam");
+                    seam.transform.localScale = new Vector3(0.08f / pxs, (glassTop - glassBottom) / pxs, 1);
+                }
+            }
+            else
+            {
+            // 유리 띠: 얇은 반사광과 창틀
             var glass = ctx.Layer(px, new Vector2(r.W / 2f, (glassBottom + glassTop) / 2f), -39, 0, new Color(0.4f, 0.62f, 0.56f, 0.05f), 1, "Glass");
             glass.transform.localScale = new Vector3(r.W / pxs, (glassTop - glassBottom) / pxs, 1);
             foreach (float y in new[] { glassBottom, glassTop })
@@ -745,6 +807,7 @@ namespace EW.EditorTools
                 var m = ctx.Layer(px, new Vector2(x, (glassBottom + glassTop) / 2f), -38, 0, new Color(0.16f, 0.2f, 0.21f), 1, "Mullion");
                 m.transform.localScale = new Vector3(0.25f / pxs, (glassTop - glassBottom) / pxs, 1);
             }
+            }
             // 전경 기둥 (양 끝, 상호작용을 가리지 않는 위치)
             // 짧은 방에서만 양 끝에 둔다 (긴 방에서는 카메라를 따라 화면 가운데를 지나가며 인물·조사 대상을 가리므로 쓰지 않는다)
             if (r.W <= 30)
@@ -756,7 +819,7 @@ namespace EW.EditorTools
             // 떠다니는 먼지
             ctx.Particles("Dust", Ctx.S("FX_Dust"), 18, new Vector2(0.05f, 0.08f), new Vector2(0.1f, 0.06f), new Color(0.7f, 0.8f, 0.75f, 0.22f), new Color(0.6f, 0.7f, 0.65f, 0.1f), 8f, 30, false);
             // 낮은 대비의 시설 흔적 (번호표·보관함·불투명 용기·관찰창 실루엣): 진행 대상보다 어둡게
-            var junk = new[] { "S_Lockers", "S_Jar1", "S_ObsWindow", "S_Jar0", "S_BodyBoard" };
+            var junk = new[] { "S_Jar1", "S_ObsWindow", "S_Jar0", "S_BodyBoard" };   // 2026-11-30 맵 수정본 PPT: 숫자판(S_Lockers)은 모든 맵에서 삭제
             int k = variant;
             for (float x = 4.5f; x < r.W - 3; x += 7.5f)
             {
@@ -771,7 +834,7 @@ namespace EW.EditorTools
         {
             int col = Mathf.Min(2, r.W - 1);
             for (int row = r.H - 1; row >= 0; row--)
-                if (r.rows[row][col] != '#') return r.H - 1 - row;
+                if (r.rows[row][col] != '#' && r.rows[row][col] != '%') return r.H - 1 - row;
             return 1;
         }
 
@@ -780,12 +843,12 @@ namespace EW.EditorTools
             switch (t)
             {
                 case Theme.Lab: return Ctx.S("L_FloorFill");
-                case Theme.Home: return Ctx.P0("Tile_HomeFloor");
+                case Theme.Home: return Ctx.P0("Tile_HomeFloorFill");   // 2026-11-30 맵 수정본 PPT: 블록 위 블록에 밝은 띠가 없게
                 case Theme.Digital: return Ctx.P0("Tile_DigitalBlock");
                 case Theme.Village: return Ctx.S("V_GroundFill");
                 case Theme.House: return Ctx.S("H_Floor");
                 case Theme.Desktop: return Ctx.S("D_Bar");
-                default: return Ctx.P0("Tile_Roof");
+                default: return Ctx.P0("Tile_RoofFill");   // 2026-11-30 맵 수정본 PPT: 블록 위 블록에 밝은 띠가 없게 (Exterior: 숲)
             }
         }
 
@@ -795,6 +858,8 @@ namespace EW.EditorTools
             {
                 case Theme.Lab: return Ctx.S("L_Floor");
                 case Theme.Village: return Ctx.S("V_Ground");
+                case Theme.Home: return Ctx.P0("Tile_HomeFloor");   // 드러난 윗면에만 밝은 띠
+                case Theme.Exterior: return Ctx.P0("Tile_Roof");
                 default: return null;
             }
         }
@@ -810,11 +875,11 @@ namespace EW.EditorTools
                 for (int col = 0; col < r.W; col++)
                 {
                     char ch = r.rows[row][col];
-                    if (used[row, col] || (ch != '#' && ch != '=' && ch != '|')) continue;
+                    if (used[row, col] || (ch != '#' && ch != '=' && ch != '|' && ch != '%')) continue;
                     int c1 = col;
                     while (c1 + 1 < r.W && r.rows[row][c1 + 1] == ch && !used[row, c1 + 1]) c1++;
                     int r1 = row;
-                    if (ch == '#' || ch == '|')
+                    if (ch == '#' || ch == '|' || ch == '%')
                         while (r1 + 1 < r.H && SameRun(r, r1 + 1, col, c1, used, ch)) r1++;
                     for (int y = row; y <= r1; y++) for (int x = col; x <= c1; x++) used[y, x] = true;
                     float x0 = col, x1 = c1 + 1, yTop = r.H - row, yBot = r.H - 1 - r1;
@@ -827,7 +892,8 @@ namespace EW.EditorTools
                     }
                     else
                     {
-                        var go = ctx.Obj(ch == '|' ? "InvisibleWall" : "Solid", new Vector2((x0 + x1) / 2f, (yTop + yBot) / 2f), parent);
+                        var go = ctx.Obj(ch == '|' ? "InvisibleWall" : ch == '%' ? "Stair" : "Solid", new Vector2((x0 + x1) / 2f, (yTop + yBot) / 2f), parent);
+                        if (ch == '%') StairLook(ctx, go, x1 - x0, yTop - yBot);
                         if (ch == '#') { var sr = ctx.Sprite(go, sprite, 0); sr.drawMode = SpriteDrawMode.Tiled; sr.size = new Vector2(x1 - x0, yTop - yBot); }
                         var bc = go.AddComponent<BoxCollider2D>(); bc.size = new Vector2(x1 - x0, yTop - yBot); bc.offset = Vector2.zero;   // 그림 피벗과 무관하게
                         // 밟는 윗면이 드러난 곳에는 바닥 윗면 그림을 한 줄 덧댄다
@@ -839,6 +905,23 @@ namespace EW.EditorTools
                         }
                     }
                 }
+        }
+
+        /// <summary>
+        /// 2026-11-26 플레이 메모 A5: 계단 칸('%')은 질감 그림 없이 아주 어두운 남색 한 가지로 칠한다 (윗면만 조금 밝은 남색 선).
+        /// </summary>
+        public static readonly Color StairColor = new Color(0.06f, 0.07f, 0.1f), StairEdge = new Color(0.5f, 0.53f, 0.62f);   // 2026-11-30 맵 수정본 PPT: 어두운 계단, 밝은 디딤면
+        static void StairLook(Ctx ctx, GameObject go, float w, float h)
+        {
+            var px = Ctx.P0("Tile_Pixel");
+            float s = px != null ? px.bounds.size.x : 0.125f;
+            var body = new GameObject("StairFill"); body.transform.SetParent(go.transform, false);
+            var sr = body.AddComponent<SpriteRenderer>(); sr.sprite = px; sr.color = StairColor; sr.sortingOrder = 0;
+            body.transform.localScale = new Vector3(w / s, h / s, 1);
+            var edge = new GameObject("StairEdge"); edge.transform.SetParent(go.transform, false);
+            edge.transform.localPosition = new Vector3(0, h / 2f - 0.05f, 0);
+            var er = edge.AddComponent<SpriteRenderer>(); er.sprite = px; er.color = StairEdge; er.sortingOrder = 1;
+            edge.transform.localScale = new Vector3(w / s, 0.1f / s, 1);
         }
 
         /// <summary>아래 행이 정확히 같은 가로 구간(col..c1)의 '#' 인가.</summary>

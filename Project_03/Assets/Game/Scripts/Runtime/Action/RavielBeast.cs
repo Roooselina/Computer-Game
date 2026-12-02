@@ -15,6 +15,8 @@ namespace EW
         public enum RState { Idle, Chase, LeapWindup, Leap, Swipe, SwipeWindup, ChargeWindup, Charge, Stunned, Recover }
         public RState State { get; private set; } = RState.Idle;
         public bool chaseMode;
+        /// <summary>도망에서 붙잡혔다 (B14).</summary>
+        public bool Caught { get; private set; }
         public float goalX = 76f;
         public float floorY;
         public Transform[] breakDoors;
@@ -34,20 +36,26 @@ namespace EW
         public override void Activate()
         {
             bossName = "라비엘";
-            bodyHeight = 2.4f;
+            bodyHeight = 3.4f;
             base.Activate();
             ArenaSwitch.User = this;
             doorGone = new bool[breakDoors != null ? breakDoors.Length : 0];
             State = chaseMode ? RState.Chase : RState.Recover; timer = 1.2f;
             if (chaseMode) hp = 0;   // 거리 표시용
+            Trembling = false;
+            PlayerController.MinHp = chaseMode ? 0 : 1;
         }
 
         public override bool Alive => Active && !Defeated && (chaseMode || hp > 0);
         public override bool BarVisible => Active && !Defeated;
 
+        /// <summary>Notes Q: 루의 HP 가 1 이 되면 더 때리지 않고 발발 떨기만 한다.</summary>
+        public bool Trembling { get; private set; }
+
         public override void Stop()
         {
             base.Stop();
+            PlayerController.MinHp = 0;
             if (ArenaSwitch.User == (IArenaUser)this) ArenaSwitch.User = null;
         }
 
@@ -62,6 +70,7 @@ namespace EW
                 Sfx.Play("sfx_robot_hit", 0.5f, 0.8f);
                 return;
             }
+            if (Trembling) { hp = 0; ClearTele(); OnZero(); return; }
             base.TakeHit(damage, stagger, from, kind);
         }
 
@@ -74,6 +83,12 @@ namespace EW
             if (dt <= 0) return;
             if (stun > 0) stun -= dt;
             UpdateShutters();
+            if (!chaseMode && !Trembling && g.State.D.lu.hp <= 1)
+            {
+                Trembling = true; ClearTele(); State = RState.Stunned; timer = 999f; stun = 999f;
+                if (g.UI != null) g.UI.Toast("라비엘이 공격을 멈췄다", 2f);
+            }
+            if (Trembling) { Anim("Stun"); Blink(new Color(1f, 0.85f, 0.85f), 6f); return; }
             switch (State)
             {
                 case RState.Chase:
@@ -81,13 +96,23 @@ namespace EW
                         FaceLu(); Anim("Walk");
                         float dx = DxToLu;
                         float sp = Mathf.Abs(dx) > 7f ? 4.8f : 3.4f;
+                        // 2026-11-26 플레이 메모 B14: 도망은 결국 잡힌다. 루가 대시해도 라비엘이 더 빠르고, 복도 끝 앞에서 반드시 붙잡는다
+                        if (chaseMode)
+                        {
+                            sp = Mathf.Abs(dx) > 4f ? 11f : 7.5f;
+                            if (LuNear(1.1f, 2f) || P.transform.position.x >= goalX - 4f)
+                            {
+                                transform.position = new Vector3(P.transform.position.x - Mathf.Sign(dx) * 0.9f, floorY, 0);
+                                Caught = true; Defeated = true; Active = false; ClearTele(); OnDefeated?.Invoke();
+                                break;
+                            }
+                        }
                         float before = transform.position.x;
                         StepX(Mathf.Sign(dx) * sp, dt);
                         if (BlockedByShutter(before, transform.position.x)) { transform.position = new Vector3(before, transform.position.y, 0); ShutterHits++; StunFor(1.6f, "셔터"); break; }
                         timer -= dt;
                         if (LuNear(1.1f, 2f)) { P.Hurt(4, transform.position, "physical"); State = RState.Recover; timer = 1.6f; }
                         else if (timer <= 0 && Mathf.Abs(dx) > 5f && Mathf.Abs(dx) < 10f) BeginLeap();
-                        if (P.transform.position.x >= goalX) { Defeated = true; Active = false; ClearTele(); OnDefeated?.Invoke(); }
                     }
                     break;
                 case RState.LeapWindup:
@@ -105,7 +130,8 @@ namespace EW
                         {
                             transform.position = new Vector3(transform.position.x, floorY, 0);
                             ClearTele(); Anim("Slam");
-                            Sfx.Play("sfx_debris", 0.9f); Cutscene.Shake(0.08f, 0.25f);
+                            if (!SoundDirector.FireIf("code:raviel_land")) Sfx.Play("sfx_debris", 0.9f);   // 2026-11-30 사운드 설정: 뛰어서 바닥에 닿을 때
+                            Cutscene.Shake(0.08f, 0.25f);
                             if (Mathf.Abs(P.transform.position.x - transform.position.x) < 1.6f && P.Grounded) P.Hurt(chaseMode ? 5 : 8, transform.position, "physical");
                             State = RState.Recover; timer = chaseMode ? 1.0f : 1.8f;
                         }
@@ -233,6 +259,7 @@ namespace EW
         {
             ClearTele();
             Defeated = true; Active = false; Anim("Down");
+            PlayerController.MinHp = 0;
             if (ArenaSwitch.User == (IArenaUser)this) ArenaSwitch.User = null;
             OnDefeated?.Invoke();
         }

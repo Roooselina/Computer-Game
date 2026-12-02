@@ -57,12 +57,21 @@ namespace EW.Tests
             yield return null;
             var d = SaveData.NewGame();
             d.flags.AddRange(RealtimeStealthTests.AfterAlarm);
+            d.flags.Add("f_light_on");   // 2026-11-25: 삭제된 C03 대신 평평한 지하 처리소 1 (도입 장면은 이미 본 것으로)
             Game.I.State = new GameState(d, Game.I.Db);
-            Game.I.GoToMap("C03", "start");
-            yield return Until(() => Game.I.Map != null && Game.I.Map.mapId == "C03" && Game.I.Player != null && !Game.I.Loading, 25, "C03");
+            Game.I.GoToMap("M20", "start");
+            yield return Until(() => Game.I.Map != null && Game.I.Map.mapId == "M20" && Game.I.Player != null && !Game.I.Loading, 25, "M20");
             yield return Until(() => !Game.I.InEvent && !Cutscene.Running, 30, "intro");
             foreach (var e in UnityEngine.Object.FindObjectsByType<Guard>()) UnityEngine.Object.Destroy(e.gameObject);
             foreach (var e in UnityEngine.Object.FindObjectsByType<Cctv>()) UnityEngine.Object.Destroy(e.gameObject);
+            // 2026-11-26: M20 시작 위치가 승강기에서 내린 높은 곳이 되어, 검사는 아래 바닥(x 20)에서 한다
+            Game.I.Player.Teleport(new Vector2(20f, Game.I.Map.GetSpawn("from_m21").transform.position.y + 0.05f));
+            yield return new WaitForSeconds(0.2f);
+            // 2026-11-25: M20 에는 단단한 상자가 없어 시험용 상자를 하나 놓는다 (4번 검사: 막힌 곳을 향한 연속 대시)
+            var crate = new GameObject("TestCrate");
+            crate.transform.position = new Vector3(24.5f, Game.I.Player.transform.position.y + 0.5f, 0);
+            crate.AddComponent<BoxCollider2D>().size = Vector2.one;
+            crate.AddComponent<Cover>();
             yield return null;
         }
 

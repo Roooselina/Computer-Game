@@ -4,7 +4,7 @@ ELECTRIC WORLD: LAST LIGHT - 개발용 임시 효과음·환경음 합성기.
 
 보유한 에셋 팩(Assets/ASSET/*.zip)에는 효과음이 없고(타이틀 음악 1곡뿐),
 유료 효과음 팩은 구매하지 않았으므로, 연출에 필요한 소리를 직접 합성한 '임시 음원'이다.
-최종 음원이 준비되면 같은 파일 이름으로 덮어쓰면 된다 (Docs/ASSET_INVENTORY.md).
+최종 음원이 준비되면 같은 파일 이름으로 덮어쓰면 된다.
 
 실행: python Tools/audio_gen.py   (numpy 필요)
 출력: Assets/Game/Audio/Generated/{sfx,amb,bgm}_*.wav  (44.1kHz, 16bit, mono)

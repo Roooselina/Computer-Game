@@ -13,6 +13,10 @@ namespace EW
     /// </summary>
     public class ChoiceBar
     {
+        /// <summary>A/D 를 누르고 있을 때 이동음 최소 간격 (초). 테스트용 횟수 기록.</summary>
+        public const float MoveSoundGap = 0.15f;
+        static float lastMoveSound = -10f;
+        public static int MoveSounds, ConfirmSounds;
         public readonly RectTransform root;
         readonly List<(RectTransform rt, Image bg, Text t)> items = new List<(RectTransform, Image, Text)>();
         readonly List<bool> enabled = new List<bool>();
@@ -97,13 +101,21 @@ namespace EW
                     n = (n + d + items.Count) % items.Count;
                     if (enabled[n]) break;
                 }
-                index = n; Refresh(); Sfx.Play("move");
+                // 2026-11-30 사운드 추가 지시: 선택이 실제로 바뀔 때만, 누르고 있어 반복되면 MoveSoundGap 초에 한 번까지
+                bool changed = n != index;
+                index = n; Refresh();
+                if (changed && Time.unscaledTime - lastMoveSound >= MoveSoundGap)
+                {
+                    lastMoveSound = Time.unscaledTime; MoveSounds++;
+                    if (!SoundDirector.FireIf("code:ui_move")) Sfx.Play("move");
+                }
             }
             if (Time.unscaledTime - openedAt < 0.35f) return -1;
             if (GameInput.ConfirmDown)
             {
                 if (index < 0 || !enabled[index]) { Sfx.Play("no", 0.5f); return -1; }
-                Sfx.Play("text", 0.8f);
+                ConfirmSounds++;
+                if (!SoundDirector.FireIf("code:ui_confirm")) Sfx.Play("text", 0.8f);
                 return index;
             }
             return -1;

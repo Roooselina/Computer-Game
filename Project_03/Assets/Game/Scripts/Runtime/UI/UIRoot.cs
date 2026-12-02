@@ -149,7 +149,7 @@ namespace EW
         {
             toast.text = msg;
             toastRt.gameObject.SetActive(true);
-            toastTimer = time;
+            toastTimer = Mathf.Max(time, ActionTuning.ReadableSeconds(msg));   // 입력 없이 사라지는 글자는 읽을 시간을 준다
             toastRt.SetAsLastSibling();
         }
 
@@ -223,8 +223,10 @@ namespace EW
             nameText.font = UIKit.Bold;
             // 본문
             bodyText = UIKit.Label(root, "Body", "", 13, TextAnchor.UpperLeft);
-            bodyText.rectTransform.offsetMin = new Vector2(22, 14); bodyText.rectTransform.offsetMax = new Vector2(-34, -18);
+            // 2026-11-26 플레이 메모 1-B: 긴 대사는 대화창 폭의 약 2/3 지점에서 줄을 바꾼다 (본문 폭을 상자의 2/3 로)
+            bodyText.rectTransform.offsetMin = new Vector2(22, 14); bodyText.rectTransform.offsetMax = new Vector2(-(616 - 22 - 616 * 2 / 3), -18);
             bodyText.verticalOverflow = VerticalWrapMode.Truncate;
+            bodyText.horizontalOverflow = HorizontalWrapMode.Overflow;   // 줄바꿈은 Paginate 가 문장과 단어 경계로 직접 한다
             bodyText.lineSpacing = 1.2f;
             // 진행 표시
             arrow = UIKit.Label(root, "Arrow", "▼", 11, TextAnchor.LowerRight, UIKit.Accent);
@@ -262,9 +264,18 @@ namespace EW
             }
         }
 
+        public const float OpenSoundGap = 0.3f;
+        static float lastOpenSound = -10f;
+        public static int OpenSounds;
+
         public void Show(bool on)
         {
-            if (on && !root.gameObject.activeSelf) { openedAt = Time.unscaledTime; Place(); }
+            if (on && !root.gameObject.activeSelf)
+            {
+                openedAt = Time.unscaledTime; Place();
+                // 2026-11-30 사운드 추가 지시: 대화창이 열릴 때. 빠르게 넘겨도 겹치거나 쌓이지 않게 OpenSoundGap 초에 한 번
+                if (Time.unscaledTime - lastOpenSound >= OpenSoundGap) { lastOpenSound = Time.unscaledTime; OpenSounds++; SoundDirector.Fire("code:dialogue_open"); }
+            }
             // 대화 상태: 이 동안 Enter/Space 는 대사 진행 전용, 위험 요소는 멈춘다
             if (on && (ctxHandle < 0 || !GameInput.HasHandle(ctxHandle))) ctxHandle = GameInput.Push(InputCtx.Dialogue);
             if (!on && ctxHandle >= 0) { GameInput.Pop(ctxHandle); ctxHandle = -1; }
@@ -282,7 +293,66 @@ namespace EW
             bodyText.color = narration ? UIKit.Narr : UIKit.Ink;
         }
 
-        /// <summary>긴 문장을 상자 높이에 맞게 자연스럽게 나눈다 (단어 경계 우선).</summary>
+        /// <summary>
+        /// 2026-11-26 플레이 메모 A1: 문장 단위 줄바꿈. 문장 끝(. ? ! ... 뒤 공백)에서 줄을 바꾸고,
+        /// 한 문장이 한 줄에 다 안 들어갈 때만 단어 경계(공백)에서 자른다. 글자 단위 자동 줄바꿈은 쓰지 않는다.
+        /// </summary>
+        public static List<string> SplitSentences(string text)
+        {
+            var list = new List<string>();
+            if (string.IsNullOrEmpty(text)) return list;
+            foreach (var para in text.Replace("\r", "").Split('\n'))
+            {
+                int st = 0;
+                for (int i = 0; i < para.Length; i++)
+                {
+                    if (para[i] != ' ') continue;
+                    int k = i - 1;
+                    while (k >= st && (para[k] == '"' || para[k] == '\'' || para[k] == ')' || para[k] == '\u201d' || para[k] == '\u2019')) k--;
+                    if (k < st) continue;
+                    char c = para[k];
+                    if (c == '.' || c == '?' || c == '!' || c == '\u2026' || c == '~')
+                    {
+                        var piece = para.Substring(st, i - st).Trim();
+                        if (piece.Length > 0) list.Add(piece);
+                        st = i + 1;
+                    }
+                }
+                var last = para.Substring(st).Trim();
+                if (last.Length > 0 || list.Count == 0) list.Add(last);
+            }
+            return list;
+        }
+
+        /// <summary>문장을 폭에 맞춰 줄로 나눈다. measure 는 문자열 폭. 공백에서만 자르고, 공백 없이 긴 덩어리만 글자로 자른다.</summary>
+        public static List<string> WrapLines(string text, float width, System.Func<string, float> measure)
+        {
+            var lines = new List<string>();
+            foreach (var sentence in SplitSentences(text))
+            {
+                if (measure(sentence) <= width) { lines.Add(sentence); continue; }
+                string cur = "";
+                foreach (var word in sentence.Split(' '))
+                {
+                    if (word.Length == 0) continue;
+                    string tryLine = cur.Length == 0 ? word : cur + " " + word;
+                    if (measure(tryLine) <= width) { cur = tryLine; continue; }
+                    if (cur.Length > 0) lines.Add(cur);
+                    cur = word;
+                    // 한 단어가 폭보다 길면 (드묾) 글자 단위로 나눈다
+                    while (measure(cur) > width && cur.Length > 1)
+                    {
+                        int n = cur.Length - 1;
+                        while (n > 1 && measure(cur.Substring(0, n)) > width) n--;
+                        lines.Add(cur.Substring(0, n)); cur = cur.Substring(n);
+                    }
+                }
+                if (cur.Length > 0) lines.Add(cur);
+            }
+            return lines;
+        }
+
+        /// <summary>줄바꿈한 대사를 상자 높이에 맞게 페이지로 나눈다 (페이지는 줄 단위로만 나뉜다).</summary>
         public List<string> Paginate(string text)
         {
             var pages = new List<string>();
@@ -292,33 +362,28 @@ namespace EW
             var gen = new TextGenerator();
             var settings = bodyText.GetGenerationSettings(new Vector2(width, 0));
             settings.verticalOverflow = VerticalWrapMode.Overflow;
+            settings.horizontalOverflow = HorizontalWrapMode.Overflow;
             float scale = bodyText.pixelsPerUnit > 0 ? bodyText.pixelsPerUnit : 1f;
+            var lines = WrapLines(text, width - 2f, s => gen.GetPreferredWidth(s, settings) / scale);
             bool Fits(string s) => gen.GetPreferredHeight(s, settings) / scale <= maxH + 0.5f;
-            if (Fits(text)) { pages.Add(text); return pages; }
-            string rest = text;
-            int guard = 0;
-            while (rest.Length > 0 && guard++ < 20)
+            string page = "";
+            foreach (var line in lines)
             {
-                if (Fits(rest)) { pages.Add(rest); break; }
-                int cut = rest.Length - 1;
-                while (cut > 1 && !Fits(rest.Substring(0, cut))) cut--;
-                // 마침표·쉼표·공백에서 끊는다
-                int best = -1;
-                for (int i = cut; i > cut / 2; i--)
-                {
-                    char c = rest[i - 1];
-                    if (c == '.' || c == '!' || c == '?' || c == '…' || c == ',') { best = i; break; }
-                }
-                if (best < 0) for (int i = cut; i > cut / 2; i--) if (rest[i - 1] == ' ') { best = i; break; }
-                if (best < 0) best = cut;
-                pages.Add(rest.Substring(0, best).TrimEnd());
-                rest = rest.Substring(best).TrimStart();
+                string tryPage = page.Length == 0 ? line : page + "\n" + line;
+                if (page.Length > 0 && !Fits(tryPage)) { pages.Add(page); page = line; }
+                else page = tryPage;
             }
+            if (page.Length > 0 || pages.Count == 0) pages.Add(page);
             return pages;
         }
 
+        /// <summary>일반 플레이의 글자 출력 속도 (초당 글자 수) = action_tuning.json ui.textCharsPerSecond x 설정 메뉴 글자 속도.</summary>
+        public static float CharsPerSecond => ActionTuning.I.ui.textCharsPerSecond * GameSettings.TextSpeed;
+        /// <summary>마지막으로 시작한 페이지의 시각 (테스트 측정용).</summary>
+        public static float LastPageStart;
+
         /// <summary>한 줄을 타자기 효과로 출력하고 넘기기 입력을 기다린다. 출력 중 결정 키는 현재 페이지를 완성한다.</summary>
-        public IEnumerator Line(string speakerName, string text, bool narration, bool alreadySeen = false)
+        public IEnumerator Line(string speakerName, string text, bool narration, bool alreadySeen = false, System.Action onFirstGlyph = null)
         {
             Show(true);
             SetSpeaker(speakerName, narration);
@@ -327,10 +392,14 @@ namespace EW
             arrow.enabled = false;
             yield return null;   // 레이아웃 계산 + 이전 프레임의 확인 입력이 바로 넘기지 않도록
             var pages = Paginate(text);
+            var ut = ActionTuning.I.ui;
             for (int p = 0; p < pages.Count; p++)
             {
                 string page = pages[p];
-                float cps = 23f * GameSettings.TextSpeed;
+                // 2026-11-27 4차 1번: 줄(페이지)이 시작된 뒤 dialogueInputDelay 동안은 넘기기 입력을 무시한다
+                float pageStart = Time.unscaledTime;
+                LastPageStart = pageStart;
+                float cps = CharsPerSecond;
                 float shown = 0;
                 int blip = 0;
                 arrow.enabled = false;
@@ -341,19 +410,31 @@ namespace EW
                     int n = Mathf.Min(page.Length, (int)shown);
                     if (n / 3 > blip) { blip = n / 3; if (!narration) Sfx.Play("sfx_text", 0.35f, 1f + (blip % 3) * 0.04f); }
                     bodyText.text = page.Substring(0, n);
+                    if (onFirstGlyph != null && n > 0)
+                    {
+                        onFirstGlyph();
+                        onFirstGlyph = null;
+                    }
                     // 대화창이 막 열린 순간의 같은 입력은 무시한다
-                    if (GameInput.AdvanceDown && Time.unscaledTime - openedAt > 0.12f) { shown = page.Length; break; }
+                    if (n >= page.Length) break;   // 다 찍힌 프레임에 바로 넘기기 대기로 (그 다음 프레임의 키를 놓치지 않게)
+                    if (Time.unscaledTime - pageStart >= ut.dialogueInputDelay && GameInput.AdvanceDown) { shown = page.Length; break; }
                     yield return null;
                 }
                 bodyText.text = page;
+                if (onFirstGlyph != null && page.Length > 0)
+                {
+                    onFirstGlyph();
+                    onFirstGlyph = null;
+                }
                 arrow.text = p < pages.Count - 1 ? "▶" : "▼";
-                yield return null;   // 완성에 쓴 입력과 다음 진행 입력을 분리
+                // 완성에 쓴 키는 이번 프레임에 이미 소비됐고, 다음 프레임에는 새로 누른 순간만 넘긴다 (누르고 있으면 반복하지 않는다)
+                if (GameInput.AutoAdvance) yield return null;   // 자동 테스트: 완성된 줄이 적어도 한 프레임은 보이게
                 float blink = 0;
                 while (true)
                 {
                     blink += Time.unscaledDeltaTime;
                     arrow.enabled = (blink % 0.8f) < 0.5f;
-                    if (GameInput.AdvanceDown) break;
+                    if (Time.unscaledTime - pageStart >= ut.dialogueInputDelay && GameInput.AdvanceDown) break;
                     if (alreadySeen && GameInput.FastForward && blink > 0.05f) break;
                     if (GameInput.AutoReadDelay > 0 && blink >= GameInput.AutoReadDelay + page.Length * 0.03f) break;
                     yield return null;
@@ -379,7 +460,7 @@ namespace EW
     /// </summary>
     public class PortraitLayer
     {
-        class Slot { public RectTransform rt; public Image img; public string who; public float alpha, targetAlpha, dim, targetDim; public float slide; }
+        class Slot { public RectTransform rt; public Image img; public Sprite normalSprite; public string who, expression; public float alpha, targetAlpha, dim, targetDim; public float slide; }
         readonly Canvas canvas;
         readonly RectTransform frame;
         readonly Slot left, right;
@@ -420,20 +501,47 @@ namespace EW
             Rect r = ps != null ? ps.DisplayRect : new Rect(0, 0, Screen.width, Screen.height);
             frame.anchoredPosition = r.position;
             frame.sizeDelta = r.size;
+            var cfg = GameConfig.Load();
             foreach (var s in new[] { left, right })
             {
+                if (s.who == "venelle" && (s.alpha > 0 || s.targetAlpha > 0))
+                {
+                    var boss = Actor.Find("venelle")?.GetComponent<VenelleBoss>();
+                    s.img.sprite = boss != null && boss.Alive
+                        ? cfg?.GetPortrait("venelle", "battle_" + s.expression) ?? cfg?.GetPortrait("venelle", "battle") ?? s.normalSprite
+                        : s.normalSprite;
+                }
                 s.alpha = Mathf.MoveTowards(s.alpha, s.targetAlpha, Time.unscaledDeltaTime * 6f);
                 s.dim = Mathf.MoveTowards(s.dim, s.targetDim, Time.unscaledDeltaTime * 5f);
                 s.slide = Mathf.MoveTowards(s.slide, s.targetAlpha > 0 ? 0 : 1, Time.unscaledDeltaTime * 6f);
                 float h = r.height * heightRatio;
+                bool venelle = s.who == "venelle";
+                bool raised = venelle || s.who == "meilin";
+                float y = 0f;
+                if (raised)
+                {
+                    float tiles = venelle ? cfg?.venellePortraitRaiseTiles ?? 1f : cfg?.meilinPortraitRaiseTiles ?? 1f;
+                    h *= venelle ? cfg?.venellePortraitScale ?? 1f : cfg?.meilinPortraitScale ?? 1.2f;
+                    if (venelle && s.img.sprite != null) h *= s.img.sprite.rect.height / 900f;
+                    y = tiles * r.height / (2f * PixelScreen.OrthoSize);
+                }
                 float w = h * (s.img.sprite != null ? s.img.sprite.rect.width / s.img.sprite.rect.height : 0.66f);
+                if (raised && w > r.width) { h *= r.width / w; w = r.width; }
                 s.rt.sizeDelta = new Vector2(w, h);
                 bool isLeft = s == left;
                 float x = (isLeft ? 1 : -1) * (r.width * 0.16f) + (isLeft ? -1 : 1) * s.slide * r.width * 0.04f;
-                s.rt.anchoredPosition = new Vector2(x, 0);
+                if (raised)
+                {
+                    float center = Mathf.Clamp(isLeft ? x : r.width + x, w * 0.5f, r.width - w * 0.5f);
+                    x = isLeft ? center : center - r.width;
+                }
+                if (s.who == "raviel") y = r.height / (2f * PixelScreen.OrthoSize);
+                s.rt.anchoredPosition = new Vector2(x, y);
                 float k = 1f - 0.45f * s.dim;
                 s.img.color = new Color(k, k, k, s.alpha);
-                s.rt.localScale = Vector3.one * (1f - 0.03f * s.dim);
+                float sc = 1f - 0.03f * s.dim;
+                // 오른쪽 자리에서 그림 방향이 반대인 인물은 좌우 반전 (플레이 메모 M32: 라비엘)
+                s.rt.localScale = new Vector3(s == right && FlipOnRight.Contains(s.who) ? -sc : sc, sc, 1);
                 s.img.enabled = s.alpha > 0.001f && s.img.sprite != null;
             }
         }
@@ -442,9 +550,18 @@ namespace EW
         public void Apply(DLine l, DialogueDB db)
         {
             if (l.hide) { HideAll(); return; }
-            if (string.IsNullOrEmpty(l.e)) { Focus(null); return; }   // 표정 지정이 없는 줄: 그대로 두고 강조만 해제
             string who = string.IsNullOrEmpty(l.p) ? l.s : l.p;
             string side = string.IsNullOrEmpty(l.pos) ? db.SideOf(who) : l.pos;
+            bool narration = l.s == "narr" || l.s == "sys";
+            var cfg = GameConfig.Load();
+            bool hasArt = !string.IsNullOrEmpty(l.e) && cfg != null && cfg.GetPortrait(who, l.e) != null;
+            if (!hasArt)
+            {
+                // 2026-11-26 플레이 메모 M17, M37: 그림이 없는 인물이 말하면 그 자리에 남아 있던 다른 인물 그림(베넬, 라비엘)을 내린다
+                if (!narration) { var s = side == "L" ? left : right; if (s.who != who) s.targetAlpha = 0; }
+                Focus(narration ? null : who);
+                return;
+            }
             Show(who, l.e, side == "L");
             Focus(who);
         }
@@ -459,7 +576,8 @@ namespace EW
             if (other.who == who) other.targetAlpha = 0;
             if (s.who != who) { s.alpha = 0; s.slide = 1; }
             s.who = who;
-            s.img.sprite = sp;
+            s.expression = expr;
+            s.normalSprite = s.img.sprite = sp;
             s.targetAlpha = 1;
         }
 
@@ -469,6 +587,9 @@ namespace EW
             foreach (var s in new[] { left, right })
                 s.targetDim = who == null || s.targetAlpha <= 0 ? 0 : (s.who == who ? 0 : 1);
         }
+
+        /// <summary>오른쪽 자리에 설 때 좌우 반전할 인물 (그림이 오른쪽을 보고 그려진 경우).</summary>
+        public static readonly System.Collections.Generic.HashSet<string> FlipOnRight = new System.Collections.Generic.HashSet<string> { "raviel" };
 
         public void Hide(string who) { foreach (var s in new[] { left, right }) if (s.who == who) s.targetAlpha = 0; }
         public void HideAll() { left.targetAlpha = 0; right.targetAlpha = 0; }

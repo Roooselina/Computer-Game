@@ -5,18 +5,19 @@ using UnityEngine;
 namespace EW.EditorTools
 {
     /// <summary>
-    /// 4~6장 맵 (2026-11-15): 관찰 휴게실(M15) 오른쪽 출구 → 화물 승강장 이후. GDD 5장 표의 맵 ID 를 그대로 쓴다.
-    /// 16 화물 승강장 / 17 폐기소 거처 / 18 물 펌프실 / 19 폐품 시장★ / 20 유지보수 터널 / 21 정비 작업장 /
-    /// 22 컨베이어 홀 / 23 수직 배선통로 / 24 공동 세탁실(숙소 복도, 7장 수용동 연결문) / 25 베넬의 방 / 26 기숙사 옥상★.
-    /// 그림은 기존 개별 도트(연구소 타일·소품·패럴랙스 레이어)와 Tools/ch4_6_art_gen.py 의 개별 임시 소품으로 조립한다 — 통짜 배경 없음.
+    /// 2026-11-25 스토리 재구성 (Docs/기획/REBUILD_PLAN.md 2장): 기존 ID 를 다시 쓰는 맵.
+    /// 16 화물 승강기 / 17 생존자 거처 / 18 텐트 / 19 쓰레기집과 매점 / 20, 21 지하 처리소 / 22 포식자 추격 수로 /
+    /// 23 비상 계단 / 24 숙소 복도 / 25 베넬의 방.
+    /// 회색 박스 단계: 지형과 출구, 사건 위치만 맞춘다. 그림과 스케치 구도는 단계 4. 출구는 world_layout.json (LExit, LDoor).
+    /// 그림은 기존 개별 도트와 소품만 쓴다 (새 그림 없음).
     /// </summary>
     public static partial class EWRooms
     {
         static IEnumerable<RoomDef> UndergroundRooms()
         {
-            yield return M16(); yield return M17(); yield return M18(); yield return M19();
+            yield return M59(); yield return M16(); yield return M17(); yield return M18(); yield return M60();   // 2026-11-26: M19 삭제 (M17 로 합침), 밤 장면은 M60
             yield return M20(); yield return M21(); yield return M22(); yield return M23();
-            yield return M24(); yield return M25(); yield return M26();
+            yield return M24(); yield return M25();
         }
 
         static GameObject PropU(Ctx c, Vector2 pos, string name, int order = -3, float scale = 1f) => c.Decor(pos, Ctx.S(name), order, scale, name);
@@ -53,528 +54,379 @@ namespace EW.EditorTools
             return it;
         }
 
-        static FlagTrigger Trigger(Ctx c, string name, string ev, string allFlags = null, string doneFlag = null, string noneFlag = null, string deviceOff = null, Rect? zone = null)
+        /// <summary>회색 박스용 큰 덩어리 (그림 자리: 포식자, 분쇄기, 기계 등). 색만 다른 사각형.</summary>
+        static GameObject Block(Ctx c, Vector2 bottomCenter, float w, float h, Color col, int order = -6, string name = "Block")
         {
-            var go = c.Obj("Trigger_" + name, Vector2.zero);
-            var t = go.AddComponent<FlagTrigger>();
-            t.eventId = ev; t.allFlags = allFlags; t.doneFlag = doneFlag; t.noneFlag = noneFlag; t.deviceOffId = deviceOff;
-            if (zone.HasValue) { t.useZone = true; t.zone = zone.Value; }
-            return t;
+            var px = Ctx.P0("Tile_Pixel"); float s = px != null ? px.bounds.size.x : 0.125f;
+            var go = c.Obj(name, bottomCenter + new Vector2(0, h / 2f));
+            var sr = c.Sprite(go, px, order); sr.color = col;
+            go.transform.localScale = new Vector3(w / s, h / s, 1);
+            return go;
         }
 
-        // ================================================================ 16 화물 승강장: 위층은 봉쇄, 아래로만 가는 화물 승강기 (두 층)
+        static readonly Color Dim = new Color(0.16f, 0.15f, 0.17f);
+
+        // ================================================================ 59 화물 승강기 승강장 (2026-11-26 플레이 메모 M16): 탑승과 추락
+        static RoomDef M59()
+        {
+            var g = Box(26, 12);
+            var r = R("M59", "M59_LiftLanding", "화물 승강기 승강장", Theme.Lab, g.Rows());
+            r.ambience = "amb_lab_alarm"; r.useAlarmAmbience = true;
+            r.layers = c => EWSceneBuilder.LabLayers(c, 1);
+            r.extra = c =>
+            {
+                float f = c.H - 11;
+                c.Spawn(2, 10, "start", 1);
+                // 승강기 통로와 승강기 칸 (오른쪽). 칸은 연출에서 아래로 떨어진다
+                var shaft = PropU(c, new Vector2(20.5f, f), "U_LiftShaft", -20); shaft.transform.localScale = new Vector3(1.2f, 1.8f, 1);
+                var deck = PropU(c, new Vector2(20.5f, f - 0.2f), "U_LiftDeck", 3);
+                c.Mark("lift_deck", Vector2.zero, deck);
+                c.Mark("lift_in", new Vector2(20.2f, f)); c.Mark("lift_in2", new Vector2(21.3f, f));
+                foreach (var x in new[] { 6f, 14f }) c.Alarm(new Vector2(x, f + 5.2f));
+            };
+            return r;
+        }
+
+        // ================================================================ 16 화물 승강기 (Notes E2): 추락한 자리 -> 찌그러진 문 -> 음산한 입구 해킹 (탑승과 추락은 M59)
         static RoomDef M16()
         {
-            var g = Box(56, 16);
-            g.Rect(0, 7, 30, 15, '#');           // 위 층 바닥
-            g.Rect(31, 3, 31, 6, '|');           // 승강로 가장자리 (떨어지지 않게)
-            g.Rect(0, 3, 0, 6, '.');             // 왼쪽 출구 (관찰 휴게실)
-            g.Rect(55, 11, 55, 14, '.');         // 오른쪽 출구 (폐기소)
-            g.Set(15, 6, 'k').Set(45, 14, 'k');
-            var r = R("M16", "M16_CargoLift", "화물 승강장", Theme.Lab, g.Rows());
-            r.ambience = "amb_lab_dark";
-            r.layers = c =>
-            {
-                UnderLayers(c, 1, 0.22f);
-                c.Layer(Ctx.S("L_Crane"), new Vector2(46f, c.H - 16f), -30, 0.15f, new Color(0.55f, 0.52f, 0.5f), 1f, "Crane");
-            };
-            r.extra = c =>
-            {
-                float up = c.H - 7, low = c.H - 15;
-                c.Spawn(2, 6, "start", 1); c.Spawn(28, 6, "lift_top", 1); c.Spawn(35, 14, "lift_bottom", 1); c.Spawn(53, 14, "from_shelter", -1);
-                c.Exit(0, 3, 0, 6, "M15", "from_lift");
-                c.Exit(55, 11, 55, 14, "M17", "start");
-                // 승강로 틀 + 위쪽 봉쇄 셔터 (붉은 경고등)
-                var shaft = PropU(c, new Vector2(34.5f, low), "U_LiftShaft", -20); shaft.transform.localScale = new Vector3(1f, 2.6f, 1);
-                PropU(c, new Vector2(34.5f, up + 2.4f), "U_SealShutter", -6);
-                c.Glow(new Vector2(34.5f, up + 5.1f), 1.6f, new Color(1f, 0.25f, 0.2f, 0.35f), -5);
-                High(c, new Vector2(33.4f, up), null, "m16_seal", "c4_seal_look", "올려다보기", null, 2.6f);
-                // 승강기 발판: 위층(기본) ↔ 아래층(m16_lift_down)
-                var deck = PropU(c, new Vector2(34.5f, up - 0.3f), "U_LiftDeck", 3);
-                var fv = c.FlagSwitch("LiftDeck", "m16_lift_down");
-                fv.target = deck.GetComponent<SpriteRenderer>(); fv.setOffset = new Vector3(0, low - up, 0);
-                c.Mark("lift_deck", Vector2.zero, deck);
-                // 조작반 (위·아래 둘 다 같은 사건)
-                var fr = Ctx.SF("U_LiftPanel");
-                var pu = c.Inspect(c.Cell(29, 6), fr.ElementAtOrDefault(0), "m16_panel_top", null, ev: "m16_lift", prompt: "승강기 조작반");
-                var pl = c.Inspect(c.Cell(38, 14), fr.ElementAtOrDefault(1), "m16_panel_bottom", null, ev: "m16_lift", prompt: "승강기 조작반");
-                c.Inspect(c.Cell(5, 6), Ctx.P0("Prop_PosterEmblem"), "m16_sign", "c4_platform_sign", order: -6, prompt: "안내판");
-                // 아래층: 화물 상자 사이를 도는 드론 (선택 경로: 숨거나, 간섭으로 잠깐 멈추고 지나간다)
-                c.Guard(48, 14, "M16_drone", "capture_drone", 40.5f, 53.5f, -1, null, true, 3.0f);
-                c.HideCover(43.2f, low, "S_HideRack");
-                c.Crate(50.75f, low);
-                c.BgBox(41f, low); c.BgBox(52f, low);
-                foreach (var x in new[] { 8f, 20f }) c.BgBox(x, up);
-                c.Checkpoint(1, 3, 2, 6);
-                c.Checkpoint(33, 11, 36, 14);
-                c.BubbleZone(18, 2, 24, 6, "walk");
-                c.Rest(c.Cell(24, 6), Ctx.P0("Prop_Bench"), "m16_bench", "Bench_M16");
-                c.WorkLamp(new Vector2(12f, up + 4.2f), "c3_boss_done", 2.8f);
-                c.WorkLamp(new Vector2(46f, low + 4.6f), "c3_boss_done", 3.2f);
-            };
-            r.useAlarmAmbience = false;
-            return r;
-        }
-
-        // ================================================================ 17 폐기소 거처: 버려진 설비로 버티는 생존자들
-        static RoomDef M17()
-        {
-            var g = Box(50, 12);
-            g.Rect(0, 7, 0, 10, '.').Rect(49, 7, 49, 10, '.');
-            var r = R("M17", "M17_WasteShelter", "폐기소 거처", Theme.Lab, g.Rows());
-            r.ambience = "amb_lab_dark";
-            r.layers = c =>
-            {
-                UnderLayers(c, 0, 0.3f);
-                // 뒤쪽 벽에 쌓인 폐기 설비 (어둡게)
-                foreach (var (x, n) in new[] { (4f, "S_Lockers"), (16f, "S_Jar1"), (31f, "S_PartsBin"), (43f, "S_Lockers") })
-                    c.Layer(Ctx.S(n), new Vector2(x, c.H - 11f), -34, 0.05f, new Color(0.3f, 0.3f, 0.32f), 1f, "Junk");
-            };
-            r.extra = c =>
-            {
-                float f = c.H - 11;
-                c.Spawn(2, 10, "start", 1); c.Spawn(33, 10, "from_pump", -1); c.Spawn(39, 10, "from_market", -1); c.Spawn(47, 10, "from_tunnel", -1);
-                c.Spawn(8, 10, "meet", 1);
-                c.Exit(0, 7, 0, 10, "M16", "from_shelter");
-                c.Exit(49, 7, 49, 10, "M20", "start", requireFlag: "waste_resolved", blockedDialogue: "waste_exit_wait");
-                c.Checkpoint(1, 7, 2, 10);
-                // 입구 바리케이드 (고철) — 처음엔 생존자들이 그 뒤에서 파이프를 든다
-                PropU(c, new Vector2(10.2f, f), "U_Barricade", -2);
-                // 생활 공간: 방수포 지붕·난로·상자 침대·빨랫줄·빈 물통·벽의 날짜 금·대피실 해치
-                PropU(c, new Vector2(23f, f + 3.4f), "U_Tarp", -4, 1f);
-                c.Anim(new Vector2(24.2f, f), Ctx.SF("U_Stove"), 4, -1, "Stove");
-                c.Glow(new Vector2(24.2f, f + 0.8f), 1.8f, new Color(1f, 0.6f, 0.25f, 0.22f), -2, null, true);
-                PropU(c, new Vector2(28.5f, f), "U_CrateBed", -2); PropU(c, new Vector2(30.4f, f), "U_CrateBed", -2);
-                PropU(c, new Vector2(15.5f, f + 2.6f), "U_LaundryLine", -4);
-                var jugs = Ctx.SF("U_Jug");
-                for (int i = 0; i < 3; i++) c.Frames(new Vector2(19.3f + i * 0.55f, f), jugs, -1, "Jug", ("waste_water_on", 1));
-                c.Inspect(new Vector2(20f, f), null, "m17_jugs", null, ev: "waste_jugs", prompt: "물통", range: 0.8f);
-                PropU(c, new Vector2(31.8f, f + 1.4f), "U_Tally", -5);
-                c.Inspect(new Vector2(31.8f, f + 0.2f), null, "m17_tally", "c4_tally", prompt: "벽의 금", range: 0.8f);
-                var hatch = c.Inspect(c.Cell(17, 10), Ctx.P("Prop_Door").ElementAtOrDefault(0), "m17_hatch", null, ev: "waste_hatch", order: -4, prompt: "대피실");
-                hatch.transform.localScale = new Vector3(0.8f, 0.8f, 1);
-                // F 와 008
-                c.Actor(22, 10, "f", "f", -1, null, null, null, "Idle");
-                c.Actor(26, 10, "kid008", "kid008", -1, null, null, null, "Idle");
-                Talk(c, c.Cell(22, 10), "m17_f", "waste_f", "F", "waste_met");
-                Talk(c, c.Cell(26, 10), "m17_008", "waste_008", "008", "waste_met", 0.9f);
-                // 겁먹은 생존자 셋 (교섭이 깨지면 실시간 비살상 충돌)
-                var junk = Ctx.S("U_Part"); var shadow = Ctx.S("FX_GlowSoft");
-                void Sv(string id, float x, string art)
-                {
-                    var go = c.Obj("Survivor_" + id, new Vector2(x, f));
-                    var sv = go.AddComponent<Scavenger>(); sv.id = id; sv.artId = art; sv.minX = 3f; sv.maxX = 31f; sv.junkSprite = junk; sv.shadowSprite = shadow;
-                }
-                Sv("a", 11.6f, "survivorA"); Sv("b", 13.4f, "survivorB"); Sv("c", 16.2f, "survivorA");
-                Talk(c, new Vector2(13.4f, f), "m17_survivors", "waste_survivors", "생존자들", "waste_resolved", 1.2f);
-                Trigger(c, "WasteFightEnd", "waste_fight_end", "waste_fight,waste_calm_a,waste_calm_b,waste_calm_c", "waste_fight_done");
-                c.EventZone(5, 7, 6, 10, "waste_meet");
-                // 문: 물 펌프실 / 폐품 시장 (만난 뒤)
-                var pd = c.Door(33, 10, "M18", "start", "물 펌프실"); pd.requireFlag = "waste_met"; pd.lockedDialogue = "waste_door_wait";
-                var md = c.Door(39, 10, "M19", "start", "폐품 시장"); md.requireFlag = "waste_met"; md.lockedDialogue = "waste_door_wait";
-                // 안쪽 통로 바리케이드: 해결되면 치운다
-                var inner = PropU(c, new Vector2(46.5f, f), "U_Barricade", -2);
-                c.FlagSwitch("InnerBarricade", "waste_resolved", null, new[] { inner });
-                c.BubbleZone(18, 2, 30, 10, "rest");
-            };
-            return r;
-        }
-
-        // ================================================================ 18 물 펌프실: 고인 물 → 차단기 → 이음쇠 → 가동
-        static RoomDef M18()
-        {
-            var g = Box(30, 12);
-            g.Rect(1, 10, 11, 10, '#').Rect(22, 10, 28, 10, '#');      // 양옆 바닥이 한 칸 높고 가운데가 물 고인 구덩이
-            var r = R("M18", "M18_PumpRoom", "물 펌프실", Theme.Lab, g.Rows());
-            r.ambience = "amb_lab_dark";
-            r.layers = c => UnderLayers(c, 1, 0.25f);
-            r.extra = c =>
-            {
-                float side = c.H - 10, pit = c.H - 11;
-                c.Spawn(3, 9, "start", 1);
-                c.Door(2, 9, "M17", "from_pump", "거처로");
-                var rig = c.Obj("PumpRig", Vector2.zero).AddComponent<PumpRig>();
-                rig.basinX0 = 12f; rig.basinX1 = 22f; rig.basinBottom = pit; rig.basinFull = pit + 1.75f;
-                var px = Ctx.P0("Tile_Pixel");
-                var body = c.Obj("WaterBody", new Vector2(17f, pit + 0.8f));
-                var bsr = c.Sprite(body, Ctx.S("U_WaterFill"), 6); bsr.drawMode = SpriteDrawMode.Tiled; bsr.size = new Vector2(10f, 1.6f);
-                rig.waterBody = bsr;
-                var top = c.Obj("WaterTop", new Vector2(17f, pit + 1.75f));
-                var tsr = c.Sprite(top, Ctx.SF("U_WaterTop").FirstOrDefault(), 7); tsr.drawMode = SpriteDrawMode.Tiled; tsr.size = new Vector2(10f, 0.19f);
-                rig.waterTop = tsr; rig.waterTopFrames = Ctx.SF("U_WaterTop");
-                var pumpFr = Ctx.SF("U_Pump");
-                var pump = c.Obj("Pump", new Vector2(16.5f, pit)); rig.pump = c.Sprite(pump, pumpFr.FirstOrDefault(), 4); rig.pumpFrames = pumpFr;
-                rig.couplingPos = new Vector2(16.9f, pit + 0.5f);
-                var brFr = Ctx.SF("U_Breaker");
-                var br = c.Obj("Breaker", new Vector2(25f, side + 0.4f)); rig.breaker = c.Sprite(br, brFr.FirstOrDefault(), 2); rig.breakerFrames = brFr;
-                var vFr = Ctx.SF("U_Valve");
-                var va = c.Obj("Valve", new Vector2(9f, side)); rig.valve = c.Sprite(va, vFr.FirstOrDefault(), 2); rig.valveFrames = vFr;
-                // 상태판: 수위 / 전원 / 이음쇠 램프 (그림 아이콘 + 색)
-                var board = c.Obj("StatusBoard", new Vector2(5.5f, side + 1.3f));
-                var bs = c.Sprite(board, px, -2); bs.color = new Color(0.16f, 0.18f, 0.2f); board.transform.localScale = new Vector3(2.2f / 0.125f, 1.3f / 0.125f, 1);
-                SpriteRenderer Lamp(float x, string icon)
-                {
-                    c.Decor(new Vector2(x, side + 1.45f), Ctx.S(icon), -1, 0.7f, "BoardIcon");
-                    var l = c.Obj("Lamp", new Vector2(x, side + 0.95f)); var sr = c.Sprite(l, px, -1); l.transform.localScale = new Vector3(3f, 2f, 1); return sr;
-                }
-                rig.lampWater = Lamp(4.8f, "U_WaterTop"); rig.lampPower = Lamp(5.5f, "S_IconPower"); rig.lampPart = Lamp(6.2f, "U_Part");
-                // 거처로 가는 물관 (가동하면 물빛이 흐른다)
-                var pipe = c.Obj("PipeToShelter", new Vector2(11.5f, pit + 2.7f)); var psr = c.Sprite(pipe, Ctx.S("U_PipeH"), -3); psr.drawMode = SpriteDrawMode.Tiled; psr.size = new Vector2(11f, 0.5f);
-                var flow = c.Obj("PipeFlow", new Vector2(11.5f, pit + 2.7f)); var fsr = c.Sprite(flow, px, -2); flow.transform.localScale = new Vector3(11f / 0.125f, 0.12f / 0.125f, 1);
-                rig.pipeFlow = fsr;
-                PropU(c, new Vector2(27.4f, side), "U_PartShelf", -2);
-                void Ctl(string name, Vector2 at, PumpRig.Role role, float range = 0.9f)
-                {
-                    var go = c.Obj("Pump_" + name, at);
-                    var pc = go.AddComponent<PumpControl>(); pc.id = "m18_" + name; pc.role = role; pc.range = range; pc.rangeY = 1.2f; pc.promptOffset = new Vector2(0, 1.6f);
-                }
-                Ctl("valve", new Vector2(9f, side), PumpRig.Role.Valve);
-                Ctl("breaker", new Vector2(25f, side), PumpRig.Role.Breaker);
-                Ctl("coupling", new Vector2(17.6f, pit), PumpRig.Role.Coupling, 1.1f);
-                Ctl("board", new Vector2(5.5f, side), PumpRig.Role.Board);
-                Ctl("shelf", new Vector2(27.4f, side), PumpRig.Role.Shelf);
-                c.EventZone(4, 6, 5, 9, "m18_enter");
-            };
-            return r;
-        }
-
-        // ================================================================ 19 폐품 시장 (선택): 짧은 조사·교환
-        static RoomDef M19()
-        {
-            var g = Box(34, 12);
-            var r = R("M19", "M19_JunkMarket", "폐품 시장", Theme.Lab, g.Rows());
-            r.ambience = "amb_lab_dark";
-            r.layers = c => UnderLayers(c, 0, 0.3f);
-            r.extra = c =>
-            {
-                float f = c.H - 11;
-                c.Spawn(3, 10, "start", 1);
-                c.Door(2, 10, "M17", "from_market", "거처로");
-                PropU(c, new Vector2(9.5f, f), "U_StallA", -3);
-                c.Frames(new Vector2(7.6f, f + 1.6f), Ctx.SF("U_Lantern"), -1, "Lantern", ("market_lantern_lit", 1));
-                c.Actor(11, 10, "trader", "survivorB", -1, null, null, null, "Idle");
-                Talk(c, c.Cell(11, 10), "m19_trader", "market_lantern", "등불 장수");
-                PropU(c, new Vector2(19.5f, f), "U_StallB", -3);
-                c.Actor(21, 10, "scrapper", "survivorA", -1, null, null, null, "Idle");
-                Talk(c, c.Cell(21, 10), "m19_scrap", "market_scrap", "고물 장수");
-                c.Decor(new Vector2(24.5f, f + 1.2f), Ctx.P0("Prop_PosterEmblem"), -5, 1, "NoteBoard");
-                High(c, new Vector2(24.5f, f), null, "m19_board", "market_board", "쪽지 판", null, 2.6f);
-                // 008 의 여덟 개의 선 (선택 이야기)
-                c.Actor(29, 10, "kid008_m", "kid008", -1, "waste_met", null, null, "Draw");
-                c.Frames(new Vector2(28.2f, f), Ctx.SF("U_ChalkLines"), -1, "Chalk", ("side_lines_done", 1));
-                Talk(c, c.Cell(29, 10), "m19_lines", "market_lines", "008", "waste_met", 1.0f);
-                c.EventZone(4, 7, 5, 10, "m19_enter");
-            };
-            return r;
-        }
-
-        // ================================================================ 20 유지보수 터널 (5장 시작): 낮은 천장, 순찰, CCTV
-        static RoomDef M20()
-        {
-            var g = Box(60, 12);
-            g.Rect(0, 7, 0, 10, '.').Rect(59, 7, 59, 10, '.');
-            g.Rect(22, 1, 32, 9, '#');          // 낮은 천장 (웅크려 지나간다)
-            g.Set(27, 10, 'k');
-            var r = R("M20", "M20_MaintTunnel", "유지보수 터널", Theme.Lab, g.Rows());
+            var g = Box(32, 12);
+            var r = R("M16", "M16_CargoLift", "화물 승강기", Theme.Lab, g.Rows());
             r.ambience = "amb_lab_dark";
             r.layers = c => UnderLayers(c, 1, 0.3f);
             r.extra = c =>
             {
                 float f = c.H - 11;
-                c.Spawn(2, 10, "start", 1); c.Spawn(57, 10, "from_workshop", -1);
-                c.Exit(0, 7, 0, 10, "M17", "from_tunnel");
-                c.Exit(59, 7, 59, 10, "M21", "start");
-                c.Checkpoint(1, 7, 2, 10); c.Checkpoint(34, 7, 35, 10);
-                c.Puddle(13, 10, 3, "M20_puddle");
-                c.EventZone(18, 7, 19, 10, "m20_crawl_hint");
-                c.BubbleZone(19, 7, 22, 10, "low_ceiling");
-                c.Guard(45, 10, "M20_guard", "patrol_guard", 37.5f, 52.5f, -1);
-                c.Camera(new Vector2(41.5f, f + 4.4f), "M20_cam", -160f, -60f, 0.4f);
-                c.HideCover(38.6f, f, "S_HideSacks"); c.HideCover(53.4f, f, "S_HideRack");
-                c.Crate(47.75f, f, "S_CrateS");
-                c.ExposedWire(43, 10, "M20_wire", 1);
-                c.Tray(new Vector2(36.5f, f + 4.8f), "M20_tray");
-                c.Reinforce(new Vector2(58.5f, f + 3f));
-                foreach (var x in new[] { 8f, 40f, 50f }) c.WorkLamp(new Vector2(x, f + 4.6f), "c3_boss_done", 2.4f);
+                c.Spawn(4, 10, "start", 1); c.Spawn(13, 10, "crash", 1);
+                var shaft = PropU(c, new Vector2(5f, f), "U_LiftShaft", -20); shaft.transform.localScale = new Vector3(1f, 1.6f, 1);
+                PropU(c, new Vector2(5f, f - 0.2f), "U_LiftDeck", 3);
+                foreach (var x in new[] { 9f, 17f, 21f }) c.Decor(new Vector2(x, f), Ctx.S("U_Rubble"), -2, 1f, "Rubble");
+                c.Decor(new Vector2(27.5f, f), Ctx.SF("L_Door").FirstOrDefault(), -3, 1, "GrimGate");
+                var gate = c.Inspect(c.Cell(27, 10), null, "m16_gate", null, ev: "e2_gate", prompt: "음산한 입구", range: 1.2f);
+                gate.requireFlag = "e2_crash_done"; gate.promptOffset = new Vector2(0, 2.6f);
+                c.Glow(new Vector2(27.5f, f + 3f), 1.4f, new Color(0.5f, 0.9f, 0.6f, 0.2f), -1);
             };
-            r.useAlarmAmbience = false;
             return r;
         }
 
-        // ================================================================ 21 정비 작업장: 새 기술(펄스 버스트) 시험
-        static RoomDef M21()
+        // ================================================================ 17 생존자 거처 (Notes G2, H2): 쇠그물, F, 펌프
+        // 2026-11-26 플레이 메모: 가로 40 -> 20 (1/2), 세로 낮춤 (안쪽 10 -> 7), 위쪽은 검게 가리고 파이프를 많이, 누더기 NPC 둘 (앉음, 누움).
+        // M19 (쓰레기집과 매점) 를 지우고 매점과 쓰레기 더미를 이 맵으로 합쳤다. 오른쪽 문은 바로 텐트(M18)로.
+        static RoomDef M17()
         {
-            var g = Box(34, 12);
-            g.Rect(0, 7, 0, 10, '.').Rect(33, 7, 33, 10, '.');
-            var r = R("M21", "M21_Workshop", "정비 작업장", Theme.Lab, g.Rows());
-            r.layers = c => UnderLayers(c, 0, 0.12f);
+            var g = Box(20, 9);
+            g.Rect(19, 4, 19, 7, '.');   // 2026-11-27 플레이 메모 3차 6: 텐트는 문이 아니라 오른쪽 끝으로 걸어가면 넘어간다
+            g.Rect(0, 4, 0, 7, '.');     // 2026-11-27 5차 1번: 왼쪽 출구는 문이 아니라 파이프 (왼쪽 끝으로 걸어가도 넘어간다)
+            var r = R("M17", "M17_WasteShelter", "생존자 거처", Theme.Lab, g.Rows());
+            r.ambience = "amb_lab_dark";
+            r.layers = c =>
+            {
+                UnderLayers(c, 0, 0.3f);
+                foreach (var (x, n) in new[] { (3f, "S_Lockers"), (9f, "S_Jar1"), (15f, "S_PartsBin") })
+                    c.Layer(Ctx.S(n), new Vector2(x, c.H - 8f), -34, 0.05f, new Color(0.3f, 0.3f, 0.32f), 1f, "Junk");
+                // 위쪽을 검게 가린다
+                Block(c, new Vector2(c.room.W / 2f, c.H - 3.2f), c.room.W + 4, 3.4f, new Color(0.01f, 0.01f, 0.02f, 0.95f), 30, "TopDark");
+                // 2026-11-27 4차 5번: 가로 파이프 장식 (세로 파이프 대신, 어두운 색)
+                Pipes(c, "M17", c.H - 8f + 2.1f, c.H - 8f + 3.0f, 2, 2);
+            };
+            r.extra = c =>
+            {
+                float f = c.H - 8;
+                c.Spawn(2, 7, "start", 1); c.Spawn(2, 7, "from_pipe", 1); c.Spawn(17, 7, "from_house", -1); c.Spawn(2, 7, "from_gap", 1);
+                // 2026-11-27 5차 1번: 왼쪽 출구는 문 오브젝트 대신 파이프 입구. 쫓겨난 밤(i_out_done, j_night_done 전)에는 틈 통로(M60), 평소에는 쓰레기 홀(M49)
+                LPipe(c, "LeftPipe", new Vector2(1.3f, f), 1, new[] { "M17.gap", "M17.pipe" }, (0, 4, 0, 7));
+                c.Mark("pipe_left", new Vector2(1.3f, f));
+                LExit(c, "M17.house", 19, 4, 19, 7);
+                // 2026-11-27 플레이 메모 3차 5: 그물 장면 자리 (아이들이 왼쪽 끝 기둥에 가려지지 않게 안쪽으로)
+                c.Mark("net_lu", new Vector2(5.4f, f)); c.Mark("net_venelle", new Vector2(4.2f, f)); c.Mark("net_008", new Vector2(2.9f, f));
+                c.Mark("net_sv1", new Vector2(9.2f, f)); c.Mark("net_f_start", new Vector2(16.6f, f));
+                // 2026-11-27 플레이 메모 3차 7 -> 5차 1번: 베넬이 먼저 들어가 사라지고 루가 따라 들어가는 곳은 가운데 틈이 아니라 왼쪽 파이프 입구
+                c.Mark("gap", new Vector2(1.3f, f));
+                c.Checkpoint(2, 4, 3, 7);
+                PropU(c, new Vector2(9.5f, f + 3.0f), "U_Tarp", -4, 0.9f);
+                c.Anim(new Vector2(10.1f, f), Ctx.SF("U_Stove"), 4, -1, "Stove");
+                c.Glow(new Vector2(10.1f, f + 0.8f), 1.8f, new Color(1f, 0.6f, 0.25f, 0.22f), -2, null, true);
+                PropU(c, new Vector2(12.2f, f), "U_CrateBed", -2);
+                PropU(c, new Vector2(6.5f, f + 2.4f), "U_LaundryLine", -4);
+                // 배수 펌프 (Notes: 망가져서 물이 흐르지 않는다). 부품을 전하면 생존자들이 고친다.
+                Block(c, new Vector2(14.8f, f), 1.6f, 1.8f, new Color(0.25f, 0.3f, 0.32f), -3, "DrainPump");
+                // M19 에서 옮긴 작은 매점과 쓰레기 더미
+                PropU(c, new Vector2(5.2f, f), "U_StallA", -3);
+                c.Inspect(c.Cell(5, 7), null, "m17_shop", null, ev: "i_shop", prompt: "작은 매점", range: 0.9f).promptOffset = new Vector2(0, 2.2f);
+                foreach (var x in new[] { 16.4f, 17.4f }) c.Decor(new Vector2(x, f), Ctx.S("U_Rubble"), -2, 0.8f, "TrashPile");
+                // 2026-11-26 플레이 메모 B4: 아이들(루, 베넬, 008)은 왼쪽 (파이프 입구 쪽), 어른 NPC 들은 오른쪽에 모여 있다
+                Who(c, 3, 7, "kid008_shelter", "kid008", 1, true);
+                Who(c, 8, 7, "sv1", "survivorA", -1, true);
+                Who(c, 11, 7, "f_shelter", "f", -1, true);
+                // 널브러져 있는 누더기 생존자 둘 (정상적이지 않게 앉아 있거나 누워 있다). 누더기 옷 그림은 필요한 그림 목록
+                Who(c, 13, 7, "rag1", "survivorB", -1, false, "Sit");
+                Who(c, 16, 7, "rag2", "survivorA", -1, false, "Down");
+                // 그물 장면에만 나오는 막대 든 생존자 둘 (연출 중에만 보이고 끝나면 숨긴다)
+                Who(c, 10, 7, "sv_stick1", "survivorB", -1, true, "Guard", null, 0.6f);
+                Who(c, 11, 7, "sv_stick2", "survivorA", -1, true, "Guard", null, 0.9f);
+                // 텐트에서 쫓겨난 뒤 밖에서 기다리던 008 (옛 M60 의 kid008_ball)
+                c.Actor(12, 7, "kid008_out", "kid008", -1, "i_tent_done", "i_out_done", null, "Idle");
+            };
+            return r;
+        }
+
+        // ================================================================ 18 텐트 (Notes I): 생존자 회의
+        // 2026-11-26 플레이 메모 B6: 회의 때 맵이 갑자기 넓어지지 않게 임시 거처(M17)처럼 천장이 낮고 물건이 잔뜩 쌓인 좁은 방 (가로 30 -> 20).
+        // 드럼통 불을 기준으로 F 가 가장 앞(루 쪽)에 서고, 그 뒤로 사람들이 모두 왼쪽(루와 베넬)을 본다. 구석에는 생존자2가 검은 실루엣으로 웅크려 있다.
+        static RoomDef M18()
+        {
+            var g = Box(20, 9);
+            g.Rect(0, 4, 0, 7, '.');
+            var r = R("M18", "M18_PumpRoom", "텐트", Theme.Lab, g.Rows());
+            r.ambience = "amb_lab_dark";
+            r.layers = c =>
+            {
+                UnderLayers(c, 0, 0.32f);
+                foreach (var (x, n) in new[] { (2.5f, "S_Lockers"), (7f, "S_PartsBin"), (12.5f, "S_Jar1"), (17.5f, "S_Lockers") })
+                    c.Layer(Ctx.S(n), new Vector2(x, c.H - 8f), -34, 0.05f, new Color(0.3f, 0.28f, 0.28f), 1f, "Junk");
+                Block(c, new Vector2(c.room.W / 2f, c.H - 3.2f), c.room.W + 4, 3.4f, new Color(0.01f, 0.01f, 0.02f, 0.95f), 30, "TopDark");   // 낮은 천장
+                Pipes(c, "M18", c.H - 8f + 2.2f, c.H - 8f + 3.0f, 2, 2);   // 2026-11-27 4차 5번
+            };
+            r.extra = c =>
+            {
+                float f = c.H - 8;
+                c.Spawn(2, 7, "start", 1);
+                LExit(c, "M18.west", 0, 4, 0, 7);
+                PropU(c, new Vector2(13f, f + 2.6f), "U_Tarp", -4, 1.1f);
+                PropU(c, new Vector2(5.5f, f + 2.3f), "U_LaundryLine", -4);
+                foreach (var (x, s) in new[] { (4f, 0.7f), (16.6f, 0.9f), (18.8f, 0.8f) }) c.Decor(new Vector2(x, f), Ctx.S("U_Rubble"), -2, s, "TrashPile");
+                PropU(c, new Vector2(15.4f, f), "U_CrateBed", -3);
+                PropU(c, new Vector2(8.4f, f), "U_StallA", -5, 0.8f);
+                // 드럼통 불 (그림 자리: 기존 난로 그림 + 붉은 빛)
+                Block(c, new Vector2(11.2f, f), 0.9f, 1.1f, new Color(0.3f, 0.25f, 0.22f), -3, "DrumBarrel");
+                c.Anim(new Vector2(11.2f, f + 1.0f), Ctx.SF("U_Stove"), 4, -1, "DrumFire");
+                c.Glow(new Vector2(11.2f, f + 1.4f), 2.6f, new Color(1f, 0.55f, 0.2f, 0.3f), -2, null, true);
+                c.Mark("tent_fire", new Vector2(11.2f, f));
+                // F 가 가장 앞 (불 앞, 루 쪽), 사람들은 그 뒤 오른쪽으로 모두 왼쪽을 본다
+                Who(c, 10, 7, "f_tent", "f", -1, false, "Idle", "i_tent_done");
+                Who(c, 12, 7, "tent_a", "survivorA", -1, false, "Idle", "i_tent_done");
+                Who(c, 13, 7, "tent_b", "survivorB", -1, false, "Idle", "i_tent_done");
+                Who(c, 14, 7, "tent_c", "survivorA", -1, false, "Idle", "i_tent_done");
+                Who(c, 15, 7, "tent_d", "survivorB", -1, false, "Sit", "i_tent_done");
+                Who(c, 16, 7, "tent_e", "survivorA", -1, false, "Idle", "i_tent_done");
+                Who(c, 17, 7, "tent_f", "survivorB", -1, false, "Sit", "i_tent_done");
+                Who(c, 18, 7, "sv2", "survivorB", -1, false, "Sit", "i_tent_done");   // 구석에 웅크린 생존자2 (연출이 검은 실루엣으로 시작)
+            };
+            return r;
+        }
+
+        // ================================================================ 60 콘크리트 파이프 아래 (2026-11-26 플레이 메모 M18, Notes I, J): 생존자 영역 바깥, 밤
+        // 텐트에서 쫓겨난 뒤 루와 베넬이 몸을 꾸겨 넣는 콘크리트 파이프 아래. 작은 맵. 대화는 앉은 채로. 008 은 배경에 없다가 걸어 들어온다.
+        static RoomDef M60()
+        {
+            // 2026-11-27 플레이 메모 3차 7: 파이프 옆 틈새 = 이 맵 (NOTES_STORY 의 "파이프 틈새에 몸을 꾸겨넣은 루와 베넬", 밤 장면 자리).
+            // 문이 없는 검은 통로이고, 높이는 문 정도 (안쪽 2칸). 왼쪽 끝이 거처(M17)의 틈으로 이어진다.
+            var g = Box(18, 4);
+            g.Rect(0, 1, 0, 2, '.');
+            var r = R("M60", "M60_ConcretePipe", "파이프 틈 통로", Theme.Lab, g.Rows());
+            r.ambience = "amb_lab_dark";
+            r.bg = new Color(0.005f, 0.005f, 0.01f);
+            r.layers = c => { c.Darkness(0.8f, 40); Pipes(c, "M60", c.H - 3f + 1.75f, c.H - 3f + 1.85f, 1, 1, false); };
+            r.extra = c =>
+            {
+                float f = c.H - 3;
+                c.Spawn(1, 2, "start", 1); c.Spawn(1, 2, "from_tent", 1); c.Spawn(10, 2, "night", 1);
+                LExit(c, "M60.out", 0, 1, 0, 2);
+                // 낮은 천장 (그림 자리: 검은 콘크리트 띠)
+                Block(c, new Vector2(c.room.W / 2f, f + 2.5f), c.room.W + 2, 1f, new Color(0.05f, 0.05f, 0.06f), -3, "LowCeiling");
+                c.Mark("lu_bump", new Vector2(6.2f, f));
+                c.Mark("sit_lu", new Vector2(10.4f, f)); c.Mark("sit_venelle", new Vector2(11.5f, f));
+                c.Mark("kid008_enter", new Vector2(16.6f, f)); c.Mark("kid008_stop", new Vector2(13.4f, f));
+                // 008: 밤 장면에서 오른쪽 통로 안쪽에서 걸어 나온다 (처음에는 숨김)
+                Who(c, 16, 2, "kid008_night", "kid008", -1, true);
+            };
+            return r;
+        }
+
+        // ================================================================ 20 지하 처리소 1 (Notes F): 어둠, 루가 빛을 켠다
+        // 2026-11-26 플레이 메모: 가로 46 -> 38, 승강기에서 내린 높은 곳에서 계단을 따라 바닥으로 내려와야 오른쪽 문에 닿는다.
+        static RoomDef M20()
+        {
+            var g = Box(38, 12);
+            g.Rect(37, 7, 37, 10, '.');
+            g.Rect(1, 6, 7, 10, '#');                                     // 승강기에서 내린 높은 곳 (바닥보다 4칸 위)
+            g.Rect(8, 7, 8, 10, '%').Rect(9, 8, 9, 10, '%').Rect(10, 9, 10, 10, '%').Rect(11, 10, 11, 10, '%');   // 계단 (한 칸씩, 어두운 남색 계단 칸)
+            var r = R("M20", "M20_MaintTunnel", "지하 처리소 1", Theme.Lab, g.Rows());
+            r.ambience = "amb_lab_dark";
+            r.layers = c => { UnderLayers(c, 1, 0.45f); Pipes(c, "M20", c.H - 11f + 3.2f, c.H - 11f + 7.6f); };
             r.extra = c =>
             {
                 float f = c.H - 11;
-                c.Spawn(2, 10, "start", 1); c.Spawn(31, 10, "from_hall", -1);
-                c.Exit(0, 7, 0, 10, "M20", "from_workshop");
-                c.Exit(33, 7, 33, 10, "M22", "start");
-                c.Checkpoint(1, 7, 2, 10);
-                c.Decor(c.Cell(5, 10), Ctx.SF("L_Console").FirstOrDefault(), -3, 1, "Console");
-                c.Decor(new Vector2(7.2f, f + 1.1f), Ctx.S("S_ToolTray"), -3, 1, "Tools");
-                c.Decor(new Vector2(25.5f, f), Ctx.S("S_PartsBin"), -3, 1, "Parts");
-                c.Inspect(c.Cell(9, 10), Ctx.P0("Prop_Doc"), "m21_manual", null, ev: "ws_manual", order: 2, prompt: "출력 시험 안내");
-                PropU(c, new Vector2(17f, f), "U_TestRig", -2);
-                var dummy = Ctx.S("S_BodyBoard") ?? Ctx.S("S_Crate");
-                foreach (var x in new[] { 14.6f, 19.4f })
-                {
-                    var go = c.Obj("TestDummy", new Vector2(x, f));
-                    var sr = c.Sprite(go, dummy, 1);
-                    var pt = go.AddComponent<PracticeTarget>(); pt.kind = PracticeTarget.Kind.Dummy; pt.art = sr; pt.normal = dummy;
-                    pt.id = "m21_dummy_" + x; pt.displayName = "시험 인형"; pt.size = new Vector2(0.8f, 1.2f); pt.aimOffset = new Vector2(0, 0.6f);
-                }
-                // 같은 선(ws_test)의 일반 작업등과 배터리 작업등: 펄스가 선을 끊으면 하나만 꺼진다
-                var cl = Ctx.P("Prop_CeilingLight");
-                var lampA = c.Device(new Vector2(16f, f + 2.2f), "ws_lamp", DeviceKind.Light, new[] { cl.ElementAtOrDefault(0) }, new[] { cl.ElementAtOrDefault(1) }, line: "ws_test", order: 2);
-                c.DeviceInspect(lampA, null, 1.6f, "작업등");
-                var lampB = c.Device(new Vector2(19f, f + 2.2f), "ws_lamp_battery", DeviceKind.Light, new[] { cl.ElementAtOrDefault(0) }, new[] { cl.ElementAtOrDefault(1) }, line: "ws_test", battery: true, level: 90, order: 2);
-                c.DeviceInspect(lampB, null, 1.6f, "배터리 작업등");
-                c.Glow(new Vector2(16f, f + 1.9f), 1.8f, new Color(1f, 0.95f, 0.7f, 0.12f), -1, lampA.transform, true);
-                c.Glow(new Vector2(19f, f + 1.9f), 1.8f, new Color(1f, 0.95f, 0.7f, 0.12f), -1, lampB.transform, true);
-                c.Restore(23, 10, "ws_test");
-                Trigger(c, "WsTested", "ws_after", "pulse_learned,used_burst", "ws_tested", null, null, new Rect(11f, f - 1f, 13f, 5f));
-                c.Rest(c.Cell(28, 10), Ctx.P0("Prop_Bench"), "ch5_workshop", "Bench_M21");
-                c.BubbleZone(26, 2, 29, 10, "bench");
+                c.Spawn(3, 5, "start", 1); c.Spawn(35, 10, "from_m21", -1);
+                LExit(c, "M20.east", 37, 7, 37, 10);
+                c.Checkpoint(2, 2, 3, 5);
+                c.Decor(new Vector2(15f, f), Ctx.SF("U_Capsule").FirstOrDefault(), -3, 1, "BrokenCapsule");
+                c.Inspect(c.Cell(15, 10), null, "m20_capsule", null, ev: "f_capsule", prompt: "캡슐", range: 1.0f).promptOffset = new Vector2(0, 2.4f);
+                foreach (var x in new[] { 20f, 23f, 27f, 30f }) c.Decor(new Vector2(x, f), Ctx.S("U_Rubble"), -2, 1.1f, "Trash");
+                c.Inspect(c.Cell(25, 10), null, "m20_bodies", null, ev: "f_bodies", prompt: "바닥", range: 1.4f).promptOffset = new Vector2(0, 1.6f);
+                c.Darkness(0.55f, 40);
             };
             return r;
         }
 
-        // ================================================================ 22 컨베이어 홀: 벨트 방향·노출 전선·과부하 (배터리 PC 는 켜진 채)
+        // ================================================================ 21 지하 처리소 2 (Notes F): 파이프와 전선을 타고 건넌다
+        static RoomDef M21()
+        {
+            var g = Box(46, 12);
+            g.Rect(0, 7, 0, 10, '.').Rect(45, 7, 45, 10, '.');
+            g.Rect(21, 2, 24, 10, '#');                 // 넘을 수 없는 폐기물 벽: 전선으로 건너간다
+            var r = R("M21", "M21_Workshop", "지하 처리소 2", Theme.Lab, g.Rows());
+            r.ambience = "amb_lab_dark";
+            r.layers = c => { UnderLayers(c, 0, 0.42f); Pipes(c, "M21", c.H - 11f + 3.2f, c.H - 11f + 7.6f, 3, 4); };
+            r.extra = c =>
+            {
+                float f = c.H - 11;
+                c.Spawn(3, 10, "start", 1); c.Spawn(43, 10, "from_m22", -1);
+                LExit(c, "M21.west", 0, 7, 0, 10);
+                LExit(c, "M21.east", 45, 7, 45, 10);
+                c.Checkpoint(2, 7, 3, 10);
+                c.PowerLinePair("M21_line", 18, 10, 27, 10, new[] { c.Cell(19, 1), c.Cell(26, 1) });
+                foreach (var x in new[] { 8f, 12f, 33f, 38f }) c.Decor(new Vector2(x, f), Ctx.S("U_Rubble"), -2, 1f, "Trash");
+                c.Darkness(0.4f, 40);
+            };
+            return r;
+        }
+
+        // ================================================================ 22 포식자 추격 수로 (Notes F2): 긴 가로 추격로
+        // 2026-11-26 플레이 메모: 가로 84 -> 42 (1/2). 쓰레기 더미, 파이프, 끝 지점을 같은 비율로 옮겼다.
         static RoomDef M22()
         {
-            var g = Box(64, 12);
-            g.Rect(0, 7, 0, 10, '.').Rect(63, 7, 63, 10, '.');
-            g.Rect(14, 6, 38, 6, '=');                   // 벨트 위 점검 통로
-            g.Rect(13, 6, 13, 10, 'H').Set(13, 6, '^');
-            g.Rect(56, 5, 56, 10, 'H').Set(56, 5, '^');  // 문 위로 넘어가는 환기 통로 (우회로)
-            g.Rect(57, 5, 60, 5, '=');                   // 문(59) 위를 지나 61 에서 문 너머 바닥으로 내려선다
-            g.Set(30, 5, 'k');
-            var r = R("M22", "M22_ConveyorHall", "컨베이어 홀", Theme.Lab, g.Rows());
-            r.layers = c =>
-            {
-                UnderLayers(c, 1, 0.15f);
-                c.Layer(Ctx.S("L_Crane"), new Vector2(27f, c.H - 12f), -30, 0.15f, new Color(0.6f, 0.58f, 0.55f), 1f, "Crane");
-            };
+            var g = Box(42, 12);
+            g.Rect(0, 7, 0, 10, '.');
+            foreach (var x in new[] { 10, 18, 27, 34 }) g.Set(x, 10, '#');    // 쓰레기 더미 (뛰어넘는다)
+            var r = R("M22", "M22_ConveyorHall", "포식자 추격 수로", Theme.Lab, g.Rows());
+            r.ambience = "amb_lab_dark"; r.music = "bgm_tension";
+            r.layers = c => { UnderLayers(c, 1, 0.38f); Pipes(c, "M22", c.H - 11f + 3.4f, c.H - 11f + 7.2f, 2, 3); c.Darkness(0.62f, 40); };   // 2026-11-26 플레이 메모 B3: 아주 어둡게 (루만 빛난다)
             r.extra = c =>
             {
-                float f = c.H - 11, cat = c.H - 6;
-                c.Spawn(2, 10, "start", 1); c.Spawn(62, 10, "from_shaft", -1);
-                c.Exit(0, 7, 0, 10, "M21", "from_hall");
-                c.Exit(63, 7, 63, 10, "M23", "start");
-                c.Checkpoint(1, 7, 2, 10);
-                // 벨트 모터 (홀 전원선)
-                var motor = c.Device(new Vector2(41.6f, f), "hall_belt", DeviceKind.Machine, new[] { Ctx.S("S_PowerBox") }, new[] { Ctx.S("S_PowerBoxDead") }, line: "hall_grid", essential: true, order: 1);
-                c.DeviceInspect(motor, "hall_motor", 1.0f, "벨트 모터");
-                var beltGo = c.Obj("Belt", new Vector2(26f, f + 0.16f));
-                var bf = Ctx.SF("U_Belt");
-                var bsr = c.Sprite(beltGo, bf.FirstOrDefault(), 1); bsr.drawMode = SpriteDrawMode.Tiled; bsr.size = new Vector2(28f, 0.31f);
-                var conv = c.Obj("Conveyor", Vector2.zero).AddComponent<Conveyor>();
-                conv.id = "hall"; conv.motor = motor; conv.x0 = 12f; conv.x1 = 40f; conv.topY = f; conv.speed = 2.2f; conv.defaultDir = -1; conv.belt = bsr; conv.beltFrames = bf;
-                var crates = new List<Transform>();
-                foreach (var x in new[] { 15f, 22f, 29f, 36f }) crates.Add(c.Decor(new Vector2(x, f + 0.3f), Ctx.S("U_BeltCrate"), 2, 1, "BeltCrate").transform);
-                conv.crates = crates.ToArray();
-                var ctlFr = Ctx.SF("U_BeltCtrl");
-                var ctl = c.Obj("BeltControl", c.Cell(10, 10));
-                var csr = c.Sprite(ctl, ctlFr.FirstOrDefault(), 2);
-                var bc = ctl.AddComponent<BeltControl>(); bc.id = "m22_beltctl"; bc.conveyorId = "hall"; bc.art = csr; bc.frames = ctlFr; bc.promptText = "벨트 제어반"; bc.promptOffset = new Vector2(0, 1.4f);
-                // 점검 통로의 벨트 제어함 + 옆의 끊어진 굵은 전선 (외부 전력 방전으로 과부하)
-                var box = c.Obj("GridBox", new Vector2(26.5f, cat + 0.1f));
-                var bxsr = c.Sprite(box, Ctx.S("S_Junction"), 2);
-                var gb = box.AddComponent<GridBox>(); gb.id = "hall_gridbox"; gb.displayName = "벨트 제어함"; gb.line = "hall_grid"; gb.art = bxsr; gb.size = new Vector2(0.8f, 0.9f); gb.aimOffset = new Vector2(0, 0.45f);
-                c.ExposedWire(22, 5, "M22_wire", 2);
-                // PC 둘: 홀 전원선 PC / 눈에 보이는 배터리를 단 PC (정전에도 켜짐)
-                var pcf = Ctx.P("Prop_Computer");
-                var pc1 = c.Device(c.Cell(46, 10) + new Vector2(0, 0.9f), "hall_pc", DeviceKind.Computer, new[] { pcf[0] }, new[] { pcf[1] }, null, new[] { pcf[2] }, line: "hall_grid", order: 1);
-                c.DeviceInspect(pc1, "hall_pc1");
-                var pc2 = c.Device(c.Cell(49, 10) + new Vector2(0, 0.9f), "hall_pc_battery", DeviceKind.Computer, new[] { pcf[3] }, new[] { pcf[1] }, null, new[] { pcf[2] }, line: "hall_grid", battery: true, level: 85, order: 1);
-                c.DeviceInspect(pc2, "hall_pc2");
-                c.Decor(c.Cell(47, 10), Ctx.P0("Prop_Desk"), -2); c.Decor(c.Cell(49, 10), Ctx.P0("Prop_Desk"), -2);
-                c.Decor(c.Cell(50, 10) + new Vector2(0.4f, 0.9f), Ctx.P0("Prop_Battery"), 2, 0.6f, "VisibleBattery");
-                // 출구 문 (홀 전원선): 정전되면 닫힌다 → 전원 복구 버튼 또는 위의 환기 통로로 우회
-                var df = Ctx.P("Prop_Door");
-                var door = c.Device(c.Cell(59, 10), "hall_door", DeviceKind.Door, new[] { df[1] }, new[] { df[2] }, line: "hall_grid", essential: true, order: -1);
-                var blk = c.Obj("HallDoorBlock", c.Cell(59, 10) + new Vector2(0, 1.6f), door.transform);
-                var bcol = blk.AddComponent<BoxCollider2D>(); bcol.size = new Vector2(0.8f, 3.2f);
-                door.blocker = bcol;
-                c.DeviceInspect(door, "hall_door_note", 1.2f, "출구 문");
-                c.Restore(55, 10, "hall_grid", "hall_restored");
-                Trigger(c, "HallOff", "hall_off_line", null, "hall_off_said", null, "hall_door");
-                // 감시: 점검 통로 순찰, 바닥 순찰, 벨트를 내려다보는 CCTV
-                c.Guard(24, 5, "M22_cat", "patrol_guard", 16.5f, 35.5f, 1);
-                c.Guard(50, 10, "M22_floor", "patrol_guard", 44.5f, 54.5f, -1);
-                c.Camera(new Vector2(33.5f, f + 4.6f), "M22_cam", -150f, -80f, 0.2f);
-                c.HideCover(7.4f, f, "S_HideRack"); c.HideCover(43.6f, f, "S_HideSacks");
-                c.BubbleZone(4, 7, 8, 10, "walk");
-                c.EventZone(4, 7, 5, 10, "m22_enter");
+                float f = c.H - 11;
+                c.Spawn(3, 10, "start", 1);
+                LExit(c, "M22.west", 0, 7, 0, 10);
+                c.Checkpoint(2, 7, 3, 10);
+                foreach (var x in new[] { 10.5f, 18.5f, 27.5f, 34.5f }) c.Decor(new Vector2(x, f + 1f), Ctx.S("U_Rubble"), -2, 1.2f, "TrashHeap");
+                // 큰 파이프 (끝에서 떨어져 포식자를 덮친다)
+                HangingHPipe(c, "BigPipe", new Vector2(39f, f + 6f), 4.2f, 0.9f, PipePalette.Rust);   // 2026-11-27 4차 5번: 가로로 매단 큰 파이프
+                int pi = 1;
+                foreach (var x in new[] { 14f, 23f, 31f })
+                {
+                    HangingHPipe(c, "HangingPipe", new Vector2(x, f + 5.6f), 2.6f, 0.5f, PipePalette.Slate);
+                    var it = c.Inspect(new Vector2(x + 1.5f, f), null, "m22_pipe" + pi, null, ev: "f2_pipe_" + pi, prompt: "파이프 떨어뜨리기", range: 1.4f);
+                    it.promptOffset = new Vector2(0, 2.0f); pi++;
+                    it.key = Act.MenuUp;   // 2026-11-26 플레이 메모 B3: 파이프 떨어뜨리기는 W (점프 Space 와 겹치지 않게)
+                }
+                c.EventZone(39, 7, 40, 10, "f2_end");
             };
             return r;
         }
 
-        // ================================================================ 23 수직 배선통로: 추격 (세 층, 사다리·넓은 발판·전원선)
+        // ================================================================ 23 비상 계단 (Notes M): 4층쯤 오른다
+        // 2026-11-26 플레이 메모: 세로 2배 (층 4 -> 8), 가로 22 -> 15 (2/3). 늘어진 전선 숏컷 둘 (두 층씩 건너뛴다), 중간중간 창문 배경.
         static RoomDef M23()
         {
-            var g = Box(30, 26);
-            g.Rect(1, 17, 28, 17, '#');                         // 2층 바닥
-            g.Rect(26, 17, 26, 24, 'H').Set(26, 17, '^');      // 1→2층 사다리
-            g.Rect(1, 9, 28, 9, '#');                           // 3층 바닥
-            g.Rect(18, 9, 18, 16, 'H').Set(18, 9, '^');        // 2→3층 사다리
-            g.Rect(21, 5, 28, 5, '#');                          // 꼭대기 출구 턱
-            g.Rect(0, 21, 0, 24, '.');                          // 1층 왼쪽 입구 (컨베이어 홀)
-            g.Rect(29, 1, 29, 4, '.');                          // 꼭대기 오른쪽 출구 (숙소)
-            g.Set(10, 24, 'k');
-            var r = R("M23", "M23_VerticalShaft", "수직 배선통로", Theme.Lab, g.Rows());
-            r.layers = c => UnderLayers(c, 0, 0.2f);
-            r.useAlarmAmbience = false;
+            const int W = 15, H = 50;
+            var g = Box(W, H);
+            // 바닥에서 위로 층마다 6칸. 사다리는 왼쪽(3)과 오른쪽(11)을 번갈아.
+            int[] floors = { 43, 37, 31, 25, 19, 13, 7 };
+            for (int i = 0; i < floors.Length; i++)
+            {
+                int fy = floors[i], lx = i % 2 == 0 ? 3 : 11;
+                g.Rect(1, fy, W - 2, fy, '#').Set(lx, fy, '^');
+                for (int y = fy + 1; y <= fy + 5; y++) g.Set(lx, y, 'H');
+            }
+            g.Rect(W - 1, 3, W - 1, 6, '.');
+            var r = R("M23", "M23_VerticalShaft", "비상 계단", Theme.Lab, g.Rows());
+            r.ambience = "amb_lab_dark";
+            r.layers = c =>
+            {
+                UnderLayers(c, 1, 0.3f);
+                // 창문 (밖의 희미한 빛). 그림 자리: 색 사각형
+                foreach (int fy in new[] { 46, 34, 22, 10 }) Block(c, new Vector2(7.5f, c.H - fy - 1f), 2.2f, 1.6f, new Color(0.35f, 0.45f, 0.6f, 0.35f), -32, "Window");
+            };
             r.extra = c =>
             {
-                float l1 = c.H - 25, l2 = c.H - 17, l3 = c.H - 9, ledge = c.H - 5;
-                c.Spawn(2, 24, "start", 1); c.Spawn(27, 4, "from_dorm", -1);
-                c.Exit(0, 21, 0, 24, "M22", "from_shaft");
-                c.Exit(29, 1, 29, 4, "M24", "start");
-                c.Checkpoint(1, 21, 2, 24);
-                c.EventZone(6, 21, 7, 24, "m23_chase");
-                c.EventZone(21, 13, 23, 16, "m23_l2");   // 사다리에서 내려 걸음을 뗀 뒤
-                c.EventZone(15, 5, 19, 8, "m23_l3");
-                c.EventZone(22, 1, 28, 4, "m23_top");
-                // 1층: 뒤쪽 문에서 경비가 쫓아온다
-                c.Decor(c.Cell(1, 24) + new Vector2(0.4f, 0), Ctx.P("Prop_Door").ElementAtOrDefault(2), -3, 1, "BackDoorL1");
-                c.Guard(2, 24, "M23_g1", "patrol_guard", 1.5f, 8f, 1, "m23_chase");
-                // 2층: 왼쪽 문에서 경비가 나온다 (2층 도착 후)
-                c.Decor(c.Cell(1, 16) + new Vector2(0.4f, 0), Ctx.P("Prop_Door").ElementAtOrDefault(2), -3, 1, "DoorL2");
-                c.Guard(2, 16, "M23_g2", "patrol_guard", 1.5f, 6f, 1, "m23_l2_guard");
-                // 베넬 동행: 산성 약품이 고일 금속 바닥판 + 루가 전류를 보내는 연결함
-                var plate = c.Obj("MetalPlate", new Vector2(9.5f, l2 + 0.03f));
-                var plsr = c.Sprite(plate, Ctx.P0("Tile_Pixel"), 0); plsr.color = new Color(0.55f, 0.6f, 0.66f); plate.transform.localScale = new Vector3(7f / 0.125f, 0.1f / 0.125f, 1);
-                var acid = c.Obj("AcidPool", new Vector2(10.5f, l2 + 0.02f));
-                var asr = c.Sprite(acid, Ctx.P0("Prop_Puddle"), 1); asr.color = new Color(0.55f, 1f, 0.45f); acid.transform.localScale = new Vector3(2.2f, 1, 1);
-                c.FlagSwitch("AcidPool", "m23_acid", new[] { acid }, null);
-                var jb = c.Inspect(c.Cell(14, 16), Ctx.S("S_Junction"), "m23_plate", null, ev: "m23_plate_zap", order: 1, prompt: "바닥판 연결함");
-                jb.requireFlag = "m23_acid"; jb.hideFlag = "m23_plate_done";
-                // 베넬 비동행: 컨베이어(경비를 문 쪽으로 되돌림) + 셔터 (패널로 내림)
-                var bf = Ctx.SF("U_Belt");
-                var beltGo = c.Obj("Belt", new Vector2(8.5f, l2 + 0.16f));
-                var bsr = c.Sprite(beltGo, bf.FirstOrDefault(), 1); bsr.drawMode = SpriteDrawMode.Tiled; bsr.size = new Vector2(8f, 0.31f);
-                var conv = c.Obj("Conveyor", Vector2.zero).AddComponent<Conveyor>();
-                conv.id = "shaft"; conv.x0 = 4.5f; conv.x1 = 12.5f; conv.topY = l2; conv.speed = 2.2f; conv.defaultDir = -1; conv.allyMode = 2; conv.belt = bsr; conv.beltFrames = bf;
-                var shPos = new Vector2(13.6f, l2);
-                var sh = c.Frames(shPos, Ctx.SF("L_Door"), -1, "Shutter", ("m23_shutter", 0)); sh.defaultIndex = 1;
-                var sblk = c.Obj("ShutterBlock", shPos + new Vector2(0, 2f));
-                var scol = sblk.AddComponent<BoxCollider2D>(); scol.size = new Vector2(0.9f, 4f);
-                var fv = c.FlagSwitch("ShutterM23", "m23_shutter"); fv.blockWhileSet = new Collider2D[] { scol };
-                c.Inspect(c.Cell(16, 16), Ctx.S("S_ShutterPanel"), "m23_shutter_panel", null, ev: "m23_shutter", order: 1, prompt: "셔터 패널");
-                // 3층: 드론 + 전원선 (꼭대기 턱으로)
-                c.Guard(9, 8, "M23_d1", "capture_drone", 4f, 14f, 1, "m23_l2_guard", true, 2.6f);
-                c.PowerLinePair("M23_line", 23, 8, 25, 4, new[] { c.Cell(23, 6) + new Vector2(0, 0.4f), c.Cell(25, 6) });
-                c.HideCover(6.2f, l3, "S_HideRack");
-                foreach (var y in new[] { l1, l2, l3 }) c.WorkLamp(new Vector2(14f, y + 4.2f), "c3_boss_done", 2.4f);
-                c.Decor(new Vector2(15f, ledge + 1.2f), Ctx.S("L_Cables"), -6, 1, "Cables");
+                c.Spawn(6, 48, "start", 1); c.Spawn(12, 6, "from_dorm", -1);
+                LExit(c, "M23.top", W - 1, 3, W - 1, 6);
+                c.Checkpoint(5, 45, 7, 48);
+                c.Checkpoint(5, 21, 7, 24);
+                for (int i = 0; i < 8; i++) c.WorkLamp(new Vector2(i % 2 == 0 ? 9f : 5f, c.H - (1 + i * 6) - 1f), null, 2.4f);
+                // 늘어진 전선 숏컷: 1층 -> 3층 (가로 7), 4층 -> 6층 (가로 7). 전선 이동으로 사다리 둘을 건너뛴다.
+                c.PowerLinePair("M23_short1", 8, 48, 8, 36, new[] { c.Cell(9, 45), c.Cell(9, 39) });
+                c.PowerLinePair("M23_short2", 6, 30, 6, 18, new[] { c.Cell(5, 27), c.Cell(5, 21) });
             };
             return r;
         }
 
-        // ================================================================ 24 공동 세탁실 (6장 시작) + 숙소 복도 + 수용동 연결문
+        // ================================================================ 24 숙소 복도 (Notes M2): 베넬이 멈춘다, 베넬의 방 카드키 해킹
+        // 2026-11-26 플레이 메모: 가로 52 -> 35 (2/3)
         static RoomDef M24()
         {
-            var g = Box(52, 12);
-            g.Rect(0, 7, 0, 10, '.');
-            var r = R("M24", "M24_Laundry", "공동 세탁실", Theme.Lab, g.Rows());
+            var g = Box(35, 12);
+            g.Rect(0, 7, 0, 10, '.').Rect(34, 7, 34, 10, '.');
+            var r = R("M24", "M24_Laundry", "숙소 복도", Theme.Lab, g.Rows());
             r.ambience = "amb_lab";
             r.layers = c => UnderLayers(c, 0, 0.05f);
             r.extra = c =>
             {
                 float f = c.H - 11;
-                c.Spawn(2, 10, "start", 1); c.Spawn(34, 10, "from_roof", 1); c.Spawn(40, 10, "from_room", -1);
-                c.Exit(0, 7, 0, 10, "M23", "from_dorm");
+                c.Spawn(2, 10, "start", 1); c.Spawn(17, 10, "from_room", -1); c.Spawn(32, 10, "from_holding", -1);
+                LExit(c, "M24.west", 0, 7, 0, 10);
+                LExit(c, "M24.east", 34, 7, 34, 10);
                 c.Checkpoint(1, 7, 2, 10);
-                foreach (var x in new[] { 5.5f, 8f, 10.5f, 13f }) c.Anim(new Vector2(x, f), Ctx.SF("U_Washer"), 2, -2, "Washer");
-                c.Decor(new Vector2(19.5f, f + 1.9f), Ctx.S("U_TwinOutfits"), -2, 1, "TwinOutfits");
-                c.Decor(new Vector2(25.5f, f + 1.9f), Ctx.S("U_OtherOutfits"), -2, 1, "OtherOutfits");
-                High(c, new Vector2(19.5f, f), null, "m24_twins", null, "같은 옷 두 벌", "laundry_twins", 3.2f);
-                High(c, new Vector2(25.5f, f), null, "m24_others", null, "다른 빨래", "laundry_others", 3.2f);
-                c.Decor(new Vector2(16.5f, f), Ctx.P0("Prop_Cupboard"), -3, 1, "Shelf");
-                c.Door(33, 10, "M26", "start", "옥상 계단");
-                c.Door(39, 10, "M25", "start", "숙소 3호");
-                c.Rest(c.Cell(44, 10), Ctx.P0("Prop_Bench"), "ch6_dorm", "Bench_M24");
-                var gate = c.Inspect(c.Cell(49, 10), Ctx.SF("L_Door").FirstOrDefault(), "m24_gate", null, ev: "ch7_gate", order: -2, prompt: "수용동 연결문", range: 1.2f);
-                c.Glow(c.Cell(49, 10) + new Vector2(0, 3f), 1.2f, new Color(1f, 0.3f, 0.25f, 0.3f), -1);
-                c.EventZone(4, 7, 5, 10, "m24_enter");
-                c.BubbleZone(42, 7, 46, 10, "bench");
+                foreach (var x in new[] { 6f, 11f, 22f }) c.Decor(new Vector2(x, f), Ctx.P("Prop_Door").ElementAtOrDefault(1), -3, 1, "DormDoor");
+                // 2026-11-30 R 키 기믹 2 (환경, 선택): 전력이 끊긴 숙소 문. 전선의 전력을 제어판에 넣으면 문이 열리고 안에 배터리 (전하 채우기)
+                c.RPowerDoor("M24_dorm", 24.6f, 25.8f, 27f, f, Ctx.P("Prop_Door").ElementAtOrDefault(1), 27, 10);
+                // 복도 가운데 베넬의 방 (카드키 섹션)
+                c.Decor(new Vector2(16.5f, f), Ctx.P("Prop_Door").ElementAtOrDefault(0), -3, 1, "VenelleDoor");
+                var door = c.Inspect(c.Cell(16, 10), null, "m24_room", null, ev: "m_hack", prompt: "방 문", range: 1.1f);
+                door.promptOffset = new Vector2(0, 2.4f);
+                Lamps(c, f + 4.6f, 7f, 16f, 25f);
             };
             return r;
         }
 
-        // ================================================================ 25 베넬의 방: 사진(린든)·편지(아이비)·포장지 열 장
+        // ================================================================ 25 베넬의 방 (Notes M2, sk_53/55): 옷 두 벌, 캐비닛, 편지, 사진, 초코바 묶음
+        // 2026-11-26 플레이 메모: 가로 24 -> 12, 세로 (안쪽 10 -> 5) 1/2. 나무 느낌 대신 기계, 쇠 느낌 (연구소 벽).
         static RoomDef M25()
         {
-            var g = Box(24, 12);
-            var r = R("M25", "M25_VenelleRoom", "숙소 3호", Theme.Home, g.Rows());
-            r.ambience = "amb_lab"; r.bg = new Color(0.08f, 0.06f, 0.06f);
+            var g = Box(12, 7);
+            var r = R("M25", "M25_VenelleRoom", "베넬의 방", Theme.Lab, g.Rows());
+            r.ambience = "amb_lab"; r.bg = new Color(0.06f, 0.07f, 0.08f);
             r.layers = c =>
             {
-                // 숙소 방: 집 벽 타일(기존 개별 도트)을 낮은 밝기로 깔고 아래쪽 걸레받이 띠
-                var wall = c.Layer(Ctx.P0("Tile_HomeWall"), new Vector2(c.room.W / 2f, c.room.H / 2f), -30, 0, new Color(0.62f, 0.58f, 0.6f), 1, "Wall");
-                var wsr = wall.GetComponent<SpriteRenderer>(); wsr.drawMode = SpriteDrawMode.Tiled; wsr.size = new Vector2(c.room.W, c.room.H);
+                EWSceneBuilder.LabLayers(c, 0);
                 var px = Ctx.P0("Tile_Pixel"); float ps = px != null ? px.bounds.size.x : 0.125f;
-                float f0 = c.H - 11;
-                var base0 = c.Layer(px, new Vector2(c.room.W / 2f, f0 + 0.35f), -29, 0, new Color(0.25f, 0.18f, 0.16f), 1, "Baseboard");
+                float f0 = c.H - 6;
+                var base0 = c.Layer(px, new Vector2(c.room.W / 2f, f0 + 0.35f), -29, 0, new Color(0.2f, 0.22f, 0.25f), 1, "Baseboard");
                 base0.transform.localScale = new Vector3(c.room.W / ps, 0.7f / ps, 1);
                 c.Particles("Dust", Ctx.S("FX_Dust"), 8, new Vector2(0.03f, 0.05f), new Vector2(0.05f, 0.03f), new Color(0.9f, 0.85f, 0.75f, 0.18f), new Color(0.8f, 0.75f, 0.7f, 0.08f), 9f, 30, false);
             };
             r.extra = c =>
             {
-                float f = c.H - 11;
-                c.Spawn(3, 10, "start", 1);
-                c.Door(2, 10, "M24", "from_room", "복도로");
-                c.Decor(new Vector2(7.5f, f), Ctx.P0("Prop_Bed"), -2, 1, "Bed");
-                c.Decor(new Vector2(10.6f, f), Ctx.P0("Prop_Mirror"), -3, 1, "Mirror");
-                c.Decor(new Vector2(14f, f), Ctx.P0("Prop_Desk"), -2, 1, "Desk");
-                c.Decor(new Vector2(15.1f, f + 0.95f), Ctx.P0("Prop_Cups"), -1, 1, "Cups");
-                c.Inspect(new Vector2(14.4f, f + 0.95f), Ctx.S("U_Photo"), "m25_photo", null, ev: "room_photo", order: 1, prompt: "사진 액자", range: 0.8f);
-                c.Inspect(new Vector2(13.2f, f + 0.95f), Ctx.S("U_Letter"), "m25_letter", null, ev: "room_letter", order: 1, prompt: "편지", range: 0.8f);
-                c.Decor(new Vector2(18f, f), Ctx.P0("Prop_Cupboard"), -3, 1, "Drawer");
-                c.Decor(new Vector2(17.6f, f + 1.55f), Ctx.S("U_Wrappers"), 1, 1, "Wrappers");
-                c.Decor(new Vector2(18.7f, f + 1.55f), Ctx.S("U_ChocoBox"), 1, 1, "ChocoBox");
-                High(c, new Vector2(18f, f), null, "m25_wrappers", null, "서랍 위 포장지", "room_wrappers", 2.1f);
-                c.Decor(new Vector2(20.8f, f + 1.6f), Ctx.P0("Prop_Clothes"), -3, 1, "HangingCoat");
-                c.Glow(new Vector2(12f, f + 3.4f), 3.2f, new Color(1f, 0.85f, 0.6f, 0.14f), 41, null, true);
-                c.Mark("mem_center", new Vector2(12f, f));
-                c.EventZone(4, 7, 5, 10, "m25_enter");
-            };
-            return r;
-        }
-
-        // ================================================================ 26 기숙사 옥상 (선택): 바람
-        static RoomDef M26()
-        {
-            var g = Box(30, 12);
-            g.Rect(1, 0, 28, 0, '.');                  // 천장 없음 (하늘)
-            var r = R("M26", "M26_DormRoof", "기숙사 옥상", Theme.Exterior, g.Rows());
-            r.bg = new Color(0.05f, 0.06f, 0.12f);
-            r.ambience = "amb_digital";
-            r.layers = c =>
-            {
-                var px = Ctx.P0("Tile_Pixel"); float s = px != null ? px.bounds.size.x : 0.125f;
-                var sky = c.Layer(px, new Vector2(c.room.W / 2f, c.room.H / 2f), -60, 1f, new Color(0.08f, 0.09f, 0.18f), 1f, "NightSky");
-                sky.transform.localScale = new Vector3((c.room.W + 40) / s, (c.room.H + 20) / s, 1);
-                // 멀리 흐린 건물 실루엣만 (어둡게, 간판 색이 드러나지 않게) — 시설 밖으로 나갈 수 있다는 인상을 주지 않는다
-                c.Band(Ctx.TP("ansimuz_SynthCities/back.png").FirstOrDefault(), new Vector2(c.room.W / 2f, c.H - 11f - 3.2f), c.room.W + 30, -50, 0.75f, new Color(0.13f, 0.14f, 0.24f), "FarSilhouette");
-                var haze = c.Layer(Ctx.S("FX_HazeBand"), new Vector2(c.room.W / 2f, c.H - 11f + 0.6f), -49, 0.7f, new Color(0.25f, 0.28f, 0.45f, 0.35f), 1f, "NightHaze");
-                haze.transform.localScale = new Vector3((c.room.W + 40) / 0.125f, 1.2f, 1);
-                c.Particles("Wind", Ctx.S("FX_Dust"), 14, new Vector2(1.2f, 0.05f), new Vector2(0.4f, 0.05f), new Color(0.8f, 0.85f, 1f, 0.25f), new Color(0.7f, 0.75f, 0.9f, 0.1f), 5f, 30, false);
-            };
-            r.extra = c =>
-            {
-                float f = c.H - 11;
-                c.Spawn(3, 10, "start", 1);
-                c.Door(2, 10, "M24", "from_roof", "계단으로");
-                for (float x = 4; x < 28; x += 1f) c.Decor(new Vector2(x + 0.5f, f), Ctx.S("U_Rail"), 3, 1, "Rail");
-                PropU(c, new Vector2(23f, f), "U_WaterTower", -3);
-                c.Inspect(c.Cell(14, 10), Ctx.P0("Prop_Bench"), "m26_bench", null, ev: "roof_sit", order: 1, prompt: "앉기", range: 1.2f);
+                float f = c.H - 6;
+                c.Spawn(2, 5, "start", 1);
+                LDoor(c, "M25.door", 1, 5, "복도로");
+                c.Inspect(c.Cell(3, 5), null, "m25_floor", null, ev: "m_look", prompt: "바닥", range: 0.8f).promptOffset = new Vector2(0, 1.4f);
+                c.Decor(new Vector2(4.4f, f), Ctx.P0("Prop_Mirror"), -3, 1, "Mirror");
+                c.Decor(new Vector2(6.2f, f), Ctx.P0("Prop_Desk"), -2, 1, "Desk");
+                c.Inspect(new Vector2(6.6f, f + 0.95f), Ctx.S("U_Photo"), "m25_photo", null, ev: "m_photo", order: 1, prompt: "사진", range: 0.7f);
+                c.Inspect(new Vector2(5.6f, f + 0.95f), Ctx.S("U_Letter"), "m25_letter", null, ev: "m_letter", order: 1, prompt: "편지", range: 0.7f);
+                c.Decor(new Vector2(8.4f, f), Ctx.P0("Prop_Cupboard"), -3, 1, "Cabinet");
+                High(c, new Vector2(8.4f, f), null, "m25_cabinet", null, "캐비닛", "m_cabinet", 2.1f);
+                c.Decor(new Vector2(8.2f, f + 1.55f), Ctx.S("U_Wrappers"), 1, 1, "Wrappers");
+                c.Decor(new Vector2(9.0f, f + 1.55f), Ctx.S("U_ChocoBox"), 1, 1, "ChocoBars");
+                High(c, new Vector2(9.2f, f), null, "m25_bars", null, "초코바 봉투", "m_bars", 1.8f);
+                // 베넬 옷과 같은 셔츠와 치마 2벌이 걸린 행거 (sk_53)
+                // 2026-11-26 플레이 메모 B10: 오른쪽 옷이 벽에 끼어 보이지 않았다. 왼쪽 옷과 살짝 겹치게 옮기고, 그 아래에 침대 하나
+                c.Decor(new Vector2(9.7f, f + 1.6f), Ctx.P0("Prop_Clothes"), -3, 1, "Hanger1");
+                c.Decor(new Vector2(10.2f, f + 1.6f), Ctx.P0("Prop_Clothes"), -2, 1, "Hanger2");
+                c.Decor(new Vector2(10.0f, f), Ctx.P0("Prop_Bed"), -1, 1, "Bed");
+                High(c, new Vector2(10.0f, f), null, "m25_clothes", null, "옷", "m_clothes", 3.0f);
+                c.Glow(new Vector2(6f, f + 3.4f), 3.2f, new Color(0.8f, 0.9f, 1f, 0.12f), 41, null, true);
             };
             return r;
         }

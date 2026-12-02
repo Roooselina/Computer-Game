@@ -67,6 +67,10 @@ namespace EW
 
         [Header("스탠딩 일러스트 (교체 지점: Assets/Game/Art/Portraits/<인물>_<표정>.png)")]
         public List<PortraitEntry> portraits = new List<PortraitEntry>();
+        [Min(0.1f)] public float venellePortraitScale = 1f;
+        [Min(0f)] public float venellePortraitRaiseTiles = 1f;
+        [Min(0.1f)] public float meilinPortraitScale = 1.2f;
+        [Min(0f)] public float meilinPortraitRaiseTiles = 1f;
 
         [Header("캐릭터 그래픽 (교체 지점)")]
         public List<CharacterArt> characters = new List<CharacterArt>();

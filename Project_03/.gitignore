@@ -1,0 +1,51 @@
+# Unity generated
+/Library/
+/Temp/
+/Logs/
+/Obj/
+/obj/
+/Build/
+/Builds/
+/UserSettings/
+/MemoryCaptures/
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+/Assets/InitTestScene*
+*.csproj
+*.sln
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+/UpgradeLog*.htm
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# 로컬 전용 (저장소에 올리지 않는다)
+# Backups: 수동 백업, 보고서 PPT
+# SourceAssets: 원본 음원(WAV), 최종 아트 원본과 적용 도구
+# Output: 에디터 도구와 테스트가 만드는 결과물 (맵 스크린샷, 배경 내보내기, 보스 AI 학습 로그, 검사 보고서)
+/Backups/
+/SourceAssets/
+/Output/
+
+# Tools 빌드/캐시
+__pycache__/
+*.pyc
+/Tools/boss_ai_runner/bin/
+/Tools/boss_ai_runner/obj/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store

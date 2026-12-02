@@ -1,0 +1,5081 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d7058fbc6da57a4a907568117e0c8cc, type: 3}
+  m_Name: SoundBank
+  m_EditorClassIdentifier: EW.Game::EW.SoundBank
+  useBank: 1
+  finalShakeAmplitude: 0.85
+  finalShakeDuration: 1.6
+  finalShakeFrequency: 18
+  finalShakeFalloff: 1.7
+  finalLowPassCutoff: 750
+  finalAudioRecovery: 2.2
+  finalTinnitusVolume: 0.22
+  finalTinnitusOffset: 0
+  finalTinnitusDuration: 1.6
+  finalTinnitusFadeOut: 0.45
+  guardHearRange: 12
+  guardSuspMax: 3
+  laserHearRange: 5
+  crouchStepScale: 0.3
+  chargeVolumeMin: 0.35
+  chargeVolumeMax: 1
+  chargePitchMin: 0.85
+  chargePitchMax: 1.25
+  labDoorMaxWait: 1.5
+  predatorStepEvery: 1
+  defaultAmbience: lab_room
+  defaultAmbienceVolume: 0.6
+  noDefaultAmbienceMaps:
+  - P01
+  - P02
+  - M54
+  - M62
+  - M55
+  - M46
+  sounds:
+  - id: bgm_intro
+    displayName: 1. Intro
+    clip: {fileID: 8300000, guid: c675175284a45794cba8acdae8f849c0, type: 3}
+    bus: 0
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: floor1_door_shut
+    displayName: "1\uCE35 \uBB38 \uD3D0\uC1C4"
+    clip: {fileID: 8300000, guid: 6fcb64edbb4224b47b316bd9a94314d5, type: 3}
+    bus: 2
+    volume: 0.6
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: ui_icon_touch
+    displayName: "2. \uB8E8\uAC00 \uC544\uC774\uCF58(\uC778\uD130\uB137, \uBB38\uC11C) \uAC74\uB4E4\uB54C \uB098\uB294 \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: cf8400c4424cf5943b49c657a9b2a258, type: 3}
+    bus: 3
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: pc_connect
+    displayName: "2. \uCEF4\uD4E8\uD130 \uC811\uC18D\uC2DC \uB098\uB294 \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: 89bb0264c9c515a4882a992a388e5737, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: pc_send_lab
+    displayName: "2. \uCEF4\uD4E8\uD130\uC5D0\uC11C \uC5F0\uAD6C\uC2E4\uB85C \uBCF4\uB0BC \uB54C \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: 88df42ddde57f7f4d9e16f3f721afe5d, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: alarm_light
+    displayName: "3. \uACBD\uACE0\uB4F1 \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: e7668a98e023b4f429ead48ec1c96e9b, type: 3}
+    bus: 1
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: suspicion
+    displayName: "3. \uB08C\uC0C8\uB97C \uB208\uCE58\uCC48 \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: ec094ec574f64744fb4e7c823cd90ab5, type: 3}
+    bus: 1
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: door_open
+    displayName: "3. \uBB38 \uC5F4\uB9AC\uB294 \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: f4d8046003609ff41bc11ce98f25576e, type: 3}
+    bus: 2
+    volume: 2
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: lab_room
+    displayName: "3. \uC5F0\uAD6C\uC2E4 \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: 4126f67122314844f95246d1da185677, type: 3}
+    bus: 1
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: bgm_f_joins
+    displayName: "F\uC758 \uD0C8\uCD9C \uCC38\uC5EC"
+    clip: {fileID: 8300000, guid: 7b36b092fcbde0a498e3162af8226e5a, type: 3}
+    bus: 0
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: thud
+    displayName: "Thud  \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: 3cec7da1efeabe54ba7e30eae0f3ada8, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: building_collapse
+    displayName: "\uAC74\uBB3C \uBD95\uAD34"
+    clip: {fileID: 8300000, guid: 533480f05bfb3694ea548b2dbc148136, type: 3}
+    bus: 2
+    volume: 0.56
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: bot_beam
+    displayName: "\uACBD\uBE44 \uBD07 \uBE54 \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: 5d649500ea581bf49a89db8ecc62c89b, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: bot_attack
+    displayName: "\uACBD\uBE44\uBD07 \uACF5\uACA9 \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: 7acca9a2d299d3246818b17b458ed667, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: bot_patrol
+    displayName: "\uACBD\uBE44\uBD07 \uB3CC\uC544\uB2E4\uB2C8\uB294 \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: e9ef7355e67336247ac75ded9c683e55, type: 3}
+    bus: 2
+    volume: 1.46
+    pitch: 1
+    loopStart: 0.5
+    loopEnd: 1
+    spatialBlend: 0
+    note: 
+  - id: bot_spawn
+    displayName: "\uACBD\uBE44\uBD07 \uC0DD\uC131"
+    clip: {fileID: 8300000, guid: 09259760e77f7c34baecee8c92a73b11, type: 3}
+    bus: 2
+    volume: 0.6
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: bot_suspicion
+    displayName: "\uACBD\uBE44\uBD07 \uC758\uC2EC \uAC8C\uC774\uC9C0 \uCC28\uC624\uB974\uB294 \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: 0628288185c9d594b8a197201da19779, type: 3}
+    bus: 2
+    volume: 1.53
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: heels
+    displayName: "\uAD6C\uB450 \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: d3cc61664a3344d40ae040a976f28a31, type: 3}
+    bus: 2
+    volume: 2
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: emergency_bass
+    displayName: "\uAE34\uAE09 \uC0C1\uD669_bass"
+    clip: {fileID: 8300000, guid: c2c7f9ed80f3ea74eb922e4713b5baf6, type: 3}
+    bus: 0
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: leaves
+    displayName: "\uB098\uBB47\uC78E"
+    clip: {fileID: 8300000, guid: 7e21ddfba7bf7a94b842f76a67df4900, type: 3}
+    bus: 2
+    volume: 2
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: bgm_real_brother
+    displayName: "\uB10C \uB0B4 \uC9C4\uC9DC \uB3D9\uC0DD\uC774\uC57C"
+    clip: {fileID: 8300000, guid: 22eab71101557cf45b41140375bc6696, type: 3}
+    bus: 0
+    volume: 1.48
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: gunfire
+    displayName: "\uB530\uBC1C\uCD1D \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: eb2d35b37cf17f441b28b54e8b255202, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: bgm_lacrimosa
+    displayName: "\uB77C\uD06C\uB9AC\uBAA8\uC0AC \uB4F1\uC7A5"
+    clip: {fileID: 8300000, guid: b13ba85efcb5807439213878c887b98c, type: 3}
+    bus: 0
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: bgm_lacrimosa_ost
+    displayName: "\uB77C\uD06C\uB9AC\uBAA8\uC0AC OST"
+    clip: {fileID: 8300000, guid: c3f303e261854740ba123b6d49b10f9f, type: 3}
+    bus: 0
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: lac_full_attack
+    displayName: "\uB77C\uD06C\uB9AC\uBAA8\uC0AC \uC804 \uC601\uC5ED \uACF5\uACA9"
+    clip: {fileID: 8300000, guid: 22e8e9e3cb588234aa4ebbbabe0d70a7, type: 3}
+    bus: 2
+    volume: 0.58
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: lac_spread_attack
+    displayName: "\uB77C\uD06C\uB9AC\uBAA8\uC0AC \uD37C\uC9C0\uB294 \uACF5\uACA9"
+    clip: {fileID: 8300000, guid: b356bd57314cacd4aa28e754c2a2f14e, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: lu_f
+    displayName: "\uB8E8 f\uD0A4"
+    clip: {fileID: 8300000, guid: 87fbf00b306f52c41a04975aeaa83daa, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: lu_q
+    displayName: "\uB8E8 q\uD0A4"
+    clip: {fileID: 8300000, guid: 2c17a8bcdb4de8842a9e7cd023d529da, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: lu_walk
+    displayName: "\uB8E8 \uAC77\uB294\uC18C\uB9AC_ deafult"
+    clip: {fileID: 8300000, guid: c91de20788cdd1b45b988a7fa56bdd1c, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: lu_dash
+    displayName: "\uB8E8 \uB300\uC26C \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: 169e31e748246ef4eb970e20190f7c82, type: 3}
+    bus: 2
+    volume: 2
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: bgm_raviel_reunion
+    displayName: "\uB8E8 \uB77C\uBE44\uC5D8\uC758 \uC7AC\uD68C"
+    clip: {fileID: 8300000, guid: 41da81b5deeb21c4fb30633586ed2663, type: 3}
+    bus: 0
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: lu_knock
+    displayName: "\uB8E8 \uBB38 \uB450\uB4DC\uB9AC\uB294 \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: 11e47c39c9bdbc74b9fb4668e3087ea6, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: lu_thrown
+    displayName: "\uB8E8 \uBC14\uB2E5\uC5D0 \uB358\uC838\uC9C0\uB294 \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: f80d297b95be5764b8b108d9c45f9811, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: lu_scan
+    displayName: "\uB8E8 \uC2A4\uCE94"
+    clip: {fileID: 8300000, guid: 1293e62d5dc42e145a2e29e00a07be40, type: 3}
+    bus: 2
+    volume: 2
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: lu_weak_elec
+    displayName: "\uB8E8 \uC57D\uD55C \uC804\uAE30"
+    clip: {fileID: 8300000, guid: cd4fc8afa8de3044da5168589d1f54af, type: 3}
+    bus: 2
+    volume: 1.98
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: lu_charge
+    displayName: "\uB8E8 \uC5D0\uB108\uC9C0 \uCDA9\uC804"
+    clip: {fileID: 8300000, guid: 469976db02928e64da3d327aa423827d, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: lu_jump
+    displayName: "\uB8E8 \uC810\uD504"
+    clip: {fileID: 8300000, guid: 0a96b843a566abc499756787b41a5a91, type: 3}
+    bus: 2
+    volume: 2
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: meilin_plunge
+    displayName: "\uBA54\uC774\uB9B0 \uAF42\uD788\uB294 \uACF5\uACA9"
+    clip: {fileID: 8300000, guid: 55b81e7e43279e94287e3f332b08bc13, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: bgm_meilin_entrance
+    displayName: "\uBA54\uC774\uB9B0 \uB4F1\uC7A5 \uC52C"
+    clip: {fileID: 8300000, guid: 7a713c67c3a43404cbf89187c9292d1f, type: 3}
+    bus: 0
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: bgm_meilin_battle
+    displayName: "\uBA54\uC774\uB9B0 \uC804\uD22C OST"
+    clip: {fileID: 8300000, guid: 45ad0514f48015242a13245f77683f23, type: 3}
+    bus: 0
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: door_hack
+    displayName: "\uBB38 \uD574\uD0B9"
+    clip: {fileID: 8300000, guid: 07141fb1a72e3854fb310a564ee498c8, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: analyzer_laser
+    displayName: "\uBC14\uC774\uB108\uB9AC \uBD84\uC11D\uAE30 \uB808\uC774\uC800"
+    clip: {fileID: 8300000, guid: 7007cf143f482ca489af16991fb40312, type: 3}
+    bus: 2
+    volume: 1.59
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: analyzer_elec
+    displayName: "\uBC14\uC774\uB108\uB9AC \uBD84\uC11D\uAE30 \uC804\uAE30 \uACF5\uACA9"
+    clip: {fileID: 8300000, guid: 40362c54d087afd4eaec06591eac4b89, type: 3}
+    bus: 2
+    volume: 0.51
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: bgm_analyzer_battle
+    displayName: "\uBC14\uC774\uB108\uB9AC \uBD84\uC11D\uAE30 \uC804\uD22C_bass"
+    clip: {fileID: 8300000, guid: 815c96736f00bec41b50fcfb6d5abbe9, type: 3}
+    bus: 0
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: analyzer_timer
+    displayName: "\uBC14\uC774\uB108\uB9AC \uBD84\uC11D\uAE30 \uD0C0\uC774\uBA38"
+    clip: {fileID: 8300000, guid: 3bddad312024eb94b8192bf901c79db4, type: 3}
+    bus: 2
+    volume: 0.61
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: analyzer_escape
+    displayName: "\uBC14\uC774\uB108\uB9AC \uBD84\uC11D\uAE30 \uD0C8\uCD9C"
+    clip: {fileID: 8300000, guid: 8ac7c6219330d2d47a1ef33d3408bd60, type: 3}
+    bus: 2
+    volume: 0.57
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: analyzer_circuit_ok
+    displayName: "\uBC14\uC774\uB108\uB9AC \uBD84\uC11D\uAE30 \uD68C\uB85C \uD655\uC778"
+    clip: {fileID: 8300000, guid: b6c4730ea9b4da042a376ad03fe51a6c, type: 3}
+    bus: 2
+    volume: 0.7
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: venelle_gas
+    displayName: "\uBCA0\uB12C \uAC00\uC2A4 \uBD84\uCD9C"
+    clip: {fileID: 8300000, guid: 06ea90a95a1a79349bde4e28aec5e7f5, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: venelle_run
+    displayName: "\uBCA0\uB12C \uB6F0\uB294 \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: fa40277d1c75f68448ea852df8636624, type: 3}
+    bus: 2
+    volume: 1.64
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: bgm_venelle_choice
+    displayName: "\uBCA0\uB12C \uC120\uD0DD"
+    clip: {fileID: 8300000, guid: dc3bebef76875d54b903d19a46c7a8cb, type: 3}
+    bus: 0
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: venelle_pressure
+    displayName: "\uBCA0\uB12C \uC555\uB825 \uACF5\uACA9"
+    clip: {fileID: 8300000, guid: 4ed734e663b2fe44486c50be1159a31e, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: venelle_spray
+    displayName: "\uBCA0\uB12C \uC6A9\uC561 \uBD84\uC0AC"
+    clip: {fileID: 8300000, guid: 365fceb7966e5544f81012ab17fe7d35, type: 3}
+    bus: 2
+    volume: 2
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: venelle_attack
+    displayName: "\uBCA0\uB12C \uC77C\uBC18 \uACF5\uACA9"
+    clip: {fileID: 8300000, guid: 342036147cb81394c939b773bcde24ac, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: bgm_venelle_battle
+    displayName: "\uBCA0\uB12C \uC804\uD22C ost"
+    clip: {fileID: 8300000, guid: d008e36279345a04b923f9706eadf1d6, type: 3}
+    bus: 0
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: boss_dash
+    displayName: "\uBCF4\uC2A4 \uB300\uC26C \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: c95b8309d08e1ec48b8051b9b9980e3d, type: 3}
+    bus: 2
+    volume: 2
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: burning_building
+    displayName: "\uBD88\uD0C0\uB294 \uAC74\uBB3C"
+    clip: {fileID: 8300000, guid: bd71d8d0db80a61469910c592a0bea57, type: 3}
+    bus: 1
+    volume: 2
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: survivor_here
+    displayName: "\uC0DD\uC874\uC790\uAC00 \uC5EC\uAE30 \uC788\uB2E4"
+    clip: {fileID: 8300000, guid: 5d07734b2fc11a548af0a9d19f2c4ab3, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: holding_moans
+    displayName: "\uC218\uC6A9\uC18C \uC2E0\uC74C\uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: 921cbcd96af42534cbf94aa1856b85ab, type: 3}
+    bus: 1
+    volume: 2
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: lift_collapse1
+    displayName: "\uC2B9\uAC15\uAE30 1\uCC28 \uBD95\uAD34"
+    clip: {fileID: 8300000, guid: 482d4b6ba5f5ae24fad4cac946afe027, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: lift_collapse2
+    displayName: "\uC2B9\uAC15\uAE30 2\uCC28 \uBD95\uAD34"
+    clip: {fileID: 8300000, guid: 350c70f449467404b982998cdb21d4d7, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: lift_collapse3
+    displayName: "\uC2B9\uAC15\uAE30 3\uCC28 \uBD95\uAD34"
+    clip: {fileID: 8300000, guid: 8d4301e72efa73c43be90a1319464101, type: 3}
+    bus: 2
+    volume: 0.61
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: lift_impact
+    displayName: "\uC2B9\uAC15\uAE30 \uBD80\uB52A\uD78C \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: 5b575539531d77c4e8f218889c342406, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: no_signal
+    displayName: "\uC2E0\uD638 \uC5C6\uC74C"
+    clip: {fileID: 8300000, guid: 501104c80350e86418c0077bc4496277, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: bgm_junkyard
+    displayName: "\uC4F0\uB808\uAE30\uC7A5 ost"
+    clip: {fileID: 8300000, guid: ea36ed386007ba341a3eadf7f4ccedc0, type: 3}
+    bus: 0
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: bgm_aurelius1
+    displayName: "\uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 1\uCC28 \uC804\uD22C"
+    clip: {fileID: 8300000, guid: 0a342a4e248b56f45b92b1ebe4333b3b, type: 3}
+    bus: 0
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: bgm_aurelius3
+    displayName: "\uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 3\uCC28 \uACF5\uACA9"
+    clip: {fileID: 8300000, guid: f5c0bb7e15ed05b418d54327689bfaef, type: 3}
+    bus: 0
+    volume: 0.7
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: aur_hit
+    displayName: "\uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 \uACF5\uACA9 \uD310\uC815"
+    clip: {fileID: 8300000, guid: cb0657806465387458ab923f81f2842d, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: aur_hand
+    displayName: "\uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 \uC190"
+    clip: {fileID: 8300000, guid: 8aaefa7790dfbd74b9173688e3b024a7, type: 3}
+    bus: 2
+    volume: 0.56
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: aur_energy_beam
+    displayName: "\uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 \uC5D0\uB108\uC9C0 \uBE54"
+    clip: {fileID: 8300000, guid: ebbd09cbd095f36468acd096309891b4, type: 3}
+    bus: 2
+    volume: 0.63
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: aur_energy_charge
+    displayName: "\uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 \uC5D0\uB108\uC9C0 \uCDA9\uC804"
+    clip: {fileID: 8300000, guid: c01c2fbe45fb9e84885ec461da7b4392, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: bgm_aurelius_end
+    displayName: "\uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 \uCD5C\uD6C4"
+    clip: {fileID: 8300000, guid: d28d8eab673baa045b9db364471f4e62, type: 3}
+    bus: 0
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: item_pickup
+    displayName: "\uC544\uC774\uD15C \uD53D\uC5C5"
+    clip: {fileID: 8300000, guid: 79ca4e06a1b7795428cb147cee2facad, type: 3}
+    bus: 2
+    volume: 1.87
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: error
+    displayName: "\uC5D0\uB7EC"
+    clip: {fileID: 8300000, guid: f94ad681eccfdba46b9582aa4aaf321a, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: elec
+    displayName: "\uC804\uAE30 \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: e4a02588f2b37ff48ae40b1ae90f58f1, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: elec1
+    displayName: "\uC804\uAE30\uC18C\uB9AC 1"
+    clip: {fileID: 8300000, guid: 2587712f8fa566e4bbd065254b9e9867, type: 3}
+    bus: 2
+    volume: 1.82
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: light_on
+    displayName: "\uC804\uB4F1 \uBD88 \uD0A4\uAE30"
+    clip: {fileID: 8300000, guid: 953ff777ef9bcc9448a463dcae4a8f74, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: cell_door_open
+    displayName: "\uCCA0\uCC3D \uBB38 \uC5F4\uB9AC\uB294 \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: f2018a3c0ce2a0f4d83c69f2331d47c5, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: punch
+    displayName: "\uD380\uCE58 \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: fa15759190170314aa9767c0dd7de062, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: predator_break
+    displayName: "\uD3EC\uC2DD\uC790 \uB9DD\uAC00\uC9C0\uB294 \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: c22f3597baefc7f40a60fa8ead01849f, type: 3}
+    bus: 2
+    volume: 0.51
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: predator_fall
+    displayName: "\uD3EC\uC2DD\uC790 \uC4F0\uB7EC\uC9C0\uB294 \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: ff5084ad60a39704d8ff1ebd3473a322, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: predator_warm
+    displayName: "\uD3EC\uC2DD\uC790 \uC608\uC5F4\uC74C"
+    clip: {fileID: 8300000, guid: d8d5d1c9876f89148b065819cbcddbd6, type: 3}
+    bus: 1
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: predator_run
+    displayName: "\uD3EC\uC2DD\uC790 \uC791\uB3D9\uC74C"
+    clip: {fileID: 8300000, guid: a92fa037681db594e85c3bc3b4c42c6a, type: 3}
+    bus: 1
+    volume: 1
+    pitch: 1
+    loopStart: 1.1
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: predator_slam
+    displayName: "\uD3EC\uC2DD\uC790 \uCF85"
+    clip: {fileID: 8300000, guid: a864bb8c1dabc7c4391ea173a0a9efb1, type: 3}
+    bus: 2
+    volume: 0.63
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: predator_bass
+    displayName: "\uD3EC\uC2DD\uC790_bass"
+    clip: {fileID: 8300000, guid: 6eff2d6afd7868549ae5a5d4ab24ac3d, type: 3}
+    bus: 0
+    volume: 1
+    pitch: 1
+    loopStart: 3
+    loopEnd: 4
+    spatialBlend: 0
+    note: 
+  - id: explosion_countdown
+    displayName: "\uD3ED\uBC1C \uCE74\uC6B4\uD2B8\uB2E4\uC6B4"
+    clip: {fileID: 8300000, guid: fdda14550b97d2f46a77e4cedb786919, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: explosion
+    displayName: "\uD3ED\uBC1C\uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: ad17d23f438f7aa4586d1165358dda0c, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: flashback_steps
+    displayName: "\uD68C\uC0C1\uC52C_\uB8E8_\uAC78\uC74C\uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: cc0dc1673ec96e14bb6c591ead746c4a, type: 3}
+    bus: 2
+    volume: 1.62
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: aur_building_collapse
+    displayName: "\uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 \uAC74\uBB3C \uBD95\uAD34"
+    clip: {fileID: 8300000, guid: db3fb40b7181d3340a0661d6253f2cb1, type: 3}
+    bus: 2
+    volume: 0.51
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: ui_select
+    displayName: ui
+    clip: {fileID: 8300000, guid: 5e65f46ea9b77964981811d46af2cafd, type: 3}
+    bus: 3
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: dialogue_open
+    displayName: "\uB300\uD654\uCC3D"
+    clip: {fileID: 8300000, guid: c98a9ee76cb1abe499613405e4da2374, type: 3}
+    bus: 3
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: lu_hurt
+    displayName: "\uB8E8 \uB2E4\uCCE4\uC744 \uB54C"
+    clip: {fileID: 8300000, guid: 9489c471e79180643955d9de446ab5f5, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: holding_gate
+    displayName: "\uC218\uC6A9\uC18C \uCCA0\uBB38 \uAC1C\uBC29"
+    clip: {fileID: 8300000, guid: b29a5ae7d4a639c41b9e4f9e743e98ca, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: blood_splat
+    displayName: "\uD54F\uC790\uAD6D \uC18C\uB9AC"
+    clip: {fileID: 8300000, guid: ef0cbbf5ab4ad4148addf142cf0eabd3, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note: 
+  - id: lu_junk_walk
+    displayName: 루 쓰레기장 발소리
+    clip: {fileID: 8300000, guid: 6f8e6135652548baa1392a60cd761908, type: 3}
+    bus: 2
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note:
+  - id: bgm_analyzer_ost
+    displayName: 바이너리 분석기 전투 OST
+    clip: {fileID: 8300000, guid: d29747e6660442d8b15d181246e7f668, type: 3}
+    bus: 0
+    volume: 1
+    pitch: 1
+    loopStart: 0
+    loopEnd: 0
+    spatialBlend: 0
+    note:
+  cues:
+  - id: lu_walk
+    enabled: 1
+    trigger: code:lu_walk
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: lu_walk
+      channel: lu_walk
+      delay: 0
+      offset: 0
+      fadeIn: 0.05
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uAC78\uC744 \uB54C\uC5D4 \uB8E8 \uAC77\uB294\uC18C\uB9AC_default. \uC228\uC73C\uBA74 30% (\uCF54\uB4DC\uC5D0\uC11C \uCC44\uB110 \uBC30\uC728 0.3)"
+  - id: lu_dash
+    enabled: 1
+    trigger: code:lu_dash
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lu_dash
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB300\uC26C\uD560 \uB54C\uC5D0\uB294 \uB8E8 \uB300\uC26C \uC18C\uB9AC"
+  - id: lu_jump
+    enabled: 1
+    trigger: code:lu_jump
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lu_jump
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uC810\uD504\uD558\uBA74 \uB8E8 \uC810\uD504 \uC18C\uB9AC"
+  - id: skill_f
+    enabled: 1
+    trigger: code:skill_f
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lu_f
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB8E8 f\uD0A4 \uB20C\uB7EC\uC11C \uC2A4\uD0AC \uC2E4\uD589\uD588\uC744 \uB54C\uC5D0\uB9CC \uB8E8 f\uD0A4 \uC18C\uB9AC"
+  - id: skill_q
+    enabled: 1
+    trigger: code:skill_q
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lu_q
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "q \uB204\uB974\uBA74 \uB8E8 q\uD0A4"
+  - id: bot_patrol
+    enabled: 1
+    trigger: code:bot_patrol
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: bot_patrol
+      channel: bot_patrol
+      delay: 0
+      offset: 0
+      fadeIn: 0.05
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uACBD\uBE44\uBD07 \uB3CC\uC544\uB2E4\uB2C8\uB294 \uC18C\uB9AC\uB97C 0.5\uCD08~1\uCD08 \uAD6C\uAC04 \uBB34\uD55C\uBC18\uBCF5, \uBA48\uCD94\uBA74 \uBC18\uBCF5 \uBA48\uCDA4 (\uBC18\uBCF5 \uAD6C\uAC04\uC740 \uC74C\uC6D0 \uC124\uC815)"
+  - id: bot_suspicion
+    enabled: 1
+    trigger: code:bot_suspicion
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: bot_suspicion
+      channel: bot_suspicion
+      delay: 0
+      offset: 0
+      fadeIn: 0.1
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uC758\uC2EC \uAC8C\uC774\uC9C0 \uCC28\uC624\uB974\uB294 \uC18C\uB9AC, \uAC8C\uC774\uC9C0 \uD37C\uC13C\uD2B8\uC5D0 \uB9DE\uCDB0 \uC74C\uB7C9 (\uCF54\uB4DC\uC5D0\uC11C \uCC44\uB110 \uBC30\uC728 = \uAC8C\uC774\uC9C0). \uC624\uB974\uB294 \uBD07\uC774 3\uB300 \uB118\uC73C\uBA74 \uC548 \uB0C4"
+  - id: bot_attack
+    enabled: 1
+    trigger: code:bot_attack
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: bot_attack
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uACBD\uBE44\uBD07 \uACF5\uACA9 \uC18C\uB9AC"
+  - id: ui_icon
+    enabled: 1
+    trigger: code:desktop_icon
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: ui_icon_touch
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB8E8\uAC00 \uC544\uC774\uCF58 \uB9CC\uC9C8 \uB54C\uB9C8\uB2E4 2. \uB8E8\uAC00 \uC544\uC774\uCF58(\uC778\uD130\uB137, \uC548\uB0B4\uC11C) \uAC74\uB4DC\uB9B4 \uB54C \uC18C\uB9AC"
+  - id: title
+    enabled: 1
+    trigger: code:new_game_intro
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: bgm_intro
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 1
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "intro\uB54C 1\uBC88 intro \uC74C\uC545 \uC7AC\uC0DD"
+  - id: pc_connect
+    enabled: 1
+    trigger: line:op_d_1#0
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 1.5
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 0
+      sound: pc_connect
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uCEF4\uD4E8\uD130 \uC811\uC18D \uC2DC intro \uD398\uC774\uB4DC\uC544\uC6C3. \uC544\uCF54! \uD558\uBA74\uC11C 2. \uCEF4\uD4E8\uD130 \uC811\uC18D\uC2DC \uC18C\uB9AC"
+  - id: pc_send
+    enabled: 1
+    trigger: code:pc_send
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: pc_send_lab
+      channel: 
+      delay: 0
+      offset: 2
+      fadeIn: 0.65
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uCEF4\uD4E8\uD130\uC5D0\uC11C \uAC1D\uCCB4 \uAC10\uC9C0\uD574 \uD1B5\uC73C\uB85C \uBCF4\uB0B4\uB824 \uD558\uBA74 2. \uCEF4\uD4E8\uD130\uC5D0\uC11C \uC5F0\uAD6C\uC2E4\uB85C \uBCF4\uB0BC \uB54C \uC18C\uB9AC"
+  - id: c01_door
+    enabled: 1
+    trigger: code:c01_door
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: door_open
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB450 \uC5F0\uAD6C\uC6D0\uC774 \uC624\uB978\uCABD\uC5D0\uC11C \uB4F1\uC7A5\uD558\uAE30 \uC804\uC5D0 3. \uBB38 \uC5F4\uB9AC\uB294 \uC18C\uB9AC, \uC18C\uB9AC\uAC00 \uB09C \uB4A4 \uB4F1\uC7A5 (\uCF54\uB4DC\uAC00 \uC18C\uB9AC \uAE38\uC774\uB9CC\uD07C \uCD5C\uB300 1.5\uCD08 \uAE30\uB2E4\uB9B0\uB2E4)"
+  - id: c01_suspicion
+    enabled: 1
+    trigger: line:n_b_talk#4
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: suspicion
+      channel: suspicion
+      delay: 0
+      offset: 0
+      fadeIn: 1
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uAC1C\uC870\uB41C \uC2E4\uD5D8\uCCB4 \uB8E8 \uB9DE\uC9C0? \uB300\uD654 \uB098\uC628 \uD6C4\uBD80\uD130 3. \uB08C\uC0C8\uB97C \uB208\uCE58\uCC48 \uC18C\uB9AC"
+  - id: c01_discharge
+    enabled: 1
+    trigger: code:c01_discharge
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions: []
+    spec: "\uC804\uAE30 \uC751\uCD95 \uC5F0\uCD9C \uC2DC\uC791\uACFC \uB3D9\uC2DC\uC5D0 3. \uC804\uAE30 \uB300\uD3ED\uBC1C \uC18C\uB9AC -> \uC74C\uC6D0 \uC5C6\uC74C (Docs/sound \uC5D0 \uD30C\uC77C\uC774 \uC5C6\uB2E4). \uC74C\uC6D0\uC744 \uB123\uC73C\uBA74 \uC774 \uC2E0\uD638\uC5D0 PlayOnce \uB97C \uCD94\uAC00"
+  - id: c01_alarm
+    enabled: 1
+    trigger: code:c01_alarm
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: suspicion
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 1
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 1
+      sound: alarm_light
+      channel: alarm
+      delay: 0
+      offset: 0
+      fadeIn: 0.3
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uACBD\uACE0\uB4F1 \uBE68\uAC04\uBD88 \uB4E4\uC5B4\uC624\uBA74 3. \uACBD\uACE0\uB4F1 \uC18C\uB9AC"
+  - id: m58_alarm_half
+    enabled: 1
+    trigger: map:M58
+    once: 0
+    ifFlags: 
+    unlessFlags: c3_boss_done
+    actions:
+    - op: 4
+      sound: 
+      channel: alarm
+      delay: 0
+      offset: 0
+      fadeIn: 1
+      fadeOut: 0
+      volume: 0.5
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB2E4\uC74C \uB9F5 \uC774\uB3D9\uD558\uBA74 \uACBD\uACE0\uB4F1 \uC18C\uB9AC \uC808\uBC18\uC73C\uB85C"
+  - id: c02_shake
+    enabled: 1
+    trigger: code:c02_shake
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: door_open
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB8E8\uAC00 \uBB50, \uBB50\uC57C! \uD558\uAE30 \uC804\uC5D0 \uB9F5 \uD754\uB4E4\uB9B4 \uB54C\uC5D0 \uBB38 \uC5F4\uB9AC\uB294 \uC18C\uB9AC"
+  - id: c02_heels
+    enabled: 1
+    trigger: code:c02_heels
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 2
+      sound: heels
+      channel: heels
+      delay: 0
+      offset: 0.14
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0.13
+    spec: "\uC950\uC7A1\uC774\uB97C \uC704\uD55C \uCD5C\uACE0\uC758 \uC5B4\uCA4C\uACE0\uBD80\uD130 \uBA48\uCDB0\uC124 \uB54C\uAE4C\uC9C0 \uAD6C\uB450\uC18C\uB9AC"
+  - id: c02_snap
+    enabled: 1
+    trigger: code:c02_snap
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: heels
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 1
+      sound: alarm_light
+      channel: alarm
+      delay: 0
+      offset: 0
+      fadeIn: 0.3
+      fadeOut: 0
+      volume: 0.8
+      pitch: 1
+      cutAfter: 0
+    spec: "(\uBA48\uCDB0 \uC11C\uC11C \uC190\uAC00\uB77D\uC744 \uD295\uAE30\uBA74 \uAD6C\uB450\uC18C\uB9AC \uB05D) \uBCA0\uB12C\uC774\uB791 \uB9CC\uB098\uACE0\uC11C\uB294 \uB2E4\uC2DC \uACBD\uACE0\uB4F1 \uC18C\uB9AC \uC57D 80%"
+  - id: c02_v_jump
+    enabled: 1
+    trigger: code:c02_venelle_jump
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lu_jump
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBCA0\uB12C \uC810\uD504\uD560 \uB54C\uC5D0 \uB8E8 \uC810\uD504\uC18C\uB9AC"
+  - id: c02_v_land
+    enabled: 1
+    trigger: code:c02_venelle_land
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: predator_slam
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBC14\uB2E5\uC5D0 \uCC29\uC9C0\uD558\uBA74 \uD3ED\uBC1C\uC18C\uB9AC"
+  - id: venelle_fight
+    enabled: 1
+    trigger: code:venelle_fight_start
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: alarm
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0.8
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 1
+      sound: bgm_venelle_battle
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 0.8
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBCA0\uB12C\uACFC \uC804\uD22C \uC2DC\uC791\uC2DC \uBCA0\uB12C \uC804\uD22C ost. \uBCA0\uB12C\uC774\uB791 \uC804\uD22C\uD560 \uB54C\uC5D0\uB294 \uACBD\uACE0\uB4F1 \uC18C\uB9AC \uAEBC\uC918"
+  - id: venelle_dash
+    enabled: 1
+    trigger: code:venelle_dash
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: boss_dash
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBCA0\uB12C \uB300\uC26C \uC2DC \uBCF4\uC2A4 \uB300\uC26C \uC18C\uB9AC"
+  - id: venelle_attack
+    enabled: 1
+    trigger: code:venelle_attack
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: venelle_attack
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBCA0\uB12C \uC77C\uBC18 \uACF5\uACA9 \uC2DC \uBCA0\uB12C \uC77C\uBC18 \uACF5\uACA9"
+  - id: venelle_pressure_mark
+    enabled: 1
+    trigger: code:venelle_pressure_mark
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions: []
+    spec: "\uC555\uB825 \uACF5\uACA9 \uB545\uC5D0 \uC601\uC5ED \uD45C\uC2DC\uD560 \uB54C -> \uBB38\uC11C\uC5D0 \uC18C\uB9AC \uC774\uB984\uC774 \uBE44\uC5B4 \uC788\uC74C (\uAE30\uB85D\uB9CC, \uC18C\uB9AC \uC5C6\uC74C)"
+  - id: venelle_pressure
+    enabled: 1
+    trigger: code:venelle_pressure
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: venelle_pressure
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uC2E4\uC81C \uACF5\uACA9\uC774 \uB4E4\uC5B4\uAC08 \uB54C\uC5D0\uB294 \uBCA0\uB12C \uC555\uB825 \uACF5\uACA9"
+  - id: venelle_grab_dash
+    enabled: 1
+    trigger: code:venelle_grab_dash
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: boss_dash
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uC774\uB9AC\uC640 \uD558\uBA74\uC11C \uC9E7\uC740 \uB300\uC26C \uD560 \uB54C\uC5D0\uB294 \uBCF4\uC2A4 \uB300\uC26C \uC18C\uB9AC"
+  - id: venelle_throw_land
+    enabled: 1
+    trigger: code:venelle_throw_land
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lu_thrown
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBAA9 \uC7A1\uD600\uC11C \uBC14\uB465\uAC70\uB9AC\uB2E4 \uB358\uC838\uC9C0\uBA74 \uB8E8 \uBC14\uB2E5\uC5D0 \uB358\uC838\uC9C0\uB294 \uC18C\uB9AC"
+  - id: venelle_defeated
+    enabled: 1
+    trigger: code:venelle_defeated
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: elec1
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 3
+      sound: 
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 2
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBCA0\uB12C \uCCB4\uB825 \uB2E4\uD558\uACE0 \uB8E8 \uBAB8\uC5D0\uC11C \uC804\uAE30 \uC2E0\uD638 \uB3CC \uB54C \uC804\uAE30\uC18C\uB9AC 1 (\uBB38\uC11C: \uC804\uAE30\uC2E0\uD6381). \uBCA0\uB12C \uC804\uD22C ost \uD398\uC774\uB4DC \uC544\uC6C3"
+  - id: m15_choice
+    enabled: 1
+    trigger: map:M15
+    once: 0
+    ifFlags: 
+    unlessFlags: e_rush_done
+    actions:
+    - op: 1
+      sound: bgm_venelle_choice
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 1.5
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB9F5 \uBC14\uB00C\uC5B4\uC11C\uB294 \uB2E4\uC2DC 3. \uC5F0\uAD6C\uC2E4 \uC18C\uB9AC (\uAE30\uBCF8 \uD658\uACBD\uC74C), \uB3D9\uC2DC\uC5D0 \uBCA0\uB12C \uC120\uD0DD"
+  - id: m15_flee
+    enabled: 1
+    trigger: choice:n_d_ask#0
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: suspicion
+      channel: suspicion
+      delay: 0
+      offset: 0
+      fadeIn: 1
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uC120\uD0DD\uC9C0\uB85C \uB3C4\uB9DD\uCE58\uAE30 \uC120\uD0DD\uD558\uBA74 3. \uB08C\uC0C8\uB97C \uB208\uCE58\uCC48 \uC18C\uB9AC \uB3D9\uC2DC \uC7AC\uC0DD \uC2DC\uC791"
+  - id: m48_run
+    enabled: 1
+    trigger: map:M48
+    once: 0
+    ifFlags: 
+    unlessFlags: e_rush_done
+    actions:
+    - op: 3
+      sound: 
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 2
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 1
+      sound: alarm_light
+      channel: alarm
+      delay: 0
+      offset: 0
+      fadeIn: 0.5
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 1
+      sound: suspicion
+      channel: suspicion
+      delay: 0
+      offset: 0
+      fadeIn: 1
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB2E4\uC74C \uB9F5\uC73C\uB85C \uB118\uC5B4\uAC00\uBA74 \uBCA0\uB12C \uC120\uD0DD ost \uD398\uC774\uB4DC \uC544\uC6C3, 3. \uACBD\uACE0\uB4F1 \uC18C\uB9AC + 3. \uB08C\uC0C8\uB97C \uB208\uCE58\uCC48 \uC18C\uB9AC"
+  - id: rush_beam
+    enabled: 1
+    trigger: code:chase_shot:RushMonsters
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: bot_beam
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 0.8
+      pitch: 1
+      cutAfter: 0
+    spec: "\uACBD\uBE44\uBD07\uB4E4\uC774 \uACF5\uACA9 \uB3C4\uD2B8 \uB0A0\uB9B4 \uB54C \uACBD\uBE44 \uBD07 \uBE54 \uC18C\uB9AC (\uC18D\uB3C4, \uBC1C\uC0AC \uC218 \uC99D\uAC00\uB294 \uCF54\uB4DC)"
+  - id: m16_quiet
+    enabled: 1
+    trigger: map:M16
+    once: 0
+    ifFlags: 
+    unlessFlags: e2_crash_done
+    actions:
+    - op: 3
+      sound: 
+      channel: alarm
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 1.5
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 3
+      sound: 
+      channel: suspicion
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 1.5
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "(\uD574\uC11D) \uC2B9\uAC15\uAE30\uC5D0 \uC62C\uB77C\uD0C0\uBA74 \uACBD\uBCF4\uAC00 \uAEBC\uC9C4\uB2E4 (\uAC8C\uC784 \uC0C1\uD0DC\uB3C4 \uACBD\uBCF4 \uB054) -> \uACBD\uACE0\uB4F1, \uB08C\uC0C8 \uC18C\uB9AC \uB054"
+  - id: lift1
+    enabled: 1
+    trigger: line:n_e2_lift_v#2
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lift_collapse1
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uC2B9\uAC15\uAE30 \uD754\uB4E4\uB9AC\uB294 \uC5F0\uCD9C\uACFC \uB3D9\uC2DC\uC5D0 \uC2B9\uAC15\uAE30 1\uCC28 \uBD95\uAD34"
+  - id: lift1_solo
+    enabled: 1
+    trigger: line:n_e2_lift_solo#1
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lift_collapse1
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uC2B9\uAC15\uAE30 \uD754\uB4E4\uB9AC\uB294 \uC5F0\uCD9C\uACFC \uB3D9\uC2DC\uC5D0 \uC2B9\uAC15\uAE30 1\uCC28 \uBD95\uAD34"
+  - id: lift2
+    enabled: 1
+    trigger: line:n_e2_lift_v#4
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lift_collapse2
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB610 \uD754\uB4E4\uB9BC\uACFC \uB3D9\uC2DC\uC5D0 \uC2B9\uAC15\uAE30 2\uCC28 \uBD95\uAD34"
+  - id: lift2_solo
+    enabled: 1
+    trigger: line:n_e2_lift_solo#3
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lift_collapse2
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB610 \uD754\uB4E4\uB9BC\uACFC \uB3D9\uC2DC\uC5D0 \uC2B9\uAC15\uAE30 2\uCC28 \uBD95\uAD34"
+  - id: lift3
+    enabled: 1
+    trigger: line:n_e2_lift_v#6
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lift_collapse3
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB204\uB098 \uAF49\uC7A1\uC544 \uD558\uBA74\uC11C \uC2B9\uAC15\uAE30 \uBD95\uAD34\uD560 \uB54C \uC2B9\uAC15\uAE30 3\uCC28 \uBD95\uAD34 (\uD63C\uC790 \uB8E8\uD2B8\uB294 \uB9C8\uC9C0\uB9C9 \"\uBB50,,,\uBB50\uC57C!?\")"
+  - id: lift3_solo
+    enabled: 1
+    trigger: line:n_e2_lift_solo#4
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lift_collapse3
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB204\uB098 \uAF49\uC7A1\uC544 \uD558\uBA74\uC11C \uC2B9\uAC15\uAE30 \uBD95\uAD34\uD560 \uB54C \uC2B9\uAC15\uAE30 3\uCC28 \uBD95\uAD34 (\uD63C\uC790 \uB8E8\uD2B8\uB294 \uB9C8\uC9C0\uB9C9 \"\uBB50,,,\uBB50\uC57C!?\")"
+  - id: lift_impact
+    enabled: 1
+    trigger: code:lift_impact
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lift_impact
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uAC80\uC740 \uC0C9\uC73C\uB85C \uD654\uBA74 \uD398\uC774\uB4DC \uC544\uC6C3 \uB420 \uB54C \uC2B9\uAC15\uAE30 \uBD80\uB52A\uD78C \uC18C\uB9AC"
+  - id: gate_hack
+    enabled: 1
+    trigger: code:gate_hack
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: door_hack
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uC74C\uC0B0\uD55C \uC785\uAD6C \uC0C1\uD638\uC791\uC6A9\uD558\uBA74 \uBB38 \uD574\uD0B9"
+  - id: m20_bgm
+    enabled: 1
+    trigger: map:M20
+    once: 0
+    ifFlags: 
+    unlessFlags:
+    actions:
+    - op: 1
+      sound: bgm_junkyard
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 2
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB9F5 \uBC14\uB00C\uACE0 \uB098\uC11C\uBD80\uD130 \uC4F0\uB808\uAE30\uC7A5 ost \uACC4\uC18D \uC7AC\uC0DD"
+  - id: m20_light
+    enabled: 1
+    trigger: code:light_flicker_m20
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: light_on
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB8E8\uAC00 \uBD88 \uD0A4\uB824\uACE0 \uAE5C\uBE61\uAC70\uB9AC\uAE30 \uC2DC\uC791\uD568\uACFC \uB3D9\uC2DC\uC5D0 \uC804\uB4F1 \uBD88 \uD0A4\uAE30"
+  - id: pred_bass_in
+    enabled: 1
+    trigger: line:n_f2_v#1
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 2
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 1
+      sound: predator_bass
+      channel: pred_bass
+      delay: 0
+      offset: 0
+      fadeIn: 2
+      fadeOut: 0
+      volume: 0.35
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBCA0\uB12C\uC774 \uB098\uAC00\uB294 \uBC95? \uD558\uACE0 \uB9D0 \uC2DC\uC791\uD560 \uB54C\uBD80\uD130 \uD3EC\uC2DD\uC790_bass \uD398\uC774\uB4DC \uC778 (\uD63C\uC790 \uB8E8\uD2B8\uB294 \uB8E8\uC758 \"\uB098\uAC00\uB294 \uAE38\uC740\"). \uC4F0\uB808\uAE30\uC7A5 ost \uB294 \uC5EC\uAE30\uC11C \uD398\uC774\uB4DC\uC544\uC6C3 (\uD574\uC11D)"
+  - id: pred_bass_in_solo
+    enabled: 1
+    trigger: line:n_f2_solo#0
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 2
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 1
+      sound: predator_bass
+      channel: pred_bass
+      delay: 0
+      offset: 0
+      fadeIn: 2
+      fadeOut: 0
+      volume: 0.35
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBCA0\uB12C\uC774 \uB098\uAC00\uB294 \uBC95? \uD558\uACE0 \uB9D0 \uC2DC\uC791\uD560 \uB54C\uBD80\uD130 \uD3EC\uC2DD\uC790_bass \uD398\uC774\uB4DC \uC778 (\uD63C\uC790 \uB8E8\uD2B8\uB294 \uB8E8\uC758 \"\uB098\uAC00\uB294 \uAE38\uC740\"). \uC4F0\uB808\uAE30\uC7A5 ost \uB294 \uC5EC\uAE30\uC11C \uD398\uC774\uB4DC\uC544\uC6C3 (\uD574\uC11D)"
+  - id: pred_q
+    enabled: 1
+    trigger: line:n_f2_v#3
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 4
+      sound: 
+      channel: pred_bass
+      delay: 0
+      offset: 0
+      fadeIn: 0.3
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: Raise the existing chase bass without an engine startup loop.
+  - id: pred_q_solo
+    enabled: 1
+    trigger: line:n_f2_solo#2
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 4
+      sound: 
+      channel: pred_bass
+      delay: 0
+      offset: 0
+      fadeIn: 0.3
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: Raise the existing chase bass without an engine startup loop.
+  - id: pred_chase
+    enabled: 1
+    trigger: code:chase_start:CorpsePredatorChase
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: emergency_bass
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 0.5
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBCF8\uACA9\uC801\uC778 \uCD94\uACA9 \uC7A5\uBA74\uC5D0\uC11C\uB294 \uAE34\uAE09 \uC0C1\uD669_bass"
+  - id: pred_step
+    enabled: 1
+    trigger: code:predator_chase_step
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: predator_slam
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 0.8
+      pitch: 1
+      cutAfter: 1.4
+    spec: "\uD3EC\uC2DD\uC790 \uCF85\uC744 1\uCD08\uB9C8\uB2E4 (\uCF54\uB4DC\uAC00 1\uCD08\uB9C8\uB2E4 \uC2E0\uD638)"
+  - id: pred_pipe
+    enabled: 1
+    trigger: code:chase_stall:CorpsePredatorChase
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: explosion
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB8E8\uAC00 w\uB85C \uD30C\uC774\uD504 \uB5A8\uC5B4\uB728\uB9B4 \uB54C\uB9C8\uB2E4 \uD3ED\uBC1C\uC18C\uB9AC"
+  - id: m49_after_chase
+    enabled: 1
+    trigger: map:M49
+    once: 0
+    ifFlags: 
+    unlessFlags: g_meet_done
+    actions:
+    - op: 3
+      sound: 
+      channel: pred_bass
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 1.5
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 3
+      sound: 
+      channel: pred_warm
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 1.5
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 3
+      sound: 
+      channel: pred_run
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 1.5
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 3
+      sound: 
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 1.5
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB2E4\uC74C \uB9F5\uC73C\uB85C \uB118\uC5B4\uAC00\uBA74 \uD3EC\uC2DD\uC790 \uAD00\uB828\uB41C \uC18C\uB9AC\uB294 1.5\uCD08\uC5D0 \uAC78\uCCD0 \uD398\uC774\uB4DC \uC544\uC6C3"
+  - id: m22_predator_exit
+    enabled: 1
+    trigger: leave:M22
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: pred_bass
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 1.5
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: Fade the predator bass when leaving the chase map.
+  - id: kid_steps
+    enabled: 1
+    trigger: act:reveal:kid008_meet
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: lu_walk
+      channel: kid_steps
+      delay: 0
+      offset: 0
+      fadeIn: 0.05
+      fadeOut: 0
+      volume: 0.4
+      pitch: 1
+      cutAfter: 0
+    spec: "008\uC774 \uAC78\uC5B4\uC624\uB294 \uC2E4\uB8E8\uC5E3\uC774 \uB098\uD0C0\uB0A0 \uB54C \uB8E8 \uAC77\uB294\uC18C\uB9AC_default \uB97C 40% \uB85C"
+  - id: kid_steps_end
+    enabled: 1
+    trigger: act:reveal_end:kid008_meet
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: kid_steps
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0.1
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "(\uC2E4\uB8E8\uC5E3\uC774 \uB2E4 \uAC78\uC5B4\uC624\uBA74 \uBC1C\uC18C\uB9AC \uB05D)"
+  - id: m17_punch
+    enabled: 1
+    trigger: map:M17
+    once: 0
+    ifFlags: 
+    unlessFlags: g2_net_done
+    actions:
+    - op: 0
+      sound: punch
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "008 \uB530\uB77C \uD30C\uC774\uD504 \uC548\uC73C\uB85C \uB4E4\uC5B4\uAC00 \uB9F5 \uBC14\uB00C\uC790\uB9C8\uC790 \uD380\uCE58 \uC18C\uB9AC"
+  - id: net_susp
+    enabled: 1
+    trigger: line:n_g2_net_v#2
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: suspicion
+      channel: suspicion
+      delay: 0
+      offset: 0
+      fadeIn: 1
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uC0DD\uC874\uC790\uAC00 \uC774 \uC950\uC0C8\uB07C\uB4E4! \uB2E4\uC74C\uBD80\uD130 3. \uB08C\uC0C8\uB97C \uB208\uCE58\uCC48 \uC18C\uB9AC"
+  - id: net_susp_solo
+    enabled: 1
+    trigger: line:n_g2_net_solo#2
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: suspicion
+      channel: suspicion
+      delay: 0
+      offset: 0
+      fadeIn: 1
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uC0DD\uC874\uC790\uAC00 \uC774 \uC950\uC0C8\uB07C\uB4E4! \uB2E4\uC74C\uBD80\uD130 3. \uB08C\uC0C8\uB97C \uB208\uCE58\uCC48 \uC18C\uB9AC"
+  - id: net_stop
+    enabled: 1
+    trigger: line:n_g2_stop#1
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: suspicion
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 1.5
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "f\uAC00 \uBA48\uCD94\uAC8C \uD560 \uB54C \uB08C\uC0C8 \uC18C\uB9AC \uD398\uC774\uB4DC \uC544\uC6C3"
+  - id: tent_susp
+    enabled: 1
+    trigger: line:n_i_tent_v#11
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: suspicion
+      channel: suspicion
+      delay: 0
+      offset: 0
+      fadeIn: 1
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uD150\uD2B8 \uD68C\uC758\uC5D0\uC11C \uB204\uAC00 \uC77C\uC5B4\uC11C\uC11C \uBCA0\uB12C \uD3ED\uB85C\uD560 \uB54C\uBD80\uD130 \uB08C\uC0C8 \uC18C\uB9AC (\uD63C\uC790 \uB8E8\uD2B8\uB294 \uD3ED\uB85C\uAC00 \uC5C6\uC5B4 F \uAC00 \uAC70\uC808\uD558\uAE30 \uC9C1\uC804 \"....\" \uC5D0\uC11C)"
+  - id: tent_susp_solo
+    enabled: 1
+    trigger: line:n_i_tent_solo#8
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: suspicion
+      channel: suspicion
+      delay: 0
+      offset: 0
+      fadeIn: 1
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uD150\uD2B8 \uD68C\uC758\uC5D0\uC11C \uB204\uAC00 \uC77C\uC5B4\uC11C\uC11C \uBCA0\uB12C \uD3ED\uB85C\uD560 \uB54C\uBD80\uD130 \uB08C\uC0C8 \uC18C\uB9AC (\uD63C\uC790 \uB8E8\uD2B8\uB294 \uD3ED\uB85C\uAC00 \uC5C6\uC5B4 F \uAC00 \uAC70\uC808\uD558\uAE30 \uC9C1\uC804 \"....\" \uC5D0\uC11C)"
+  - id: m17_out
+    enabled: 1
+    trigger: map:M17
+    once: 0
+    ifFlags: i_tent_done
+    unlessFlags: i_out_done
+    actions:
+    - op: 3
+      sound: 
+      channel: suspicion
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 1.5
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uADF8 \uB9F5 \uBC97\uC5B4\uB098\uC11C 008\uC774 \uC5B4\uB5BB\uAC8C \uB410\uC5B4\uC694? \uBB3B\uB294 \uB9F5\uC5D0\uC11C\uB294 \uB08C\uC0C8 \uC18C\uB9AC \uD398\uC774\uB4DC\uC544\uC6C3"
+  - id: patrol_move
+    enabled: 1
+    trigger: code:predator_patrol_move
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: predator_bass
+      channel: pred_bass
+      delay: 0
+      offset: 0
+      fadeIn: 0.3
+      fadeOut: 0
+      volume: 0.8
+      pitch: 1
+      cutAfter: 0
+    spec: Fade in the patrol bass while the predator moves.
+  - id: patrol_stop
+    enabled: 1
+    trigger: code:predator_patrol_stop
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: pred_bass
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0.8
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 3
+      sound: 
+      channel: pred_warm
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0.8
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 3
+      sound: 
+      channel: pred_run
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0.8
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uD3EC\uC2DD\uC790\uAC00 \uBA48\uCD94\uBA74 \uBC18\uBCF5\uC7AC\uC0DD \uBA48\uCD94\uACE0 \uADF8\uB300\uB85C \uD398\uC774\uB4DC\uC544\uC6C3"
+  - id: m50_susp
+    enabled: 1
+    trigger: map:M50
+    once: 0
+    ifFlags: 
+    unlessFlags: k_ready
+    actions:
+    - op: 1
+      sound: suspicion
+      channel: suspicion
+      delay: 0
+      offset: 0
+      fadeIn: 1.5
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBC30\uACBD\uC74C\uC73C\uB85C\uB294 3. \uB08C\uC0C8\uB97C \uB208\uCE58\uCC48 \uC18C\uB9AC (\uD38C\uD504 \uCC3E\uAE30, \uBC24 \uB4A4 \uC6A9\uC561 \uBFCC\uB9AC\uAE30 \uB54C)"
+  - id: m50_brother_off
+    enabled: 1
+    trigger: map:M50
+    once: 0
+    ifFlags: j_night_done
+    unlessFlags: k_ready
+    actions:
+    - op: 3
+      sound: 
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 2
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "008\uACFC\uC758 \uB300\uD654\uB97C \uB9C8\uCE58\uACE0 \uB2E4\uC2DC \uD3EC\uC2DD\uC790 \uC788\uB294 \uB9F5\uC5D0 \uB4E4\uC5B4\uAC00\uBA74 \uB178\uB798 \uD398\uC774\uB4DC\uC544\uC6C3"
+  - id: m50_leave
+    enabled: 1
+    trigger: leave:M50
+    once: 0
+    ifFlags: 
+    unlessFlags: k_ready
+    actions:
+    - op: 3
+      sound: 
+      channel: suspicion
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 1.5
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB9F5 \uBC97\uC5B4\uB098\uBA74 \uB2E4\uC2DC \uC74C\uC545 \uD398\uC774\uB4DC\uC544\uC6C3"
+  - id: m50_predator_exit
+    enabled: 1
+    trigger: leave:M50
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: pred_bass
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0.8
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 3
+      sound: 
+      channel: pred_warm
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0.8
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 3
+      sound: 
+      channel: pred_run
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0.8
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: End the predator channels on every grinder hall exit.
+  - id: m60_light
+    enabled: 1
+    trigger: code:light_flicker_dark
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: elec1
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBCA0\uB12C\uC774 \uAD6C\uC11D\uC5D0 \uCB48\uADF8\uB824 \uC788\uACE0, \uB8E8\uAC00 \uBD88 \uCF1C\uB824\uACE0 \uC2DC\uB3D9 \uAC70\uB294 \uC21C\uAC04\uBD80\uD130 \uC804\uAE30\uC18C\uB9AC 1"
+  - id: brother
+    enabled: 1
+    trigger: line:n_j_ask#0
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: bgm_real_brother
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 1.5
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB8E8\uAC00 \uB2E4\uAC00\uAC00\uC11C \uB204\uB098... \uB300\uD654\uCC3D \uCD9C\uB825\uACFC \uB3D9\uC2DC\uC5D0 \uB10C \uB0B4 \uC9C4\uC9DC \uB3D9\uC0DD\uC774\uC57C"
+  - id: spray_on
+    enabled: 1
+    trigger: code:hold_start
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: venelle_spray
+      channel: spray
+      delay: 0
+      offset: 0
+      fadeIn: 0.05
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBCA0\uB12C\uC774 \uBC14\uB2E5\uC5D0 \uC6A9\uC561 \uBFCC\uB9B4 \uB54C\uC5D4 \uC2A4\uD398\uC774\uC2A4\uBC14 \uB204\uB974\uB294 \uB3D9\uC548 \uBCA0\uB12C \uC6A9\uC561 \uBD84\uC0AC"
+  - id: spray_off
+    enabled: 1
+    trigger: code:hold_end
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: spray
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0.15
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB05D\uB098\uBA74(\uB5BC\uBA74) \uBA48\uCD94\uAE30"
+  - id: f_joins
+    enabled: 1
+    trigger: line:n_k_report#0
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: bgm_f_joins
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 1.5
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "008\uC774\uB791 \uB300\uD654 \uB098\uB204\uAE30 \uC2DC\uC791\uD558\uBA74 F\uC758 \uD0C8\uCD9C \uCC38\uC5EC"
+  - id: f_joins_solo
+    enabled: 1
+    trigger: line:n_k_report_solo#0
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: bgm_f_joins
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 1.5
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "008\uC774\uB791 \uB300\uD654 \uB098\uB204\uAE30 \uC2DC\uC791\uD558\uBA74 F\uC758 \uD0C8\uCD9C \uCC38\uC5EC"
+  - id: m50_f_70
+    enabled: 1
+    trigger: map:M50
+    once: 0
+    ifFlags: k_ready
+    unlessFlags: l_in_done
+    actions:
+    - op: 4
+      sound: 
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 2
+      fadeOut: 0
+      volume: 0.7
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB2E4\uC2DC \uD3EC\uC2DD\uC790 \uC788\uB294 \uB9F5\uC73C\uB85C \uB4E4\uC5B4\uAC00\uBA74 \uC11C\uC11C\uD788 \uC74C\uB7C9 70%\uB85C"
+  - id: lure_shout
+    enabled: 1
+    trigger: line:n_k_lure_v#2
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: survivor_here
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "008\uC774 \uC0DD\uC874\uC790\uAC00 \uC5EC\uAE30 \uC788\uB2E4 \uC678\uCE58\uBA74 \uC0DD\uC874\uC790\uAC00 \uC5EC\uAE30 \uC788\uB2E4"
+  - id: lure_shout_solo
+    enabled: 1
+    trigger: line:n_k_lure_solo#2
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: survivor_here
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "008\uC774 \uC0DD\uC874\uC790\uAC00 \uC5EC\uAE30 \uC788\uB2E4 \uC678\uCE58\uBA74 \uC0DD\uC874\uC790\uAC00 \uC5EC\uAE30 \uC788\uB2E4"
+  - id: lure_alarm
+    enabled: 1
+    trigger: line:n_k_lure_v#3
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: alarm_light
+      channel: alarm
+      delay: 0
+      offset: 0
+      fadeIn: 0.3
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 1
+      sound: predator_bass
+      channel: pred_bass
+      delay: 0
+      offset: 0
+      fadeIn: 0.3
+      fadeOut: 0
+      volume: 0.8
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB2E4\uC74C \uB300\uD654\uCC3D\uC5D0\uC11C \uACBD\uACE0\uB4F1 \uB4E4\uC5B4\uC624\uBA74 3. \uACBD\uACE0\uB4F1 \uC18C\uB9AC \uBC18\uBCF5. (\uD574\uC11D) \uD3EC\uC2DD\uC790\uAC00 \uBAB8\uC744 \uC77C\uC73C\uD0A4\uBBC0\uB85C \uD3EC\uC2DD\uC790 \uC18C\uB9AC\uB3C4 \uCF20\uB2E4 (3\uBC88\uC9F8 \uBC29\uC804\uC5D0\uC11C \uB048\uB2E4\uB294 \uC9C0\uC2DC\uAC00 \uC788\uC73C\uBBC0\uB85C)"
+  - id: lure_alarm_solo
+    enabled: 1
+    trigger: line:n_k_lure_solo#3
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: alarm_light
+      channel: alarm
+      delay: 0
+      offset: 0
+      fadeIn: 0.3
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 1
+      sound: predator_bass
+      channel: pred_bass
+      delay: 0
+      offset: 0
+      fadeIn: 0.3
+      fadeOut: 0
+      volume: 0.8
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB2E4\uC74C \uB300\uD654\uCC3D\uC5D0\uC11C \uACBD\uACE0\uB4F1 \uB4E4\uC5B4\uC624\uBA74 3. \uACBD\uACE0\uB4F1 \uC18C\uB9AC \uBC18\uBCF5. (\uD574\uC11D) \uD3EC\uC2DD\uC790\uAC00 \uBAB8\uC744 \uC77C\uC73C\uD0A4\uBBC0\uB85C \uD3EC\uC2DD\uC790 \uC18C\uB9AC\uB3C4 \uCF20\uB2E4 (3\uBC88\uC9F8 \uBC29\uC804\uC5D0\uC11C \uB048\uB2E4\uB294 \uC9C0\uC2DC\uAC00 \uC788\uC73C\uBBC0\uB85C)"
+  - id: charge
+    enabled: 1
+    trigger: code:grinder_charge
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: lu_charge
+      channel: lu_charge
+      delay: 0
+      offset: 0
+      fadeIn: 0.1
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uC2A4\uD398\uC774\uC2A4\uBC14 \uB20C\uB7EC \uC5D0\uB108\uC9C0 \uCC44\uC6B0\uAE30 \uC2DC\uC791\uD558\uBA74 \uB8E8 \uC5D0\uB108\uC9C0 \uCDA9\uC804. \uCC44\uC6CC\uC9C0\uB294 \uB9CC\uD07C \uD06C\uACE0 \uB192\uAC8C (\uCF54\uB4DC)"
+  - id: charge_hit
+    enabled: 1
+    trigger: code:grinder_hit
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: explosion
+      channel: 
+      delay: 0
+      offset: 0.45
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uCD08\uB85D\uC0C9 \uAC8C\uC774\uC9C0\uAE4C\uC9C0 \uB9DE\uCD94\uBA74 \uD3ED\uBC1C\uC18C\uB9AC, \uC55E 0.45\uCD08 \uC774\uD6C4\uBD80\uD130"
+  - id: charge_end
+    enabled: 1
+    trigger: code:grinder_end
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: lu_charge
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0.3
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "(\uCDA9\uC804 \uBBF8\uB2C8\uAC8C\uC784\uC774 \uB05D\uB098\uBA74 \uCDA9\uC804 \uC18C\uB9AC \uB054)"
+  - id: shot1
+    enabled: 1
+    trigger: code:predator_shot_1
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: venelle_gas
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 0
+      sound: elec1
+      channel: 
+      delay: 0.1
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBCA0\uB12C\uC774 \uD3EC\uC2DD\uC790\uD55C\uD14C \uC6A9\uC561 \uBD84\uC0AC\uD560 \uB54C \uBCA0\uB12C \uAC00\uC2A4 \uBD84\uCD9C, 0.1\uCD08 \uB4A4 \uC804\uAE30\uC18C\uB9AC 1"
+  - id: shot2
+    enabled: 1
+    trigger: code:predator_shot_2
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: venelle_gas
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 0
+      sound: elec1
+      channel: 
+      delay: 0.1
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBCA0\uB12C\uC774 \uD3EC\uC2DD\uC790\uD55C\uD14C \uC6A9\uC561 \uBD84\uC0AC\uD560 \uB54C \uBCA0\uB12C \uAC00\uC2A4 \uBD84\uCD9C, 0.1\uCD08 \uB4A4 \uC804\uAE30\uC18C\uB9AC 1"
+  - id: shot3
+    enabled: 1
+    trigger: code:predator_shot_3
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: venelle_gas
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 0
+      sound: elec1
+      channel: 
+      delay: 0.1
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 0
+      sound: predator_break
+      channel: 
+      delay: 0.3
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 3
+      sound: 
+      channel: pred_bass
+      delay: 0.3
+      offset: 0
+      fadeIn: 0
+      fadeOut: 1
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 3
+      sound: 
+      channel: pred_warm
+      delay: 0.3
+      offset: 0
+      fadeIn: 0
+      fadeOut: 1
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 3
+      sound: 
+      channel: pred_run
+      delay: 0.3
+      offset: 0
+      fadeIn: 0
+      fadeOut: 1
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "3\uBC88\uC9F8: \uC804\uAE30\uC18C\uB9AC 1 \uAE30\uC900 0.2\uCD08 \uD6C4 \uD3EC\uC2DD\uC790 \uB9DD\uAC00\uC9C0\uB294 \uC18C\uB9AC + \uC608\uC5F4\uC74C, \uC791\uB3D9\uC74C, _bass \uC804\uBD80 \uD398\uC774\uB4DC\uC544\uC6C3"
+  - id: pred_collapse
+    enabled: 1
+    trigger: code:predator_collapse
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: predator_fall
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uD3EC\uC2DD\uC790 \uC4F0\uB7EC\uC9C0\uB294 \uC18C\uB9AC (\uBB38\uC11C \"3\uCD08 \uD6C4\" -> \uC2E4\uC81C \uC4F0\uB7EC\uC9C0\uAE30 \uC2DC\uC791\uD558\uB294 \uC21C\uAC04\uC5D0 \uB9DE\uCDA4)"
+  - id: pred_collapse_end
+    enabled: 1
+    trigger: code:predator_collapse_end
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: explosion
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uD3EC\uC2DD\uC790 \uB545\uC5D0 \uC4F0\uB7EC\uC9C0\uB294 \uD0C0\uC774\uBC0D\uC5D0 \uD3ED\uBC1C\uC18C\uB9AC"
+  - id: glass
+    enabled: 1
+    trigger: line:n_k_glass_v#1
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: predator_slam
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBD80\uC234\uBC84\uB9B4\uAC8C \uD558\uACE0 \uAD00\uC81C\uC2E4 \uC720\uB9AC\uB791 \uC0C1\uD638\uC791\uC6A9\uD558\uBA74 \uD3EC\uC2DD\uC790 \uCF85"
+  - id: glass_solo
+    enabled: 1
+    trigger: line:n_k_glass_solo#0
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: predator_slam
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBD80\uC234\uBC84\uB9B4\uAC8C \uD558\uACE0 \uAD00\uC81C\uC2E4 \uC720\uB9AC\uB791 \uC0C1\uD638\uC791\uC6A9\uD558\uBA74 \uD3EC\uC2DD\uC790 \uCF85"
+  - id: m51_alarm_off
+    enabled: 1
+    trigger: map:M51
+    once: 0
+    ifFlags: 
+    unlessFlags: l_out_done
+    actions:
+    - op: 3
+      sound: 
+      channel: alarm
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0.5
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 3
+      sound: 
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 2
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uAD00\uC81C\uC2E4 \uB9F5\uC804\uD658\uACFC \uB3D9\uC2DC\uC5D0 3. \uACBD\uACE0\uB4F1 \uC18C\uB9AC \uAEBC"
+  - id: m51_alarm
+    enabled: 1
+    trigger: line:n_l_in_v#10
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: alarm_light
+      channel: alarm
+      delay: 0
+      offset: 0
+      fadeIn: 0.3
+      fadeOut: 0
+      volume: 0.8
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB300\uD654 \uC911\uAC04\uC5D0 \uB2E4\uC2DC \uACBD\uACE0\uB4F1 \uC6B8\uB9AC\uBA74 \uACBD\uACE0\uB4F1 \uB2E4\uC2DC, \uC57D 80%"
+  - id: m51_alarm_solo
+    enabled: 1
+    trigger: line:n_l_in_solo#10
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: alarm_light
+      channel: alarm
+      delay: 0
+      offset: 0
+      fadeIn: 0.3
+      fadeOut: 0
+      volume: 0.8
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB300\uD654 \uC911\uAC04\uC5D0 \uB2E4\uC2DC \uACBD\uACE0\uB4F1 \uC6B8\uB9AC\uBA74 \uACBD\uACE0\uB4F1 \uB2E4\uC2DC, \uC57D 80%"
+  - id: m23_alarm
+    enabled: 1
+    trigger: map:M23
+    once: 0
+    ifFlags: 
+    unlessFlags: m_room_seen
+    actions:
+    - op: 4
+      sound: 
+      channel: alarm
+      delay: 0
+      offset: 0
+      fadeIn: 1
+      fadeOut: 0
+      volume: 0.6
+      pitch: 1
+      cutAfter: 0
+    spec: "\uADF8 \uB2E4\uC74C \uB9F5\uC73C\uB85C \uB118\uC5B4\uAC00\uC11C\uB294 60%, \uC704\uB85C \uC62C\uB77C\uAC08\uC218\uB85D 0%\uC5D0 \uAC00\uAE5D\uAC8C (heightFades)"
+  - id: m24_alarm_off
+    enabled: 1
+    trigger: map:M24
+    once: 0
+    ifFlags: 
+    unlessFlags: m_room_seen
+    actions:
+    - op: 3
+      sound: 
+      channel: alarm
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 1
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "(\uD574\uC11D) \uACC4\uB2E8 \uAF2D\uB300\uAE30\uC5D0\uC11C 0% \uAC00 \uB41C \uACBD\uACE0\uB4F1\uC740 \uB2E4\uC74C \uB9F5\uC5D0\uC11C \uB048\uB2E4"
+  - id: venelle_door
+    enabled: 1
+    trigger: code:venelle_door
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: door_open
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "(2026-11-30 \uCD94\uAC00 \uC9C0\uC2DC) venelle_door -> 3. \uBB38 \uC5F4\uB9AC\uB294 \uC18C\uB9AC: \uD574\uD0B9 \uB300\uC0AC \uB4A4 \uBB38\uC774 \uC5F4\uB9AC\uB294 \uC21C\uAC04"
+  - id: laser_near
+    enabled: 1
+    trigger: code:laser_near
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: predator_warm
+      channel: laser_warm
+      delay: 0
+      offset: 0
+      fadeIn: 0.2
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uC784\uC2DC \uC218\uC6A9\uC18C \uB9F5\uC5D0\uC11C\uB294 \uACBD\uBE44\uBD07\uB4E4 \uB808\uC774\uC800\uC5D0 \uB2E4\uAC00\uAC00\uBA74 \uD3EC\uC2DD\uC790 \uC608\uC5F4\uC74C \uC18C\uB9AC \uD06C\uAC8C (\uAC00\uAE4C\uC6B8\uC218\uB85D \uD06C\uAC8C, \uCF54\uB4DC)"
+  - id: laser_far
+    enabled: 1
+    trigger: code:laser_far
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: laser_warm
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0.5
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "(\uB808\uC774\uC800\uC5D0\uC11C \uBA40\uC5B4\uC9C0\uBA74 \uB054)"
+  - id: caged
+    enabled: 1
+    trigger: line:n_n_caged2#0
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: holding_moans
+      channel: moans
+      delay: 0
+      offset: 0
+      fadeIn: 1
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uC218\uC6A9\uC790\uAC00 \uC0B4\uB824\uB2EC\uB77C\uACE0 \uB9D0 \uAC78\uBA74 \uCD5C\uCD08 \uB300\uD654\uCC3D \uCD9C\uB825\uACFC \uB3D9\uC2DC\uC5D0 \uC218\uC6A9\uC18C \uC2E0\uC74C\uC18C\uB9AC"
+  - id: n2_alarm
+    enabled: 1
+    trigger: line:n_n2_alarm#0
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: alarm_light
+      channel: alarm
+      delay: 0
+      offset: 0
+      fadeIn: 0.3
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "Holding-area alarm; the gate plays after survival."
+  - id: n2_open
+    enabled: 1
+    trigger: cut:n2_open
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: holding_gate
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "60\uCD08 \uBC84\uD2F0\uAE30 \uB05D\uB098\uBA74 \uCCA0\uCC3D \uBB38 \uC5F4\uB9AC\uB294 \uC18C\uB9AC, \uADF8\uB9AC\uACE0 \uC218\uC6A9\uC790 \uB300\uD654. (2026-11-30 \uCD94\uAC00 \uC9C0\uC2DC) n2_open -> \uC218\uC6A9\uC18C \uCCA0\uBB38 \uAC1C\uBC29 (\uAC19\uC740 \uC74C\uC6D0, n2_alarm \uACFC 60\uCD08 \uB5A8\uC5B4\uC838 \uACB9\uCE58\uC9C0 \uC54A\uC74C)"
+  - id: m27_leave
+    enabled: 1
+    trigger: leave:M27
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: moans
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 1.5
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 3
+      sound: 
+      channel: laser_warm
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0.5
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "(\uC218\uC6A9\uC18C\uB97C \uB098\uAC00\uBA74 \uC2E0\uC74C\uC18C\uB9AC \uB054)"
+  - id: m52_run
+    enabled: 1
+    trigger: map:M52
+    once: 0
+    ifFlags: 
+    unlessFlags: o2_meilin_met
+    actions:
+    - op: 1
+      sound: alarm_light
+      channel: alarm
+      delay: 0
+      offset: 0
+      fadeIn: 0.5
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 1
+      sound: suspicion
+      channel: suspicion
+      delay: 0
+      offset: 0
+      fadeIn: 1
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB2E4\uC74C \uB9F5\uC73C\uB85C \uB118\uC5B4\uAC00\uBA74 \uC5EC\uC804\uD788 \uACBD\uACE0\uB4F1 + \uB08C\uC0C8 \uC18C\uB9AC"
+  - id: wing_beam
+    enabled: 1
+    trigger: code:chase_shot:LabWingGuards
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: bot_beam
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 0.8
+      pitch: 1
+      cutAfter: 0
+    spec: "\uACBD\uBE44\uBD07 \uACF5\uACA9 \uB3C4\uD2B8 \uB0A0\uB9B4 \uB54C \uACBD\uBE44 \uBD07 \uBE54 \uC18C\uB9AC (\uC18D\uB3C4, \uBC1C\uC0AC \uC218 \uC99D\uAC00\uB294 \uCF54\uB4DC)"
+  - id: m28_in
+    enabled: 1
+    trigger: map:M28
+    once: 0
+    ifFlags: 
+    unlessFlags: o2_meilin_met
+    actions:
+    - op: 3
+      sound: 
+      channel: suspicion
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 1.5
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBA54\uC774\uB9B0 \uBC29\uAE4C\uC9C0 \uB4E4\uC5B4\uC654\uB2E4\uBA74 \uB08C\uC0C8 \uC18C\uB9AC \uD398\uC774\uB4DC \uC544\uC6C3"
+  - id: meilin_drop
+    enabled: 1
+    trigger: act:meilindrop:throw
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lu_dash
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 1
+      sound: bgm_meilin_entrance
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 0.2
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBCA0\uB12C\uC774 \uB8E8 \uB358\uC9C8 \uB54C \uB8E8 \uB300\uC26C \uC18C\uB9AC, \uB3D9\uC2DC\uC5D0 \uBA54\uC774\uB9B0 \uB4F1\uC7A5 \uC52C"
+  - id: meilin_drop_land
+    enabled: 1
+    trigger: act:meilindrop:land
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lu_thrown
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB8E8 \uBC14\uB2E5\uC5D0 \uB5A8\uC5B4\uC9D0\uACFC \uB3D9\uC2DC\uC5D0 \uB8E8 \uBC14\uB2E5\uC5D0 \uB358\uC838\uC9C0\uB294 \uC18C\uB9AC"
+  - id: meilin_bgm
+    enabled: 1
+    trigger: line:n_o2_meilin#2
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: bgm_meilin_battle
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 0.3
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBA54\uC774\uB9B0\uC774\uB791 \uB300\uD654\uCC3D \uCD9C\uB825\uD558\uB294 \uC989\uC2DC \uBA54\uC774\uB9B0 \uC804\uD22C OST (\uBA54\uC774\uB9B0\uC758 \uCCAB \uB300\uC0AC)"
+  - id: meilin_bgm_solo
+    enabled: 1
+    trigger: line:n_o2_meilin_solo#0
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: bgm_meilin_battle
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 0.3
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBA54\uC774\uB9B0\uC774\uB791 \uB300\uD654\uCC3D \uCD9C\uB825\uD558\uB294 \uC989\uC2DC \uBA54\uC774\uB9B0 \uC804\uD22C OST (\uBA54\uC774\uB9B0\uC758 \uCCAB \uB300\uC0AC)"
+  - id: meilin_dash
+    enabled: 1
+    trigger: code:bosshit:meilin.roller
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: boss_dash
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBA54\uC774\uB9B0 \uB300\uC26C \uD558\uBA74 \uBCF4\uC2A4 \uB300\uC26C \uC18C\uB9AC (\uAD6C\uB974\uAE30 \uB3CC\uC9C4)"
+  - id: meilin_stab_dash
+    enabled: 1
+    trigger: code:boss:meilin.stab
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: boss_dash
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBA54\uC774\uB9B0 \uB300\uC26C (\uCC0C\uB974\uAE30 \uC804 \uBD99\uB294 \uB3CC\uC9C4)"
+  - id: meilin_plunge
+    enabled: 1
+    trigger: code:bosshit:meilin.ceilingNeedles
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: meilin_plunge
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBA54\uC774\uB9B0 \uC704\uC5D0\uC11C \uC544\uB798\uB85C \uAF42\uB294 \uACF5\uACA9\uC740 \uBA54\uC774\uB9B0 \uAF42\uD788\uB294 \uACF5\uACA9"
+  - id: meilin_dots
+    enabled: 1
+    trigger: code:bosshit:meilin.needles
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: aur_energy_beam
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 0.8
+      pitch: 1
+      cutAfter: 0.8
+    spec: "\uBA54\uC774\uB9B0 \uB3C4\uD2B8 \uACF5\uACA9\uC740 \uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 \uC5D0\uB108\uC9C0 \uBE54"
+  - id: meilin_alarm
+    enabled: 1
+    trigger: line:n_o2_down#1
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: alarm_light
+      channel: alarm
+      delay: 0
+      offset: 0
+      fadeIn: 0.3
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 2
+      sound: predator_bass
+      channel: pb_short
+      delay: 0
+      offset: 0
+      fadeIn: 0.1
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 3
+      sound: 
+      channel: pb_short
+      delay: 3
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0.5
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBA54\uC774\uB9B0 1\uCC28 \uC804\uD22C \uD6C4 \uACBD\uACE0\uC74C \uC6B8\uB9AC\uBA74 \uACBD\uACE0\uB4F1. \uC774\uB807\uAC8C \uB098\uC628\uB2E4 \uC774\uAC70\uC9C0? \uB2E4\uC74C\uC5D0 \uD3EC\uC2DD\uC790_bass \uC57D 3\uCD08 \uC7AC\uC0DD \uD6C4 \uD398\uC774\uB4DC\uC544\uC6C3 0.5\uCD08"
+  - id: venelle_run_in
+    enabled: 1
+    trigger: act:grabthrow:run
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: venelle_run
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBCA0\uB12C \uB8E8\uD55C\uD14C \uB6F0\uC5B4 \uC62C \uB54C\uAE4C\uC9C0\uB294 \uBCA0\uB12C \uB6F0\uB294 \uC18C\uB9AC"
+  - id: venelle_throw
+    enabled: 1
+    trigger: act:grabthrow:throw
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lu_dash
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB4E4\uC5B4\uC11C \uB358\uC9C8 \uB54C \uB358\uC838\uC9C0\uB294 \uACFC\uC815\uC5D0\uC11C\uB294 \uB8E8 \uB300\uC26C \uC18C\uB9AC"
+  - id: venelle_throw_hit
+    enabled: 1
+    trigger: act:grabthrow:hit
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lu_thrown
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBC14\uB2E5(\uBCBD)\uC5D0 \uBD80\uB52A\uD790 \uB54C \uB8E8 \uBC14\uB2E5\uC5D0 \uB358\uC838\uC9C0\uB294 \uC18C\uB9AC"
+  - id: m61_alarm
+    enabled: 1
+    trigger: map:M61
+    once: 0
+    ifFlags: 
+    unlessFlags: o2_outside_done
+    actions:
+    - op: 4
+      sound: 
+      channel: alarm
+      delay: 0
+      offset: 0
+      fadeIn: 1
+      fadeOut: 0
+      volume: 0.4
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB9F5 \uBC14\uB010 \uC774\uD6C4\uB85C \uACBD\uACE0\uB4F1 \uC18C\uB9AC\uB294 40%"
+  - id: knock
+    enabled: 1
+    trigger: code:lu_knock
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lu_knock
+      channel: lu_knock
+      delay: 0
+      offset: 0.14
+      fadeIn: 0
+      fadeOut: 0
+      volume: 0.55
+      pitch: 1
+      cutAfter: 0.15
+    spec: "\uB8E8\uAC00 \uBB38 \uB450\uB4DC\uB9AC\uB294 \uBAA8\uC158 \uB54C \uB8E8 \uBB38 \uB450\uB4DC\uB9AC\uB294 \uC18C\uB9AC"
+  - id: stairs_gun
+    enabled: 1
+    trigger: line:n_p_climb#0
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: gunfire
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 0.5
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB8E8\uAC00 \uACC4\uB2E8 \uC911\uAC04\uC5D0 \uB2E4\uB2E4\uB790\uC744 \uB54C \uB530\uBC1C\uCD1D \uC18C\uB9AC 50%"
+  - id: cctv_off
+    enabled: 1
+    trigger: line:n_p_off#0
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: alarm
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0.8
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "CCTV\uB97C \uAED0\uB2E4 \uB204\uB974\uBA74 \uACBD\uACE0\uB4F1 \uC18C\uB9AC \uAEBC"
+  - id: monitor_blood
+    enabled: 1
+    trigger: line:n_p_monitor#10
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: gunfire
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 0.3
+      pitch: 1
+      cutAfter: 0
+    - op: 0
+      sound: blood_splat
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBAA8\uB2C8\uD130 \uD53C\uAC00 \uD654\uBA74\uC5D0 \uBB3B\uC74C\uACFC \uB3D9\uC2DC\uC5D0 \uB530\uBC1C\uCD1D 30%. (2026-11-30 \uCD94\uAC00 \uC9C0\uC2DC) monitor_blood -> \uD54F\uC790\uAD6D \uC18C\uB9AC"
+  - id: ravi_ready
+    enabled: 1
+    trigger: line:n_q_meet#8
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: suspicion
+      channel: suspicion
+      delay: 0
+      offset: 0
+      fadeIn: 1
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB410\uC5B4. \uB8E8 \uC900\uBE44\uB410\uB2C8? \uB300\uC0AC\uBD80\uD130 \uB08C\uC0C8 \uC18C\uB9AC"
+  - id: ravi_land
+    enabled: 1
+    trigger: code:raviel_land
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: predator_slam
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 1.6
+    spec: "\uB77C\uBE44\uC5D8\uC774 \uB6F8 \uB54C\uB9C8\uB2E4 \uBC14\uB2E5\uC5D0 \uB2FF\uC744 \uB54C\uC5D0 \uD3EC\uC2DD\uC790 \uCF85"
+  - id: ravi_wall
+    enabled: 1
+    trigger: act:wallthrow:wall
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: predator_slam
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 0.6
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB77C\uBE44\uC5D8\uC774 \uB8E8\uB97C \uBCBD\uC5D0 \uB358\uC9C0\uBA74 \uBCBD\uC5D0 \uB2FF\uC558\uC744 \uB54C \uD3EC\uC2DD\uC790 \uCF85 60%"
+  - id: ravi_floor
+    enabled: 1
+    trigger: act:wallthrow:floor
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lu_thrown
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBC14\uB2E5\uC5D0 \uB5A8\uC5B4\uC9C0\uB294 \uC989\uC2DC \uB8E8 \uBC14\uB2E5\uC5D0 \uB358\uC838\uC9C0\uB294 \uC18C\uB9AC"
+  - id: ravi_name
+    enabled: 1
+    trigger: line:n_q_end#17
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: suspicion
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 1.5
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB8E8\uAC00 \uB108 \uB77C\uBE44\uC5D8\uC774\uC57C? \uD560 \uB54C \uB08C\uC0C8 \uC18C\uB9AC \uD398\uC774\uB4DC\uC544\uC6C3"
+  - id: ravi_reunion
+    enabled: 1
+    trigger: line:n_q_end#18
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: bgm_raviel_reunion
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 1.5
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uADF8 \uB2E4\uC74C \uB300\uD654\uCC3D\uBD80\uD130 \uB8E8 \uB77C\uBE44\uC5D8\uC758 \uC7AC\uD68C"
+  - id: tree
+    enabled: 1
+    trigger: code:tree_interact
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: leaves
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB8E8\uAC00 \uB098\uBB34\uB791 \uC0C1\uD638\uC791\uC6A9\uD558\uBA74 \uB098\uBB47\uC78E"
+  - id: lockdown
+    enabled: 1
+    trigger: cut:s_lockdown
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 1
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 1
+      sound: alarm_light
+      channel: alarm
+      delay: 0
+      offset: 0
+      fadeIn: 0.3
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 0
+      sound: floor1_door_shut
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB77C\uBE44\uC5D8\uC758 \uBAA8\uB2C8\uD130\uB9C1 \uC2E4\uC744 \uB098\uC624\uBA74 \uC7AC\uD68C \uB044\uACE0, \uACBD\uACE0\uB4F1 + 1\uCE35 \uBB38 \uD3D0\uC1C4"
+  - id: lockdown_shake2
+    enabled: 1
+    trigger: line:n_s_alarm#6
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lift_impact
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB450\uBC88\uC9F8 \uD754\uB4E4\uB9BC \uB54C\uC5D0\uB294 \uC2B9\uAC15\uAE30 \uBD80\uB52A\uD78C \uC18C\uB9AC"
+  - id: exit_error
+    enabled: 1
+    trigger: line:n_s_exit#2
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: error
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB77C\uBE44\uC5D8\uC774 \uBE44\uC0C1\uAD6C \uBB38 \uC5F4\uAC8C \uB77C\uACE0 \uB9D0\uD55C \uB2E4\uC74C\uC5D0 \uC5D0\uB7EC (\"\uC090-\")"
+  - id: shaft_jump
+    enabled: 1
+    trigger: line:n_s_ride#1
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: predator_slam
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB77C\uBE44\uC5D8\uC774 \uC2B9\uAC15\uC7A5 \uC785\uAD6C\uB85C \uB6F0\uC5B4\uB4E4\uC5B4 \uAC80\uC740 \uACF3\uC5D0 \uB3C4\uCC29\uD558\uACE0 \uB098\uC120 \uD3EC\uC2DD\uC790 \uCF85"
+  - id: shaft_land
+    enabled: 1
+    trigger: code:shaft_land
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: predator_slam
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 0.8
+      pitch: 1
+      cutAfter: 1.2
+    spec: "\uB2E4\uC74C \uB9F5\uC5D0\uC11C \uD55C\uBC88 \uB6F0\uC5B4\uC624\uB974\uACE0 \uCC29\uC9C0\uD560 \uB54C\uB9C8\uB2E4 \uD3EC\uC2DD\uC790 \uCF85"
+  - id: meilin_observe_exit
+    enabled: 1
+    trigger: code:meilin_observe_exit
+    once: 0
+    ifFlags:
+    unlessFlags:
+    actions:
+    - op: 3
+      sound:
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 0.0
+      fadeOut: 0.65
+      volume: 1.0
+      pitch: 1
+      cutAfter: 0
+    spec: 관찰실을 나갈 때 남은 메이린 전투 OST 정리
+  - id: meilin_observe_fade
+    enabled: 1
+    trigger: code:meilin_observe_fade
+    once: 0
+    ifFlags:
+    unlessFlags:
+    actions:
+    - op: 3
+      sound:
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 0.0
+      fadeOut: 12.0
+      volume: 1.0
+      pitch: 1
+      cutAfter: 0
+    spec: 관찰실에서 메이린 전투 OST 페이드아웃
+  - id: pause_toggle
+    enabled: 1
+    trigger: code:pause_toggle
+    once: 0
+    ifFlags:
+    unlessFlags:
+    actions:
+    - op: 2
+      sound: ui_select
+      channel: pause_toggle
+      delay: 0
+      offset: 0.02
+      fadeIn: 0.0
+      fadeOut: 0.0
+      volume: 0.7
+      pitch: 1
+      cutAfter: 0.18
+    spec: ESC 메뉴 열기와 닫기
+  - id: lac_departure_line
+    enabled: 1
+    trigger: display:n_t_arrive#18
+    once: 0
+    ifFlags:
+    unlessFlags:
+    actions:
+    - op: 3
+      sound:
+      channel: suspicion
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0.65
+      volume: 1.0
+      pitch: 1
+      cutAfter: 0
+    - op: 1
+      sound: bgm_lacrimosa_ost
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 0.65
+      fadeOut: 0.0
+      volume: 1.0
+      pitch: 1
+      cutAfter: 0
+    spec: 하.. 당신을 이대로 보낼 순 없지요
+  - id: lac_fight
+    enabled: 1
+    trigger: code:boss_start:lacrimosa
+    once: 0
+    ifFlags:
+    unlessFlags:
+    actions:
+    - op: 3
+      sound:
+      channel: suspicion
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0.65
+      volume: 1.0
+      pitch: 1
+      cutAfter: 0
+    - op: 1
+      sound: bgm_lacrimosa_ost
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 0.65
+      fadeOut: 0.0
+      volume: 1.0
+      pitch: 1
+      cutAfter: 0
+    spec: 전투 진입 및 스킵 복구
+  - id: lac_enter
+    enabled: 1
+    trigger: line:n_t_arrive#1
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: suspicion
+      channel: suspicion
+      delay: 0
+      offset: 0
+      fadeIn: 1
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB77C\uD06C\uB9AC\uBAA8\uC0AC \uB4F1\uC7A5\uD558\uB294 \uC21C\uAC04\uBD80\uD130 \uB08C\uC0C8 \uC18C\uB9AC, \uB77C\uD06C\uB9AC\uBAA8\uC0AC \uB4F1\uC7A5"
+  - id: lac_leap
+    enabled: 1
+    trigger: act:hurl:leap
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lu_dash
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB77C\uBE44\uC5D8\uC774 \uB6F0\uC5B4\uC624\uB974\uB294 \uC21C\uAC04 \uB8E8 \uB300\uC26C \uC18C\uB9AC"
+  - id: lac_wall
+    enabled: 1
+    trigger: act:hurl:wall
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: predator_slam
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB77C\uD06C\uB9AC\uBAA8\uC0AC \uBCBD\uC73C\uB85C \uB358\uC838\uC11C \uBCBD\uC5D0 \uB9DE\uB294 \uC21C\uAC04 \uD3EC\uC2DD\uC790 \uCF85"
+  - id: lac_bots
+    enabled: 1
+    trigger: line:n_t_arrive#15
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: predator_run
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1.3
+      cutAfter: 0
+    spec: "\uB77C\uBE44\uC5D8\uC774 \uC790 \uC5BC\uB978 \uB098\uAC00\uC790 \uD560 \uB54C \uACBD\uBE44\uBD07 \uB2EC\uB824\uB4DC\uB294 \uC18C\uB9AC = \uD3EC\uC2DD\uC790 \uC791\uB3D9\uC74C 1.3\uBC30\uC18D"
+  - id: lac_pin
+    enabled: 1
+    trigger: act:pinraviel
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lu_thrown
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB77C\uBE44\uC5D8\uC774 \uBC14\uB2E5\uC73C\uB85C \uC4F0\uB7EC\uC9C8 \uB54C \uB8E8 \uBC14\uB2E5\uC5D0 \uB358\uC838\uC9C0\uB294 \uC18C\uB9AC"
+  - id: lac_purple
+    enabled: 1
+    trigger: code:bosshit:lacrimosa.resonance
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: predator_slam
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB77C\uD06C\uB9AC\uBAA8\uC0AC\uAC00 \uBCF4\uB77C\uC0C9 \uD2B9\uC815 \uC601\uC5ED \uACF5\uACA9, \uACF5\uACA9 \uB4E4\uC5B4\uAC00\uB294 \uC21C\uAC04 \uD3EC\uC2DD\uC790 \uCF85"
+  - id: lac_spread
+    enabled: 1
+    trigger: code:bosshit:lacrimosa.shockwave
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lac_spread_attack
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uC606\uC73C\uB85C \uD37C\uC9C0\uB294 \uACF5\uACA9\uC740 \uB77C\uD06C\uB9AC\uBAA8\uC0AC \uD37C\uC9C0\uB294 \uACF5\uACA9"
+  - id: lac_full
+    enabled: 1
+    trigger: code:boss:lacrimosa.scream
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lac_full_attack
+      channel: 
+      delay: 0.8
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uC804 \uC601\uC5ED \uBD84\uD64D\uC0C9 \uACF5\uACA9\uC740 \uB77C\uD06C\uB9AC\uBAA8\uC0AC \uC804 \uC601\uC5ED \uACF5\uACA9 (\uC608\uACE0 0.8\uCD08 \uB4A4)"
+  - id: lac_wide
+    enabled: 1
+    trigger: code:boss:lacrimosa.collapse
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lift_collapse3
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 3
+    spec: "\uB77C\uD06C\uB9AC\uBAA8\uC0AC \uAD11\uC5ED \uACF5\uACA9 \uD560 \uB54C\uC5D0\uB294 \uC2B9\uAC15\uAE30 3\uCC28 \uBD95\uAD34"
+  - id: aur_hand
+    enabled: 1
+    trigger: line:n_u_after#10
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 2
+      sound: aur_hand
+      channel: aur_hand
+      delay: 0
+      offset: 0
+      fadeIn: 0.05
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB77C\uD06C\uB9AC\uBAA8\uC0AC \uC804\uD22C \uD6C4 \uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 \uC190 \uB4F1\uC7A5\uD574\uC11C \uB8E8 \uB20C\uB7EC\uBC84\uB9AC\uB294 \uC52C\uC5D0\uC11C\uB294 \uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 \uC190"
+  - id: to_analyzer
+    enabled: 1
+    trigger: line:n_u_detect#6
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: predator_slam
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB8E8\uAC00 \uBC14\uC774\uB108\uB9AC \uBD84\uC11D\uAE30\uB85C \uC774\uB3D9\uD560 \uB54C\uC5D4 \uD3EC\uC2DD\uC790 \uCF85"
+  - id: to_analyzer_fade
+    enabled: 1
+    trigger: line:n_u_detect#8
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 5
+      sound: 
+      channel: 
+      delay: 0.3
+      offset: 0
+      fadeIn: 0
+      fadeOut: 1.5
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uADF8\uB9AC\uACE0 \uC804\uBD80 \uD398\uC774\uB4DC \uC544\uC6C3"
+  - id: analyzer_arrive
+    enabled: 1
+    trigger: map:M40
+    once: 0
+    ifFlags: 
+    unlessFlags: v_fall_done
+    actions: []
+    spec: "\uBC14\uC774\uB108\uB9AC \uBD84\uC11D\uAE30\uC5D0 \uB3C4\uCC29\uD558\uBA74 \uBC14\uC774\uB108\uB9AC \uBD84\uC11D\uAE30 ost -> \uC74C\uC6D0 \uC5C6\uC74C (Docs/sound \uC5D0 \uD30C\uC77C\uC774 \uC5C6\uB2E4). \uC74C\uC6D0\uC744 \uB123\uC73C\uBA74 Loop bgm \uC744 \uCD94\uAC00"
+  - id: scan
+    enabled: 1
+    trigger: act:scan
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 2
+      sound: lu_scan
+      channel: scan
+      delay: 0
+      offset: 0
+      fadeIn: 0.02
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB8E8\uAC00 \uC2A4\uCE94 \uB2F9\uD558\uB294 \uC5F0\uCD9C\uC5D0\uC11C\uB294 \uB8E8 \uC2A4\uCE94 \uB531 \uADF8 \uC2DC\uAC04\uB3D9\uC548\uB9CC"
+  - id: scan_end
+    enabled: 1
+    trigger: act:scan_end
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: scan
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0.1
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "(\uC2A4\uCE94 \uB05D)"
+  - id: analyzer_elec
+    enabled: 1
+    trigger: code:limit:n_v_limit1
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: analyzer_elec
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB8E8\uAC00 \uC774\uD6C4\uC5D0 \uC804\uAE30\uB85C \uACF5\uACA9\uD558\uB294 \uC560\uB2C8\uBA54\uC774\uC158\uC5D0\uC11C\uB294 \uBC14\uC774\uB108\uB9AC \uBD84\uC11D\uAE30 \uC804\uAE30 \uACF5\uACA9"
+  - id: security_spawn
+    enabled: 1
+    trigger: code:security_spawn
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: bot_spawn
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uACBD\uBE44\uBD07\uC774 \uC0DD\uC131\uB418\uB294 \uC560\uB2C8\uBA54\uC774\uC158\uC911\uC5D0\uB294 \uACBD\uBE44\uBD07 \uC0DD\uC131"
+  - id: analyzer_battle
+    enabled: 1
+    trigger: code:boss_start:security
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: bgm_analyzer_battle
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 0.5
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBC14\uC774\uB108\uB9AC \uBD84\uC11D\uAE30 \uC804\uD22C \uC2DC\uC791\uD558\uBA74 \uBC14\uC774\uB108\uB9AC \uBD84\uC11D\uAE30 \uC804\uD22C_bass"
+  - id: analyzer_ring
+    enabled: 1
+    trigger: code:bosshit:security.ring
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: analyzer_laser
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB808\uC774\uC800 1\uBC88 \uC6D0\uD615\uC73C\uB85C \uBC1C\uC0AC \uD560 \uB54C\uB9C8\uB2E4 \uBC14\uC774\uB108\uB9AC \uBD84\uC11D\uAE30 \uB808\uC774\uC800"
+  - id: analyzer_band
+    enabled: 1
+    trigger: code:boss:security.scan
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lac_full_attack
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uAC00\uB85C\uB85C \uB41C \uAE30\uB2E4\uB780 \uC704\uD5D8 \uC9C0\uC5ED \uC120\uD3EC \uC2DC\uC791\uB54C\uBD80\uD130 \uB77C\uD06C\uB9AC\uBAA8\uC0AC \uC804 \uC601\uC5ED \uACF5\uACA9"
+  - id: analyzer_error
+    enabled: 1
+    trigger: line:n_v_after#2
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 1
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 1
+      sound: predator_bass
+      channel: pred_bass
+      delay: 0
+      offset: 0
+      fadeIn: 0.5
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uC804\uD22C \uB05D\uB098\uACE0 \uBD84\uC11D\uB300\uC0C1 \uC624\uB958 \uBC1C\uC0DD \uB300\uD654\uCC3D \uCD9C\uB825\uD558\uBA74\uC11C \uB3D9\uC2DC\uC5D0 \uD3EC\uC2DD\uC790_bass"
+  - id: circuit_timer
+    enabled: 1
+    trigger: code:circuit_timer_start
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 2
+      sound: analyzer_timer
+      channel: timer
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uD68C\uB85C \uC120\uD0DD\uD560 \uB54C\uC5D0 \uBC14\uC774\uB108\uB9AC \uBD84\uC11D\uAE30 \uD0C0\uC774\uBA38"
+  - id: circuit_wrong
+    enabled: 1
+    trigger: code:circuit_wrong
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lu_q
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB8E8\uAC00 \uC798\uBABB\uB41C \uD68C\uB85C \uACE0\uB97C \uB54C\uB9C8\uB2E4 \uB8E8 q\uD0A4"
+  - id: circuit_fail
+    enabled: 1
+    trigger: code:circuit_fail
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: timer
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0.05
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 0
+      sound: predator_slam
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uD0C0\uC774\uBA38 \uB05D\uB0A0 \uB54C\uAE4C\uC9C0 \uD68C\uB85C \uBABB \uACE0\uB974\uBA74, \uD0C0\uC774\uBA38 \uB05D\uB0A0 \uB54C\uC5D0 \uD3EC\uC2DD\uC790 \uCF85"
+  - id: circuit_ok
+    enabled: 1
+    trigger: code:circuit_ok
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: timer
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0.1
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 0
+      sound: analyzer_circuit_ok
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uC62C\uBC14\uB978 \uD68C\uB85C\uB97C \uCC3E\uC558\uB2E4\uBA74 \uBC14\uC774\uB108\uB9AC \uBD84\uC11D\uAE30 \uD68C\uB85C \uD655\uC778"
+  - id: analyzer_escape
+    enabled: 1
+    trigger: code:limit:n_v_limit2
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: pred_bass
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 1
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 0
+      sound: analyzer_escape
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB8E8\uAC00 \uC804\uAE30 \uCC28\uC9D5\uD574\uC11C \uD0C8\uCD9C\uD558\uAE30\uAE4C\uC9C0 \uC560\uB2C8\uBA54\uC774\uC158\uC5D0\uC11C \uCC28\uC9D5 \uD558\uB294 \uC21C\uAC04\uBD80\uD130 \uBC14\uC774\uB108\uB9AC \uBD84\uC11D\uAE30 \uD0C8\uCD9C"
+  - id: m44_start
+    enabled: 1
+    trigger: map:M44
+    once: 0
+    ifFlags: 
+    unlessFlags: w_confront_done
+    actions:
+    - op: 5
+      sound: 
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0.5
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 0
+      sound: predator_slam
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 1
+      sound: alarm_light
+      channel: alarm
+      delay: 0
+      offset: 0
+      fadeIn: 0.2
+      fadeOut: 0
+      volume: 0.6
+      pitch: 1
+      cutAfter: 0
+    - op: 0
+      sound: lu_dash
+      channel: 
+      delay: 0.5
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4\uAC00 \uC788\uB294 \uB9F5 \uC2DC\uC791\uD558\uC790\uB9C8\uC790 \uD3EC\uC2DD\uC790 \uCF85, \uACBD\uACE0\uB4F1 60%. 0.5\uCD08 \uD6C4\uC5D0 \uB8E8 \uB300\uC26C \uC18C\uB9AC"
+  - id: m44_thrown
+    enabled: 1
+    trigger: line:n_w_in#1
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lu_thrown
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB8E8\uAC00 \uBC14\uB2E5\uC5D0 \uB358\uC838\uC838\uC11C \uBC14\uB2E5\uC5D0 \uB2FF\uC740 \uC21C\uAC04 \uB8E8 \uBC14\uB2E5\uC5D0 \uB358\uC838\uC9C0\uB294 \uC18C\uB9AC (\"\uCF70\uB2F9\uD0D5\")"
+  - id: aur1_bgm
+    enabled: 1
+    trigger: line:n_w_in#0
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: bgm_aurelius1
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 0.3
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB8E8 \uCCAB \uB300\uD654\uCC3D \uCD9C\uB825\uBD80\uD130 \uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 1\uCC28 \uC804\uD22C"
+  - id: aurelius1_blue
+    enabled: 1
+    trigger: code:boss:aurelius1.floorElectric
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: aur_energy_charge
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 1
+    spec: "\uBC14\uB2E5\uC5D0 \uD478\uB978 \uBE5B \uACF5\uACA9 \uBC94\uC704 \uC9C0\uC815\uD574\uC904 \uB54C \uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 \uC5D0\uB108\uC9C0 \uCDA9\uC804 \uB531 \uADF8 \uC2DC\uAC04\uB9CC\uD07C (\uC608\uACE0 1.0\uCD08)"
+  - id: aurelius1_blue_hit
+    enabled: 1
+    trigger: code:bosshit:aurelius1.floorElectric
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: aur_hit
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uC2E4\uC81C \uACF5\uACA9 \uB4E4\uC5B4\uAC08 \uB54C\uC5D4 \uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 \uACF5\uACA9 \uD310\uC815"
+  - id: aurelius1_red
+    enabled: 1
+    trigger: code:bosshit:aurelius1.barrage
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: aur_energy_beam
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 0.8
+      pitch: 1
+      cutAfter: 0.8
+    spec: "\uBD89\uC740\uC0C9 \uC5D0\uB108\uC9C0 \uD30C\uB3D9 \uB3C4\uD2B8 \uACF5\uACA9 \uD560 \uB54C \uD55C \uC6D0 \uB2F9 \uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 \uC5D0\uB108\uC9C0 \uBE54"
+  - id: aurelius1_gray
+    enabled: 1
+    trigger: code:boss:aurelius1.blackHand
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: predator_break
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uD68C\uC0C9 \uC9C0\uC5ED \uACF5\uACA9 \uB54C\uC5D4 \uBC94\uC704 \uC9C0\uC815\uB54C\uBD80\uD130 \uD3EC\uC2DD\uC790 \uB9DD\uAC00\uC9C0\uB294 \uC18C\uB9AC"
+  - id: aurelius3_blue
+    enabled: 1
+    trigger: code:boss:aurelius3.floorElectric
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: aur_energy_charge
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0.8
+    spec: "\uBC14\uB2E5\uC5D0 \uD478\uB978 \uBE5B \uACF5\uACA9 \uBC94\uC704 \uC9C0\uC815\uD574\uC904 \uB54C \uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 \uC5D0\uB108\uC9C0 \uCDA9\uC804 \uB531 \uADF8 \uC2DC\uAC04\uB9CC\uD07C (\uC608\uACE0 0.8\uCD08)"
+  - id: aurelius3_blue_hit
+    enabled: 1
+    trigger: code:bosshit:aurelius3.floorElectric
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: aur_hit
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uC2E4\uC81C \uACF5\uACA9 \uB4E4\uC5B4\uAC08 \uB54C\uC5D4 \uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 \uACF5\uACA9 \uD310\uC815"
+  - id: aurelius3_red
+    enabled: 1
+    trigger: code:bosshit:aurelius3.barrage
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: aur_energy_beam
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 0.8
+      pitch: 1
+      cutAfter: 0.8
+    spec: "\uBD89\uC740\uC0C9 \uC5D0\uB108\uC9C0 \uD30C\uB3D9 \uB3C4\uD2B8 \uACF5\uACA9 \uD560 \uB54C \uD55C \uC6D0 \uB2F9 \uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 \uC5D0\uB108\uC9C0 \uBE54"
+  - id: aurelius3_gray
+    enabled: 1
+    trigger: code:boss:aurelius3.blackHand
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: predator_break
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uD68C\uC0C9 \uC9C0\uC5ED \uACF5\uACA9 \uB54C\uC5D4 \uBC94\uC704 \uC9C0\uC815\uB54C\uBD80\uD130 \uD3EC\uC2DD\uC790 \uB9DD\uAC00\uC9C0\uB294 \uC18C\uB9AC"
+  - id: aur_limit3
+    enabled: 1
+    trigger: code:limit:n_w_limit3
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: elec1
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB8E8 1\uCC28 \uC804\uD22C \uB9C8\uCE58\uACE0 \uC804\uAE30 \uACF5\uACA9 \uC560\uB2C8\uBA54\uC774\uC158 \uD560\uB54C\uC5D0 \uC804\uAE30\uC18C\uB9AC 1"
+  - id: aur2_acid
+    enabled: 1
+    trigger: code:bosshit:aurelius2.acid
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: venelle_pressure
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "2\uCC28 \uC804\uD22C = \uAE30\uC874 \uBCF4\uC2A4 \uC2A4\uD0AC\uBCC4 \uC18C\uB9AC: \uBCA0\uB12C \uC555\uB825(\uB3C5\uC561 \uBC14\uB2E5)"
+  - id: aur2_spray
+    enabled: 1
+    trigger: code:bosshit:aurelius2.spray
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: venelle_attack
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "2\uCC28: \uBCA0\uB12C \uC6A9\uC561 \uBC1C\uC0AC = \uBCA0\uB12C \uC77C\uBC18 \uACF5\uACA9"
+  - id: aur2_needles
+    enabled: 1
+    trigger: code:bosshit:aurelius2.needles
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: aur_energy_beam
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 0.8
+      pitch: 1
+      cutAfter: 0.8
+    spec: "2\uCC28: \uBA54\uC774\uB9B0 \uB3C4\uD2B8 \uACF5\uACA9 = \uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 \uC5D0\uB108\uC9C0 \uBE54"
+  - id: aur2_ceiling
+    enabled: 1
+    trigger: code:bosshit:aurelius2.ceiling
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: meilin_plunge
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "2\uCC28: \uBA54\uC774\uB9B0 \uAF42\uD788\uB294 \uACF5\uACA9"
+  - id: aur2_wave
+    enabled: 1
+    trigger: code:bosshit:aurelius2.shockwave
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lac_spread_attack
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "2\uCC28: \uB77C\uD06C\uB9AC\uBAA8\uC0AC \uD37C\uC9C0\uB294 \uACF5\uACA9"
+  - id: aur2_laser
+    enabled: 1
+    trigger: code:boss:aurelius2.laser
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lac_full_attack
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "2\uCC28: \uB77C\uD06C\uB9AC\uBAA8\uC0AC \uC804 \uC601\uC5ED \uACF5\uACA9"
+  - id: aur2_end
+    enabled: 1
+    trigger: code:boss_end:aurelius2
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 3
+      sound: 
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 2
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "2\uCC28 \uC804\uD22C \uB05D\uB098\uBA74 \uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 1\uCC28 \uC804\uD22C \uD398\uC774\uB4DC\uC544\uC6C3"
+  - id: aur3_bgm
+    enabled: 1
+    trigger: line:n_w_ui#3
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: bgm_aurelius3
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 0.3
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB8E8\uAC00 \uC55E\uC774 \uC548\uBCF4\uC5EC! \uB300\uD654\uCC3D \uCD9C\uB825\uD560 \uB54C\uBD80\uD130 \uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 3\uCC28 \uACF5\uACA9"
+  - id: aur3_end
+    enabled: 1
+    trigger: code:boss_end:aurelius3
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 5
+      sound: 
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 2
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 0
+      sound: explosion
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "3\uCC28 \uC804\uD22C \uB05D\uB098\uBA74 \uBAA8\uB4E0 \uC74C\uC545 \uD398\uC774\uB4DC\uC544\uC6C3 \uC2DC\uC791\uACFC \uB3D9\uC2DC\uC5D0 \uD3ED\uBC1C\uC18C\uB9AC"
+  - id: aur_end_bgm
+    enabled: 1
+    trigger: line:n_w_end#1
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: bgm_aurelius_end
+      channel: bgm
+      delay: 0
+      offset: 0
+      fadeIn: 1
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4\uAC00 \uC544\uBB34\uB798\uB3C4... \uCD9C\uB825\uD568\uACFC \uB3D9\uC2DC\uC5D0 \uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 \uCD5C\uD6C4"
+  - id: aur_happy
+    enabled: 1
+    trigger: line:n_w_end#11
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 1
+      sound: alarm_light
+      channel: alarm
+      delay: 0
+      offset: 0
+      fadeIn: 0.3
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uC6B0\uB9B0 \uD589\uBCF5\uD574\uC9C8\uAC81\uB2C8\uB2E4. \uD558\uBA74\uC11C 3. \uACBD\uACE0\uC74C(\uACBD\uACE0\uB4F1) \uC18C\uB9AC"
+  - id: countdown
+    enabled: 1
+    trigger: line:n_w_end#15
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: explosion_countdown
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB8E8\uAC00 \uD3ED\uBC1C\uC774\uC57C \uC820\uC7A5 \uB05D\uB09C \uB54C\uBD80\uD130 \uD3ED\uBC1C \uCE74\uC6B4\uD2B8\uB2E4\uC6B4"
+  - id: final_boom
+    enabled: 1
+    trigger: code:final_boom
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: aur_building_collapse
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1.15
+      pitch: 1
+      cutAfter: 0
+    spec: "\uD3ED\uBC1C\uD558\uB294 \uC21C\uAC04(\"\uD391!!\") \uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 \uAC74\uBB3C \uBD95\uAD34. \uADF8\uB9AC\uACE0 \uC804\uBD80 \uD398\uC774\uB4DC\uC544\uC6C3"
+  - id: m46_light
+    enabled: 1
+    trigger: code:m46_light
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lu_weak_elec
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 1
+      sound: burning_building
+      channel: burning
+      delay: 0
+      offset: 0
+      fadeIn: 3
+      fadeOut: 0
+      volume: 0.7
+      pitch: 1
+      cutAfter: 0
+    - op: 0
+      sound: elec1
+      channel: 
+      delay: 5
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 0.7
+      pitch: 1
+      cutAfter: 0
+    - op: 0
+      sound: elec1
+      channel: 
+      delay: 12
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 0.7
+      pitch: 1
+      cutAfter: 0
+    - op: 0
+      sound: elec1
+      channel: 
+      delay: 19.5
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 0.7
+      pitch: 1
+      cutAfter: 0
+    - op: 0
+      sound: elec1
+      channel: 
+      delay: 28
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 0.7
+      pitch: 1
+      cutAfter: 0
+    - op: 0
+      sound: elec1
+      channel: 
+      delay: 37
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 0.7
+      pitch: 1
+      cutAfter: 0
+    - op: 0
+      sound: elec1
+      channel: 
+      delay: 47
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 0.7
+      pitch: 1
+      cutAfter: 0
+    - op: 0
+      sound: elec1
+      channel: 
+      delay: 58
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 0.7
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB8E8\uAC00 \uBD88\uBE5B \uB0B4\uB824\uACE0 \uC2DC\uB3C4\uD560 \uB54C \uC57D\uD55C \uC804\uAE30. \uB3D9\uC2DC\uC5D0 \uBD88\uD0C0\uB294 \uAC74\uBB3C \uD398\uC774\uB4DC \uC778 70%. \uC774\uB530\uAE08 \uC804\uAE30\uC18C\uB9AC 1 \uB3C4 70%"
+  - id: m46_boom
+    enabled: 1
+    trigger: code:m46_boom
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 2
+      sound: aur_building_collapse
+      channel: m46_collapse
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uB9C8\uC9C0\uB9C9\uC5D0 \uB8E8\uAC00 \uD3ED\uBC1C\uD558\uB294 \uC7A5\uBA74\uC5D0\uC11C\uB294 \uC544\uC6B0\uB810\uB9AC\uC6B0\uC2A4 \uAC74\uBB3C \uBD95\uAD34"
+  - id: crash
+    enabled: 1
+    trigger: code:crash
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 5
+      sound: 
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0.05
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    - op: 0
+      sound: no_signal
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uC911\uAC04\uC5D0 \uC2E0\uD638\uC5F0\uACB0 \uB04A\uC5B4\uC84C\uB2E4\uB294 \uD654\uBA74\uC73C\uB85C \uC804\uD658\uB418\uBA74 \uC18C\uB9AC \uB04A\uACE0 \uC2E0\uD638 \uC5C6\uC74C"
+  - id: ui_move
+    enabled: 1
+    trigger: code:ui_move
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: ui_select
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 0.8
+      pitch: 1
+      cutAfter: 0.35
+    spec: "(2026-11-30 \uCD94\uAC00 \uC9C0\uC2DC) A/D \uB85C \uC120\uD0DD\uC9C0\uB97C \uC62E\uAE38 \uB54C UI \uC120\uD0DD \uC0AC\uC6B4\uB4DC (ui.mp3). \uC2E4\uC81C\uB85C \uBC14\uB014 \uB54C\uB9CC, \uB204\uB974\uACE0 \uC788\uC73C\uBA74 0.15\uCD08\uC5D0 \uD55C \uBC88\uAE4C\uC9C0 (\uCF54\uB4DC)"
+  - id: ui_confirm
+    enabled: 1
+    trigger: code:ui_confirm
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: ui_select
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "(2026-11-30 \uCD94\uAC00 \uC9C0\uC2DC) \uC120\uD0DD\uC9C0 \uD655\uC815 \uC2DC UI \uD655\uC815 \uC0AC\uC6B4\uB4DC. \uD655\uC815 \uC804\uC6A9 \uC74C\uC6D0\uC774 \uC5C6\uC5B4 ui.mp3 \uB97C \uB05D\uAE4C\uC9C0 \uC7AC\uC0DD (\uC774\uB3D9\uC74C\uC740 0.35\uCD08\uC5D0\uC11C \uB04A\uC74C)"
+  - id: dialogue_open
+    enabled: 1
+    trigger: code:dialogue_open
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: dialogue_open
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 0.8
+      pitch: 1
+      cutAfter: 0
+    spec: "(2026-11-30 \uCD94\uAC00 \uC9C0\uC2DC) \uB300\uD654\uCC3D\uC774 \uC5F4\uB9B4 \uB54C \uB300\uD654\uCC3D \uC0AC\uC6B4\uB4DC. \uBE60\uB974\uAC8C \uB118\uACA8\uB3C4 0.3\uCD08\uC5D0 \uD55C \uBC88\uAE4C\uC9C0 (\uCF54\uB4DC). \uAE00\uC790 \uC18C\uB9AC\uB294 \uAE30\uC874 \uD0C0\uC774\uD551 \uC18C\uB9AC \uADF8\uB300\uB85C"
+  - id: lu_hurt
+    enabled: 1
+    trigger: code:lu_hurt
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: lu_hurt
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "(2026-11-30 \uCD94\uAC00 \uC9C0\uC2DC) \uB8E8\uAC00 \uACF5\uACA9\uBC1B\uC544 \uC2E4\uC81C\uB85C \uB2E4\uCCE4\uC744 \uB54C \uB8E8 \uB2E4\uCCE4\uC744 \uB54C. \uC5F0\uC18D \uD53C\uACA9\uC740 0.35\uCD08\uC5D0 \uD55C \uBC88\uAE4C\uC9C0 (\uCF54\uB4DC)"
+  - id: venelle_door_hack
+    enabled: 1
+    trigger: line:n_m_hack#0
+    once: 0
+    ifFlags: 
+    unlessFlags: 
+    actions:
+    - op: 0
+      sound: door_hack
+      channel: 
+      delay: 0
+      offset: 0
+      fadeIn: 0
+      fadeOut: 0
+      volume: 1
+      pitch: 1
+      cutAfter: 0
+    spec: "\uBCA0\uB12C \uBB38 \uC0C1\uD638\uC791\uC6A9\uD560 \uB54C\uC5D0 \uBB38 \uD574\uD0B9"
+  replace:
+  - legacy: sfx_pickup
+    sound: item_pickup
+    volume: 1
+    note: "\uB8E8\uAC00 \uC544\uC774\uD15C \uC8FC\uC6B8 \uB54C \uC544\uC774\uD15C \uD53D\uC5C5 (\uBAA8\uB4E0 \uC90D\uAE30)"
+  heightFades:
+  - map: M23
+    channel: alarm
+    topScale: 0
+    bottomPad: 1
+    topPad: 2

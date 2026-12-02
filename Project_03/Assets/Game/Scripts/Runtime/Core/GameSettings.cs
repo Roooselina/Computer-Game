@@ -10,7 +10,7 @@ namespace EW
     {
         const string P = "ew_set_";
         static bool loaded;
-        static float master = 1f, music = 0.7f, ambience = 0.8f, sfx = 0.9f, shake = 1f, flash = 1f, textSpeed = 1f, battleFast = 0f;
+        static float master = 1f, music = 0.7f, ambience = 0.8f, sfx = 0.9f, ui = 0.8f, shake = 1f, flash = 1f, textSpeed = 1f, battleFast = 0f;
 
         static void Load()
         {
@@ -20,6 +20,7 @@ namespace EW
             music = PlayerPrefs.GetFloat(P + "music", music);
             ambience = PlayerPrefs.GetFloat(P + "amb", ambience);
             sfx = PlayerPrefs.GetFloat(P + "sfx", sfx);
+            ui = PlayerPrefs.GetFloat(P + "ui", ui);
             shake = PlayerPrefs.GetFloat(P + "shake", shake);
             flash = PlayerPrefs.GetFloat(P + "flash", flash);
             textSpeed = PlayerPrefs.GetFloat(P + "text", textSpeed);
@@ -32,6 +33,8 @@ namespace EW
         public static float Music { get { Load(); return music; } set { music = Mathf.Clamp01(value); Save("music", music); } }
         public static float Ambience { get { Load(); return ambience; } set { ambience = Mathf.Clamp01(value); Save("amb", ambience); } }
         public static float Sfx { get { Load(); return sfx; } set { sfx = Mathf.Clamp01(value); Save("sfx", sfx); } }
+        /// <summary>2026-11-30: 메뉴, 대사 넘김 같은 UI 소리 음량.</summary>
+        public static float Ui { get { Load(); return ui; } set { ui = Mathf.Clamp01(value); Save("ui", ui); } }
         /// <summary>화면 흔들림 배율 (0 = 끔).</summary>
         public static float Shake { get { Load(); return shake; } set { shake = Mathf.Clamp01(value); Save("shake", shake); } }
         /// <summary>화면 번쩍임 배율 (0 = 끔, 장면 전환 페이드는 유지).</summary>

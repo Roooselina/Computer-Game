@@ -100,7 +100,7 @@ namespace EW
                             int n = Sensors.AlertGuards(g.Player.transform.position, C.alertRadius, null, true);
                             if (n == 0) n = Reinforcements.Request(g.Player.transform.position) ? 1 : 0;
                             Sensors.LastCallTime = Time.time;
-                            Sensors.LastCallText = n > 0 ? "! 경비 호출 — 시야를 끊어!" : "! 발각 — 시야를 끊어!";
+                            Sensors.LastCallText = n > 0 ? "! 경비 호출 !" : "! 발각 !";
                             g.State.Set("seen_by_cctv");
                             if (g.CurrentMapId != null) g.State.Set("spotted_" + g.CurrentMapId);
                         }

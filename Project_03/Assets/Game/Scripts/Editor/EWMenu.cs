@@ -59,9 +59,13 @@ namespace EW.EditorTools
             EditorUtility.DisplayDialog("EW 빌드", r, "확인");
         }
 
-        public static string BuildWindows()
+        public static string BuildWindows() => BuildWindowsTo("../Builds/Windows");
+
+        public static string BuildFinalArtWindows() => BuildWindowsTo("../Builds/FinalArt/Windows");
+
+        static string BuildWindowsTo(string relativePath)
         {
-            string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Builds/Windows"));
+            string dir = Path.GetFullPath(Path.Combine(Application.dataPath, relativePath));
             Directory.CreateDirectory(dir);
             var scenes = new System.Collections.Generic.List<string>();
             foreach (var s in EditorBuildSettings.scenes) if (s.enabled) scenes.Add(s.path);

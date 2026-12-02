@@ -1,0 +1,58 @@
+{
+  "atlases": {
+    "a": [
+      "Atlas.png",
+      6,
+      4
+    ]
+  },
+  "sheets": {
+    "Droid03Attack": [
+      "a:6",
+      "a:7",
+      "a:8",
+      "a:9",
+      "a:10",
+      "a:11",
+      "a:7",
+      "a:8",
+      "a:9"
+    ],
+    "Droid03Death": [
+      "a:18",
+      "a:19",
+      "a:20",
+      "a:21",
+      "a:15",
+      "a:16",
+      "a:17",
+      "a:21",
+      "a:22",
+      "a:23",
+      "empty"
+    ],
+    "Droid03Hurt": [
+      "a:12",
+      "a:13",
+      "a:14",
+      "a:15"
+    ],
+    "Droid03Idle": [
+      "a:0",
+      "a:1",
+      "a:0",
+      "a:1"
+    ],
+    "Droid3Move": [
+      "a:2",
+      "a:3",
+      "a:4",
+      "a:5",
+      "a:2",
+      "a:3",
+      "a:4",
+      "a:5"
+    ]
+  },
+  "source_dir": "Assets/ThirdParty/Foozle_SciFiLab_Droids/Droid03"
+}

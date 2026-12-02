@@ -164,8 +164,12 @@ namespace EW.EditorTools
                 {
                     art = ScriptableObject.CreateInstance<CharacterArt>();
                     art.id = c.id; art.displayName = c.name; art.height = c.height; art.hover = c.hover; art.sortingOrder = c.order;
-                    art.facesRight = c.id == "lu" || c.id == "venelle" || c.id.StartsWith("researcher");
+                    // 2026-11-26 플레이 메모 A6: 라비엘(사람, 짐승) 그림도 오른쪽을 본다
+                    art.facesRight = c.id == "lu" || c.id == "venelle" || c.id.StartsWith("researcher") || c.id == "raviel" || c.id == "ravielBeast";
                     AssetDatabase.CreateAsset(art, artPath);
+                    if (c.id == "lacrimosa") { art.facesRight = true; art.visualScale = 1.5f; }
+                    if (c.id == "meilin") { art.facesRight = true; art.visualScale = 50f / 61f; }
+                    if (c.id == "ravielBeast") art.visualScale = 1.6f;
                 }
                 if (art.controller == null) art.controller = ctrl;
                 if (art.defaultSprite == null) art.defaultSprite = first;

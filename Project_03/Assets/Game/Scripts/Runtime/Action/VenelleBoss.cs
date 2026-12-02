@@ -6,7 +6,7 @@ namespace EW
 {
     /// <summary>
     /// 베넬 (화학 개조) 복도 전투 — 2026-11-15 개편.
-    /// 한 번에 한 패턴만 쓴다. 패턴마다 준비 동작·소리·사거리·회피 방법이 다르다 (Docs/STEALTH_COMBAT_SPEC.md §베넬).
+    /// 한 번에 한 패턴만 쓴다. 패턴마다 준비 동작·소리·사거리·회피 방법이 다르다 (Docs/기획/STEALTH_COMBAT_SPEC.md §베넬).
     ///  1 돌진→휘두르기 : 몸을 낮추고 초록빛 깜빡임(1.1초, 첫 돌진 1.7초) → 직선 돌진 → 끝에서 짧은 휘두르기. 회피(Shift)로 통과하거나 점프.
     ///  2 산성 부채 분사 : 팔 장치를 앞으로 내밀고 바닥에 사거리 줄이 깔림(0.7초) → 낮게 깔리는 부채꼴. 점프로 넘거나 거리를 벌린다.
     ///  3 약병 투척     : 팔을 뒤로 젖히고 바닥에 착지 표식(0.85초) → 곡선으로 날아와 터짐 → 짧게 남는 웅덩이.
@@ -19,7 +19,7 @@ namespace EW
     /// </summary>
     public class VenelleBoss : MonoBehaviour, IDamageable
     {
-        public enum VState { Inactive, PressureWindup, PressureBurst, Stalk, DashWindup, Dash, Swipe, SprayWindup, Spray, TossWindup, GrabWindup, GrabLunge, Holding, Thrown, Remix, Recover, Backoff, Downed, Stopped, Done }
+        public enum VState { Inactive, PressureWindup, PressureBurst, Stalk, DashWindup, Dash, Swipe, SprayWindup, Spray, TossWindup, GrabWindup, GrabLunge, Holding, Thrown, Remix, Recover, Backoff, Downed, Stopped, Done, LeapWindup, Leap }
         public VState State { get; private set; } = VState.Inactive;
         public CharacterView View;
         public Transform junction;
@@ -30,7 +30,7 @@ namespace EW
         public float SafeZoneX => safeX;
         public bool Enraged => hp > 0 && hp <= T.hp * 0.45f;
         int hp; float timer, gap; int facing = -1; int dashDir;
-        float dashLeft; int attacksSinceRemix; float grabCd; Vector2 tossTarget;
+        float dashLeft, dashTotal; int attacksSinceRemix; float grabCd; Vector2 tossTarget;
         public bool TalkAvailable => State == VState.Recover || State == VState.Remix;
         public bool Downed => State == VState.Downed;
         public bool Kneeling => State == VState.Remix;
@@ -88,6 +88,8 @@ namespace EW
 
         /// <summary>협상으로 공격 중단 / 결말 처리 뒤.</summary>
         public void Deactivate() { State = VState.Done; ClearHazards(); if (bubble != null) bubble.Hide(); }
+        /// <summary>검수 프리셋: 전투를 건너뛰고 쓰러진 상태로.</summary>
+        public void ForceDown() { hp = 0; EnterDowned(); }
         public void Stop() { State = VState.Stopped; ClearHazards(); Anim("Idle"); if (View != null && View.sr != null) View.sr.color = Color.white; }
 
         void FaceLu()
@@ -110,7 +112,7 @@ namespace EW
             UpdatePuddles(dt, g.Player);
             if (dt <= 0) return;
             var p = g.Player;
-            pressureCd -= dt;
+            pressureCd -= dt; leapCd -= dt;
             if (Enraged && Random.value < dt*4) ReactionParticles.Emit(Center,facing,true,3,0.3f);
             if (grabCd > 0) grabCd -= dt;
             VenelleMind.Tick(dt, this);
@@ -123,7 +125,7 @@ namespace EW
                     if(timer<=0)
                     {
                         White();State=VState.PressureBurst;timer=0.8f;
-                        Sfx.Play("sfx_acid",1f,0.6f);
+                        if (!SoundDirector.FireIf("code:venelle_pressure")) Sfx.Play("sfx_acid",1f,0.6f);   // 2026-11-30 사운드 설정: 압력 공격 (실제 공격)
                         for(float x=corridorMin;x<=corridorMax;x+=1.5f)
                             if(Mathf.Abs(x-safeX)>1.7f) ReactionParticles.Emit(new Vector2(x,transform.position.y+0.1f),x<safeX?-1:1,true,20,0.3f);
                     }
@@ -145,13 +147,16 @@ namespace EW
                     timer -= dt;
                     Anim(View != null && View.HasState("Windup") ? "Windup" : "Down");
                     Blink(new Color(0.7f, 1f, 0.6f), 10f);
-                    if (timer <= 0) { White(); State = VState.Dash; dashLeft = T.dashDistance; dashDir = facing; Sfx.Play("sfx_dash", 0.9f); }
+                    if (timer <= 0) { White(); State = VState.Dash; dashLeft = T.dashDistance; dashTotal = dashLeft; dashDir = facing; if (!SoundDirector.FireIf("code:venelle_dash")) Sfx.Play("sfx_dash", 0.9f); }
                     break;
                 case VState.Dash:
                     {
-                        float step = T.dashSpeed * Sp * dt;
+                        // 2026-11-26 플레이 메모 C02: 슬라이딩에 Ease In/Out (출발과 멈춤이 부드럽게, 가운데가 가장 빠르다)
+                        float prog = dashTotal > 0 ? Mathf.Clamp01(1f - dashLeft / dashTotal) : 0.5f;
+                        float ease = 0.35f + 1.3f * Mathf.Sin(prog * Mathf.PI);
+                        float step = T.dashSpeed * Sp * ease * dt;
                         float before = transform.position.x;
-                        Step(dashDir * T.dashSpeed * Sp, dt);
+                        Step(dashDir * T.dashSpeed * Sp * ease, dt);
                         dashLeft -= Mathf.Abs(transform.position.x - before);
                         Anim(View != null && View.HasState("Dash") ? "Dash" : "Jump");
                         if (Random.value < 0.4f) Fx.Spawn("ToxicMist", (Vector2)transform.position + new Vector2(-dashDir * 0.5f, 0.4f), false, 8, 0.6f);
@@ -173,7 +178,7 @@ namespace EW
                     if (timer <= 0)
                     {
                         White();
-                        Sfx.Play("sfx_baton_hit", 0.7f, 1.3f);
+                        if (!SoundDirector.FireIf("code:venelle_attack")) Sfx.Play("sfx_baton_hit", 0.7f, 1.3f);   // 일반 공격
                         Fx.Spawn("AcidSplash", (Vector2)transform.position + new Vector2(facing * 0.9f, 0.7f), facing < 0, 31, 0.8f);
                         var box = new Rect(new Vector2(transform.position.x + (facing > 0 ? 0 : -T.swipeRange), transform.position.y), new Vector2(T.swipeRange, 1.4f));
                         if (box.Contains(p.Chest)) p.Hurt(T.swipeDamage, transform.position, "acid");
@@ -194,7 +199,7 @@ namespace EW
                         State = VState.Spray; timer = 0.45f;
                         Sfx.Play("sfx_acid", 0.9f, 0.8f);
                         ReactionParticles.Emit(Center+Vector2.right*facing*0.4f,facing,true,Enraged?54:32,Enraged?1.2f:1f);
-                        var fx = Fx.Spawn("AcidFan", (Vector2)transform.position + new Vector2(facing * 0.6f, 0.45f), facing < 0, 31, 1f);
+                        var fx = Fx.Spawn("AcidFan", View != null ? View.VenelleMuzzle : (Vector2)transform.position + new Vector2(facing * 0.6f, 0.45f), facing < 0, 31, 1f);
                         if (fx != null) fx.transform.localScale = new Vector3(SprayRange / 2f, 1, 1);
                     }
                     break;
@@ -218,7 +223,7 @@ namespace EW
                     timer -= dt;
                     Anim(View != null && View.HasState("Grab") ? "Grab" : "Attack");
                     Blink(new Color(1f, 0.85f, 0.6f), 12f);
-                    if (timer <= 0) { White(); State = VState.GrabLunge; timer = 0.28f; Sfx.Play("sfx_dash", 0.6f, 1.3f); }
+                    if (timer <= 0) { White(); State = VState.GrabLunge; timer = 0.28f; if (!SoundDirector.FireIf("code:venelle_grab_dash")) Sfx.Play("sfx_dash", 0.6f, 1.3f); }
                     break;
                 case VState.GrabLunge:
                     timer -= dt;
@@ -255,6 +260,14 @@ namespace EW
                 case VState.Downed:
                     Anim(View != null && View.HasState("Downed") ? "Downed" : "Collapsed");
                     break;
+                case VState.LeapWindup:
+                    timer -= dt;
+                    Anim(View != null && View.HasState("Windup") ? "Windup" : "Down");
+                    Blink(new Color(1f, 0.6f, 0.4f), 9f);
+                    if (timer <= 0) { White(); State = VState.Leap; StartCoroutine(LeapCo()); }
+                    break;
+                case VState.Leap:
+                    break;
             }
         }
 
@@ -265,12 +278,61 @@ namespace EW
         {
             FaceLu();
             if (Enraged && pressureCd <= 0 && g.Player.InvulnLeft <= 0) { BeginPressure(); return; }
-            if (attacksSinceRemix >= 3) { BeginRemix(); return; }
+            if (T.remixEvery > 0 && attacksSinceRemix >= T.remixEvery) { BeginRemix(); return; }
             if (dist < 1.9f && grabCd <= 0) { BeginGrab(); return; }
             if (dist < 1.9f) { State = VState.Swipe; timer = T.swipeWindup * Wm; Anim("Attack"); Sfx.Play("sfx_acid", 0.5f, 1.4f); attacksSinceRemix++; return; }
             if (dist < SprayRange + 0.3f) { if (grabCd <= 0 && Random.value < 0.35f) BeginGrab(); else BeginSpray(); return; }
+            if (dist > 3f && leapCd <= 0 && Random.value < 0.4f) { BeginLeap(); return; }
             if (Random.value < 0.5f && puddles.Count < T.puddleMax) BeginToss(); else BeginDash(false);
         }
+
+        // ============================================================ Notes C: 하늘로 박차 떠올라 아래로 내리꽂기 (2026-11-25)
+        float leapCd;
+        Vector2 leapTarget;
+        void BeginLeap()
+        {
+            var p = g.Player;
+            leapTarget = new Vector2(Mathf.Clamp(p.transform.position.x, corridorMin + 0.6f, corridorMax - 0.6f), transform.position.y);
+            State = VState.LeapWindup; timer = 0.75f * Wm; leapCd = 7f;
+            FaceLu();
+            Sfx.Play("sfx_charge_up", 0.6f, 1.2f);
+            Telegraph(leapTarget.x - 1.2f, leapTarget.x + 1.2f, new Color(1f, 0.45f, 0.3f, 0.6f));
+        }
+
+        IEnumerator LeapCo()
+        {
+            Vector2 a = transform.position;
+            float t = 0, dur = 0.6f;
+            Sfx.Play("sfx_dash", 0.8f, 0.8f);
+            while (t < dur)
+            {
+                float dt = Hazard.Dt; t += dt;
+                float k = Mathf.Clamp01(t / dur);
+                transform.position = Vector2.Lerp(a, leapTarget, k) + Vector2.up * Mathf.Sin(k * Mathf.PI) * 3.2f;
+                Anim(View != null && View.HasState("Jump") ? "Jump" : "Idle");
+                yield return null;
+                if (State != VState.Leap) yield break;
+            }
+            transform.position = leapTarget;
+            ClearTelegraph();
+            Sfx.Play("sfx_land", 1f, 0.7f); Sfx.Play("sfx_debris", 0.6f);
+            var rig = CameraRig.Main; if (rig != null) rig.Shake(0.18f, 0.35f);
+            Fx.Spawn("Smoke", leapTarget + Vector2.up * 0.3f, false, 20, 1.2f);
+            var p = g.Player;
+            if (p != null && Mathf.Abs(p.transform.position.x - leapTarget.x) < 1.3f && p.transform.position.y - leapTarget.y < 1.0f)
+                p.Hurt(T.dashDamage + 4, leapTarget + Vector2.down, "physical");
+            Attacked();
+            EnterRecover(1.3f);
+        }
+
+        /// <summary>Notes C: 독 웅덩이 위에 선 베넬에게 전기 공격을 맞히면 감전 (역이용). 큰 피해와 긴 빈틈.</summary>
+        bool StandingInPuddle()
+        {
+            foreach (var pd in puddles)
+                if (pd != null && Mathf.Abs(transform.position.x - pd.transform.position.x) < T.puddleWidth * 0.5f) return true;
+            return false;
+        }
+        public int Electrocuted { get; private set; }
 
         void Attacked() { attacksSinceRemix++; }
 
@@ -295,7 +357,7 @@ namespace EW
         void BeginPressure()
         {
             ClearHazards();
-            State=VState.PressureWindup; timer=2.8f;
+            State=VState.PressureWindup; timer=2.8f; SoundDirector.Fire("code:venelle_pressure_mark");   // 2026-11-30 사운드 설정: 땅에 영역 표시
             safeX=Mathf.Clamp(g.Player.transform.position.x+(g.Player.transform.position.x<Center.x?-4f:4f),corridorMin+2f,corridorMax-2f);
             Telegraph(corridorMin,corridorMax,new Color(0.7f,0.35f,0.14f,0.38f));
             safeMarker=new GameObject("PressureSafeZone");
@@ -368,7 +430,7 @@ namespace EW
             projectiles.Add(go);
             var sr = go.AddComponent<SpriteRenderer>(); sr.sortingOrder = 30;
             var set = g.Config.GetSet("FX_Flask"); var fb = go.AddComponent<Flipbook>(); if (set != null) fb.SetFrames(set.frames, 12, true);
-            Vector2 a = (Vector2)transform.position + new Vector2(facing * 0.3f, 1.6f);
+            Vector2 a = View != null ? View.VenelleMuzzle : (Vector2)transform.position + new Vector2(facing * 0.3f, 1.6f);
             float t = 0, dur = 0.7f;
             Sfx.Play("sfx_dash", 0.4f, 1.6f);
             while (t < dur)
@@ -478,7 +540,7 @@ namespace EW
             if (p.View != null) p.View.transform.localRotation = Quaternion.identity;
             if (keepOrder >= 0 && View != null && View.sr != null) { View.sr.sortingOrder = keepOrder; keepOrder = -1; }
             p.transform.position = to;
-            Sfx.Play("sfx_land", 0.9f, 0.9f);
+            if (!SoundDirector.FireIf("code:venelle_throw_land")) Sfx.Play("sfx_land", 0.9f, 0.9f);   // 루 바닥에 던져지는 소리
             Cutscene.Shake(0.08f, 0.2f);
             Fx.Spawn("Smoke", to + Vector2.up * 0.2f, false, 20, 0.6f);
             // 잡기 피해는 착지 때 한 번만
@@ -503,7 +565,15 @@ namespace EW
             if (!Alive) return;
             if (State == VState.Holding || State == VState.Thrown) return;
             bool opening = State == VState.Remix;
-            hp -= Mathf.Max(0, damage) * (opening ? 2 : 1);
+            bool shocked = kind == "electric" && StandingInPuddle();
+            hp -= Mathf.Max(0, damage) * (opening ? 2 : 1) * (shocked ? 3 : 1);
+            if (shocked)
+            {
+                Electrocuted++;
+                Fx.Spawn("Arc", Center, false, 32, 1.4f);
+                Sfx.Play("sfx_discharge_big", 0.7f, 1.2f);
+                if (hp > 0) { ClearTelegraph(); State = VState.Recover; timer = 2.6f; }
+            }
             LastHitByLuTime = Time.time;
             VenelleMind.OnHit(opening || State == VState.Recover);
             if (View != null) View.Flash(new Color(1f, 1f, 0.6f), 0.12f);

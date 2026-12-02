@@ -5,7 +5,7 @@ namespace EW
     /// <summary>
     /// 캐릭터 한 명의 그래픽 묶음. 게임 로직은 이 에셋과 상태 이름(Idle, Walk, ...)만 안다.
     /// 원화를 교체할 때는 controller(AnimatorOverrideController)의 클립만 바꾸면 된다.
-    /// Docs/ART_REPLACEMENT_GUIDE.md 참고.
+    /// Docs/가이드/Character_Replacement_Guide.md 참고.
     /// </summary>
     [CreateAssetMenu(menuName = "EW/Character Art", fileName = "Art_")]
     public class CharacterArt : ScriptableObject
@@ -24,6 +24,8 @@ namespace EW
         public float height = 1.5f;
         [Tooltip("공중에 떠 있는 캐릭터의 기본 높이(유닛).")]
         public float hover;
+        [Min(0.01f), Tooltip("Visual scale around the sprite's foot pivot.")]
+        public float visualScale = 1f;
         public int sortingOrder = 10;
     }
 }

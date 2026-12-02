@@ -18,7 +18,7 @@ namespace EW
         public bool Has(string flag) => D.flags.Contains(flag);
         public void Set(string flag, bool on = true)
         {
-            if (on) { if (!D.flags.Contains(flag)) D.flags.Add(flag); }
+            if (on) { if (!D.flags.Contains(flag)) { D.flags.Add(flag); if (!flag.StartsWith("snd_")) SoundDirector.Fire("flag:" + flag); } }   // 2026-11-30 사운드 설정: 플래그 신호
             else D.flags.Remove(flag);
         }
         /// <summary>처음 한 번만 true. 이벤트 중복 실행 방지용.</summary>

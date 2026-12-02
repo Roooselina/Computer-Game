@@ -6,7 +6,7 @@ ELECTRIC WORLD: LAST LIGHT - 4~6장(승강장 이후) 임시 도트 생성기.
 '새 이름의 파일만' 만든다. 기존 PNG·메타는 다시 쓰지 않는다 (덮어쓰기 검사 포함).
 - 캐릭터 48x64 프레임, 하단 중앙 피벗, 32 PPU (EWArtSpecs 규칙과 일치).
 - 소품은 Assets/Game/Art/Placeholder/Scene/U_*.png (개별 스프라이트, 통짜 배경 아님).
-- 최종 아트가 아니다. 필요한 최종 그림 목록: Docs/ART_REQUESTS.md §0.1.
+- 최종 아트가 아니다.
 
 실행: python Tools/ch4_6_art_gen.py   (Pillow 필요)
 """

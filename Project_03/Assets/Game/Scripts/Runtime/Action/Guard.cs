@@ -51,6 +51,7 @@ namespace EW
         public bool SensorActive => Alive && State != GState.Jammed && State != GState.Stagger;
         public Vector2 MarkPos => (Vector2)transform.position + new Vector2(0, flying ? 0.7f : 1.45f);
         public float Suspicion => susp;
+        float audioLastX;
         public bool SeesPlayer => seen;
         public SensorState SState
         {
@@ -111,6 +112,9 @@ namespace EW
             if (want != present) { present = want; if (View != null) View.SetVisible(want); }
             if (!present) { if (cone != null) cone.Visible = false; seen = false; return; }
             float dt = Hazard.Dt;
+            // 2026-11-30 사운드 설정: 돌아다니는 소리, 의심 게이지 소리를 모으는 곳에 알린다 (SoundDirector.GuardAudio)
+            SoundDirector.ReportGuard(transform.position, Mathf.Abs(transform.position.x - audioLastX) > 0.0005f && dt > 0, susp, g.Player != null ? Vector2.Distance(g.Player.transform.position, transform.position) : 99f);
+            audioLastX = transform.position.x;
             if (attackCd > 0) attackCd -= dt;
             if (staggerImmune > 0) staggerImmune -= dt;
             var p = g.Player;
@@ -296,7 +300,7 @@ namespace EW
                     break;
                 case GState.Strike:
                     timer = T.attackActive; if (View != null) View.Play("Attack", true);
-                    Sfx.Play(flying ? "sfx_zap" : "sfx_baton_hit", 0.8f);
+                    if (!SoundDirector.FireIf("code:bot_attack")) Sfx.Play(flying ? "sfx_zap" : "sfx_baton_hit", 0.8f);   // 2026-11-30 사운드 설정: 경비봇 공격 소리
                     Fx.Spawn(flying ? "Arc" : "Spark", (Vector2)transform.position + new Vector2(Facing * T.attackRange * 0.6f, flying ? -1f : 0.7f), Facing < 0, 31, 0.5f);
                     break;
                 case GState.Recover: timer = T.attackRecovery; break;

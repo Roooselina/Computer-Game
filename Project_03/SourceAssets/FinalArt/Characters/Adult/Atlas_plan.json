@@ -1,0 +1,23 @@
+{
+  "atlases": {
+    "a": [
+      "Atlas.png",
+      6,
+      1
+    ]
+  },
+  "sheets": {
+    "Adult_Crutch": [
+      "a:5"
+    ],
+    "Adult_Idle": [
+      "a:0"
+    ],
+    "Adult_Walk": [
+      "a:2",
+      "a:3",
+      "a:4",
+      "a:3"
+    ]
+  }
+}

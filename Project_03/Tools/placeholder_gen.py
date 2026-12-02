@@ -4,13 +4,13 @@ ELECTRIC WORLD: LAST LIGHT - 개발용 임시 스프라이트 생성기.
 
 이 스크립트가 만드는 그림은 '최종 디자인이 아닌' 개발용 임시 그림이다.
 캐릭터 몸통에 LU / VN / RS 같은 글자를 찍어 임시 그림임을 분명히 한다.
-사용자 원화가 준비되면 Docs/ART_REPLACEMENT_GUIDE.md 의 규격대로 교체한다.
+사용자 원화가 준비되면 Docs/가이드/Character_Replacement_Guide.md 의 규격대로 교체한다.
 
 실행: python Tools/placeholder_gen.py   (Pillow 필요)
 출력: Assets/Game/Art/Placeholder/*.png
 모든 시트는 가로 한 줄 스트립. 프레임 크기는 Assets/Game/Scripts/Editor/EWArtSpecs.cs 와 일치해야 한다.
 """
-import os, math, random
+import csv, os, math, random
 from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -72,8 +72,22 @@ def strip(frames):
     return s
 
 
+FINAL_ART_SHEETS = {
+    "FX_Explosion", "FX_Spark", "Lu_Crouch", "Lu_CrouchWalk",
+    "Lu_TankCrouch", "Lu_TankCower", "Lu_TankStruggle", "Lu_Sit", "Lu_Down", "Lu_GetUp",
+}
+final_list = os.path.join(ROOT, "Tools", "final_art_sheets.txt")
+if os.path.isfile(final_list):
+    with open(final_list, encoding="utf-8") as names:
+        FINAL_ART_SHEETS.update(n.strip() for n in names if n.strip() and not n.startswith("#"))
+
+
 def save(img, name):
-    img.save(os.path.join(OUT, name + '.png'))
+    path = os.path.join(OUT, name + '.png')
+    if name in FINAL_ART_SHEETS and os.path.isfile(path):
+        print(f'Keeping installed final art: {path}')
+        return
+    img.save(path)
 
 
 def shade(c, k):
@@ -263,7 +277,7 @@ make_character('Lu', lu, {
     'Charge': [dict(arm_f=(2, 4), arm_b=(2, 4), glow=(255, 240, 120, 160)), dict(arm_f=(2, 4), arm_b=(2, 4), body=1, glow=(255, 255, 200, 220))],
     'Discharge': [dict(arm_f=(9, -8), arm_b=(-9, -8), glow=(255, 250, 170, 255)), dict(arm_f=(10, -3), arm_b=(-10, -3), glow=(170, 240, 255, 255))],
     'Carry': [dict(w, arm_f=(10, -1)) for w in [dict(lx=2, rx=-2), dict(body=-1), dict(lx=-2, rx=2), dict(body=-1)]],
-    # ---- 오프닝 연출용 (임시 그림, Docs/ART_REQUESTS.md 의 교체 대상)
+    # ---- 오프닝 연출용 (임시 그림, 교체 대상)
     'BackIdle': [dict(back=True, arm_f=(2, 11), arm_b=(2, 11)), dict(back=True, body=1, arm_f=(2, 11), arm_b=(2, 11))],
     'BackLook': [dict(back=True, head_tilt=2, arm_f=(2, 11), arm_b=(2, 11))],
     'Limp': [dict(lx=3, rx=-2, lean=1, arm_b=(1, 6)), dict(body=-1, lean=1, arm_b=(1, 6)),

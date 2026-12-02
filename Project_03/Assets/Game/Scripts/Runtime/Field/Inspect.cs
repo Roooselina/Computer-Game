@@ -17,6 +17,15 @@ namespace EW
         [Tooltip("이 플래그가 있어야 조사 가능")] public string requireFlag;
         [Tooltip("이 플래그가 있으면 조사 불가")] public string hideFlag;
         [Tooltip("동료 말풍선 조건 (조사 후 요청)")] public string bubbleCond;
+        [Tooltip("hideFlag 가 서면 그림도 감춘다 (주워 가는 물건)")] public bool consumable;
+
+        void LateUpdate()
+        {
+            if (!consumable || string.IsNullOrEmpty(hideFlag)) return;
+            var g = Game.I; if (g == null || g.State == null) return;
+            bool gone = g.State.Has(hideFlag);
+            foreach (var r in GetComponentsInChildren<SpriteRenderer>(true)) if (r.enabled == gone) r.enabled = !gone;
+        }
 
         public override bool CanInteract(Game g)
         {

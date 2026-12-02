@@ -1,0 +1,37 @@
+{
+  "atlases": {
+    "a": [
+      "Atlas.png",
+      6,
+      2
+    ]
+  },
+  "sheets": {
+    "Warden_Down": [
+      "a:6"
+    ],
+    "Warden_Guard": [
+      "a:7",
+      "a:11"
+    ],
+    "Warden_Hurt": [
+      "a:8"
+    ],
+    "Warden_Idle": [
+      "a:0",
+      "a:1"
+    ],
+    "Warden_Sit": [
+      "a:9"
+    ],
+    "Warden_Strike": [
+      "a:10"
+    ],
+    "Warden_Walk": [
+      "a:2",
+      "a:3",
+      "a:4",
+      "a:5"
+    ]
+  }
+}

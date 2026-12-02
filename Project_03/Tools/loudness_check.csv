@@ -1,0 +1,93 @@
+﻿id,bus,peak_dBFS,max_0.4s_RMS_dBFS,seconds,버스 안 비교
+alarm_light,Ambience,-2.6,-12.9,5.62,-2.5 dB (버스 중앙값 -10.4)
+burning_building,Ambience,-0.1,-26.5,44.04,-16.1 dB (버스 중앙값 -10.4) <- 작음
+holding_moans,Ambience,-25.7,-42.7,0.96,-32.3 dB (버스 중앙값 -10.4) <- 작음
+lab_room,Ambience,-1.7,-10.4,226.8,+0.0 dB (버스 중앙값 -10.4)
+predator_run,Ambience,-0.2,-10.4,6.17,+0.0 dB (버스 중앙값 -10.4)
+predator_warm,Ambience,-1.0,-6.8,8.72,+3.6 dB (버스 중앙값 -10.4)
+suspicion,Ambience,-0.3,-7.2,33.1,+3.2 dB (버스 중앙값 -10.4)
+bgm_analyzer_battle,Bgm,-1.7,-10.4,226.8,-0.8 dB (버스 중앙값 -9.6)
+bgm_aurelius1,Bgm,0.0,-8.1,496.27,+1.5 dB (버스 중앙값 -9.6)
+bgm_aurelius3,Bgm,0.0,-3.5,181.51,+6.1 dB (버스 중앙값 -9.6) <- 큼
+bgm_aurelius_end,Bgm,-4.9,-13.2,263.0,-3.6 dB (버스 중앙값 -9.6)
+bgm_f_joins,Bgm,-2.0,-11.5,295.0,-1.9 dB (버스 중앙값 -9.6)
+bgm_intro,Bgm,-1.0,-12.5,175.0,-2.9 dB (버스 중앙값 -9.6)
+bgm_junkyard,Bgm,0.0,-4.4,415.54,+5.2 dB (버스 중앙값 -9.6)
+bgm_lacrimosa,Bgm,0.0,-5.7,255.72,+3.9 dB (버스 중앙값 -9.6)
+bgm_meilin_battle,Bgm,-0.0,-8.5,402.47,+1.1 dB (버스 중앙값 -9.6)
+bgm_meilin_entrance,Bgm,0.7,-8.8,5.46,+0.8 dB (버스 중앙값 -9.6)
+bgm_raviel_reunion,Bgm,-0.5,-11.1,192.53,-1.5 dB (버스 중앙값 -9.6)
+bgm_real_brother,Bgm,-4.4,-16.4,401.0,-6.8 dB (버스 중앙값 -9.6) <- 작음
+bgm_venelle_battle,Bgm,-0.0,-6.2,84.88,+3.4 dB (버스 중앙값 -9.6)
+bgm_venelle_choice,Bgm,-0.1,-11.3,112.83,-1.7 dB (버스 중앙값 -9.6)
+emergency_bass,Bgm,-0.6,-8.6,14.04,+1.0 dB (버스 중앙값 -9.6)
+predator_bass,Bgm,1.5,-11.1,13.78,-1.5 dB (버스 중앙값 -9.6)
+analyzer_circuit_ok,Sfx,0.0,-7.4,6.89,+6.3 dB (버스 중앙값 -13.8) <- 큼
+analyzer_elec,Sfx,0.0,-2.2,6.89,+11.6 dB (버스 중앙값 -13.8) <- 큼
+analyzer_escape,Sfx,0.0,-4.0,7.48,+9.8 dB (버스 중앙값 -13.8) <- 큼
+analyzer_laser,Sfx,-9.5,-21.8,1.78,-8.1 dB (버스 중앙값 -13.8) <- 작음
+analyzer_timer,Sfx,0.0,-5.1,14.59,+8.7 dB (버스 중앙값 -13.8) <- 큼
+aur_building_collapse,Sfx,0.0,-2.1,6.18,+11.7 dB (버스 중앙값 -13.8) <- 큼
+aur_energy_beam,Sfx,0.0,-5.7,5.18,+8.1 dB (버스 중앙값 -13.8) <- 큼
+aur_energy_charge,Sfx,-3.5,-14.9,3.02,-1.2 dB (버스 중앙값 -13.8)
+aur_hand,Sfx,0.0,-3.6,72.13,+10.2 dB (버스 중앙값 -13.8) <- 큼
+aur_hit,Sfx,-1.0,-10.2,3.02,+3.6 dB (버스 중앙값 -13.8)
+blood_splat,Sfx,-3.1,-15.8,1.67,-2.1 dB (버스 중앙값 -13.8)
+boss_dash,Sfx,-13.4,-26.4,0.79,-12.6 dB (버스 중앙값 -13.8) <- 작음
+bot_attack,Sfx,-1.0,-14.1,1.67,-0.3 dB (버스 중앙값 -13.8)
+bot_beam,Sfx,-0.2,-12.6,1.27,+1.2 dB (버스 중앙값 -13.8)
+bot_patrol,Sfx,-9.2,-20.3,1.31,-6.6 dB (버스 중앙값 -13.8) <- 작음
+bot_spawn,Sfx,0.0,-5.0,6.04,+8.8 dB (버스 중앙값 -13.8) <- 큼
+bot_suspicion,Sfx,-9.9,-21.2,2.59,-7.4 dB (버스 중앙값 -13.8) <- 작음
+building_collapse,Sfx,0.0,-3.5,6.18,+10.2 dB (버스 중앙값 -13.8) <- 큼
+cell_door_open,Sfx,-0.5,-12.5,1.18,+1.2 dB (버스 중앙값 -13.8)
+door_hack,Sfx,-3.6,-15.5,2.97,-1.8 dB (버스 중앙값 -13.8)
+door_open,Sfx,-19.3,-36.3,0.76,-22.5 dB (버스 중앙값 -13.8) <- 작음
+elec,Sfx,-1.0,-14.6,6.23,-0.8 dB (버스 중앙값 -13.8)
+elec1,Sfx,-8.0,-24.1,0.97,-10.4 dB (버스 중앙값 -13.8) <- 작음
+error,Sfx,-3.9,-15.8,1.57,-2.1 dB (버스 중앙값 -13.8)
+explosion,Sfx,-2.5,-11.6,6.6,+2.2 dB (버스 중앙값 -13.8)
+explosion_countdown,Sfx,0.1,-8.3,10.03,+5.4 dB (버스 중앙값 -13.8)
+flashback_steps,Sfx,-0.3,-22.2,4.32,-8.4 dB (버스 중앙값 -13.8) <- 작음
+floor1_door_shut,Sfx,0.0,-4.9,11.09,+8.8 dB (버스 중앙값 -13.8) <- 큼
+gunfire,Sfx,-1.0,-9.2,5.67,+4.6 dB (버스 중앙값 -13.8)
+heels,Sfx,-5.0,-32.2,8.1,-18.5 dB (버스 중앙값 -13.8) <- 작음
+holding_gate,Sfx,-0.3,-19.5,0.91,-5.8 dB (버스 중앙값 -13.8)
+item_pickup,Sfx,-1.5,-24.7,8.04,-10.9 dB (버스 중앙값 -13.8) <- 작음
+lac_full_attack,Sfx,0.0,-4.3,5.02,+9.4 dB (버스 중앙값 -13.8) <- 큼
+lac_spread_attack,Sfx,0.0,-7.8,6.9,+6.0 dB (버스 중앙값 -13.8)
+leaves,Sfx,-21.6,-36.3,3.32,-22.5 dB (버스 중앙값 -13.8) <- 작음
+lift_collapse1,Sfx,0.0,-8.9,3.67,+4.8 dB (버스 중앙값 -13.8)
+lift_collapse2,Sfx,0.0,-8.9,6.06,+4.8 dB (버스 중앙값 -13.8)
+lift_collapse3,Sfx,0.0,-5.2,14.58,+8.6 dB (버스 중앙값 -13.8) <- 큼
+lift_impact,Sfx,-0.4,-7.9,5.12,+5.8 dB (버스 중앙값 -13.8)
+light_on,Sfx,-5.9,-19.2,3.48,-5.4 dB (버스 중앙값 -13.8)
+lu_charge,Sfx,-4.1,-15.0,3.02,-1.2 dB (버스 중앙값 -13.8)
+lu_dash,Sfx,-13.4,-26.4,0.79,-12.6 dB (버스 중앙값 -13.8) <- 작음
+lu_f,Sfx,-6.5,-16.9,4.03,-3.1 dB (버스 중앙값 -13.8)
+lu_hurt,Sfx,-2.3,-18.6,0.21,-4.9 dB (버스 중앙값 -13.8)
+lu_jump,Sfx,-18.9,-38.8,0.46,-25.0 dB (버스 중앙값 -13.8) <- 작음
+lu_knock,Sfx,-0.3,-10.2,8.04,+3.6 dB (버스 중앙값 -13.8)
+lu_q,Sfx,-1.0,-15.0,1.08,-1.2 dB (버스 중앙값 -13.8)
+lu_scan,Sfx,-16.2,-28.7,3.03,-14.9 dB (버스 중앙값 -13.8) <- 작음
+lu_thrown,Sfx,-0.4,-15.9,2.14,-2.2 dB (버스 중앙값 -13.8)
+lu_walk,Sfx,-0.6,-25.4,1.7,-11.6 dB (버스 중앙값 -13.8) <- 작음
+lu_weak_elec,Sfx,-6.6,-25.7,1.25,-11.9 dB (버스 중앙값 -13.8) <- 작음
+meilin_plunge,Sfx,-0.8,-13.4,3.36,+0.3 dB (버스 중앙값 -13.8)
+no_signal,Sfx,-6.6,-10.4,4.73,+3.3 dB (버스 중앙값 -13.8)
+pc_connect,Sfx,-3.0,-18.3,0.71,-4.6 dB (버스 중앙값 -13.8)
+pc_send_lab,Sfx,-1.3,-9.6,12.63,+4.2 dB (버스 중앙값 -13.8)
+predator_break,Sfx,0.5,-2.0,7.32,+11.8 dB (버스 중앙값 -13.8) <- 큼
+predator_fall,Sfx,-2.7,-13.4,8.45,+0.3 dB (버스 중앙값 -13.8)
+predator_slam,Sfx,0.5,-5.7,5.18,+8.1 dB (버스 중앙값 -13.8) <- 큼
+punch,Sfx,1.4,-12.9,0.47,+0.8 dB (버스 중앙값 -13.8)
+survivor_here,Sfx,-1.2,-8.3,10.71,+5.4 dB (버스 중앙값 -13.8)
+thud,Sfx,-0.4,-9.7,6.06,+4.1 dB (버스 중앙값 -13.8)
+venelle_attack,Sfx,-2.6,-19.6,0.65,-5.9 dB (버스 중앙값 -13.8)
+venelle_gas,Sfx,-2.2,-9.7,3.02,+4.1 dB (버스 중앙값 -13.8)
+venelle_pressure,Sfx,-1.7,-14.6,5.3,-0.8 dB (버스 중앙값 -13.8)
+venelle_run,Sfx,-0.0,-22.3,4.02,-8.6 dB (버스 중앙값 -13.8) <- 작음
+venelle_spray,Sfx,-14.7,-28.3,6.95,-14.6 dB (버스 중앙값 -13.8) <- 작음
+dialogue_open,Ui,-1.8,-26.1,0.71,-2.6 dB (버스 중앙값 -23.5)
+ui_icon_touch,Ui,-6.1,-22.5,1.1,+1.0 dB (버스 중앙값 -23.5)
+ui_select,Ui,-0.3,-23.5,0.78,+0.0 dB (버스 중앙값 -23.5)

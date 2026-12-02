@@ -11,8 +11,9 @@ namespace EW
     {
         public VenelleBoss boss;
         void Awake() { id = "venelle_talk"; range = 4.2f; rangeY = 1.2f; promptOffset = new Vector2(0, 2.1f); }
-        public override bool CanInteract(Game g) => boss != null && ((boss.TalkAvailable && boss.Alive) || (boss.Downed && g.Player != null && Mathf.Abs(g.Player.transform.position.x - boss.transform.position.x) < 1.7f));
-        public override string Prompt(Game g) => boss != null && boss.Downed ? "다가가기" : "말 걸기";
+        // 2026-11-25: 전투 중 말 걸기(옛 협상)는 삭제. 쓰러진 뒤 다가가기만 남는다.
+        public override bool CanInteract(Game g) => boss != null && boss.Downed && g.Player != null && Mathf.Abs(g.Player.transform.position.x - boss.transform.position.x) < 1.7f;
+        public override string Prompt(Game g) => "다가가기";
         public override IEnumerator Interact(Game g)
         {
             if (boss.Downed)

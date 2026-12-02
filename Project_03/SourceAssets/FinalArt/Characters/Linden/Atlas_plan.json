@@ -1,0 +1,34 @@
+{
+  "atlases": {
+    "a": [
+      "Atlas.png",
+      6,
+      2
+    ]
+  },
+  "sheets": {
+    "Linden_Hold": [
+      "a:6"
+    ],
+    "Linden_Hurt": [
+      "a:7"
+    ],
+    "Linden_Idle": [
+      "a:0",
+      "a:1"
+    ],
+    "Linden_Sit": [
+      "a:8"
+    ],
+    "Linden_Walk": [
+      "a:2",
+      "a:3",
+      "a:4",
+      "a:5"
+    ],
+    "Linden_Wave": [
+      "a:9",
+      "a:10"
+    ]
+  }
+}

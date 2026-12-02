@@ -1,0 +1,5 @@
+sceneSetups:
+- path: Assets/InitTestScened80d5ae2-5915-43f7-8256-11112a4275aa.unity
+  isLoaded: 1
+  isActive: 1
+  isSubScene: 0

@@ -7,15 +7,15 @@ using UnityEngine;
 namespace EW.EditorTools
 {
     /// <summary>
-    /// 건물 배치 검사 (Docs/BUILDING_LAYOUT_GUIDE.md).
-    /// 씬을 만들 때(EWSceneBuilder.BuildRoom) 실제 씬의 출구·문·스폰·사건 ID 를 Docs/Generated/built_layout_report.json 으로 내보내고,
+    /// 건물 배치 검사 (Docs/가이드/BUILDING_LAYOUT_GUIDE.md).
+    /// 씬을 만들 때(EWSceneBuilder.BuildRoom) 실제 씬의 출구·문·스폰·사건 ID 를 Output/built_layout_report.json 으로 내보내고,
     /// 이 검사기가 배치 데이터(world_layout.json)·대사·사건 코드와 맞춰 본다:
     ///  끊긴 출구(없는 맵·없는 스폰) / 데이터와 씬의 출구 불일치 / 새 게임에서 도달할 수 없는 맵 / 중복 ID / 없는 사건·대사 ID / 프리셋의 없는 맵·스폰.
     /// 메뉴 EW > 7. 배치 데이터 검사. 같은 검사를 EditMode 테스트(LayoutTests)가 돌린다.
     /// </summary>
     public static class EWLayoutCheck
     {
-        public const string ReportPath = "Docs/Generated/built_layout_report.json";
+        public const string ReportPath = "Output/built_layout_report.json";
 
         [System.Serializable] public class RExit { public string id, to, spawn, kind, require, block; }
         [System.Serializable] public class RMap { public string id, scene; public List<string> spawns = new List<string>(); public List<RExit> exits = new List<RExit>(); public List<string> events = new List<string>(); }
@@ -32,9 +32,12 @@ namespace EW.EditorTools
             foreach (var s in gen.GetComponentsInChildren<SpawnPoint>(true)) m.spawns.Add(s.id);
             foreach (var z in gen.GetComponentsInChildren<TriggerZone>(true))
             {
+                if (z.kind == TriggerZone.Kind.MapExit && z.pipe != null) continue;   // 파이프 입구의 경로로 기록한다
                 if (z.kind == TriggerZone.Kind.MapExit) m.exits.Add(new RExit { id = z.gameObject.name, to = z.targetMap, spawn = z.targetSpawn, kind = "edge", require = z.requireFlag, block = z.blockFlag });
                 else if (z.kind == TriggerZone.Kind.Event && !string.IsNullOrEmpty(z.eventId)) m.events.Add(z.eventId);
             }
+            foreach (var pe in gen.GetComponentsInChildren<PipeEntrance>(true))
+                foreach (var pr in pe.routes) m.exits.Add(new RExit { id = pr.exitId, to = pr.map, spawn = pr.spawn, kind = "pipe", require = pr.requireFlag, block = pr.blockFlag });
             foreach (var d in gen.GetComponentsInChildren<DoorExit>(true)) m.exits.Add(new RExit { id = d.id, to = d.targetMap, spawn = d.targetSpawn, kind = "door", require = d.requireFlag });
             foreach (var it in gen.GetComponentsInChildren<Inspect>(true)) if (!string.IsNullOrEmpty(it.eventId)) m.events.Add(it.eventId);
             foreach (var rp in gen.GetComponentsInChildren<RestPoint>(true)) if (!string.IsNullOrEmpty(rp.beforeEventId)) m.events.Add(rp.beforeEventId);
@@ -106,7 +109,7 @@ namespace EW.EditorTools
             var seen = new HashSet<string> { "P01" }; var q = new Queue<string>(); q.Enqueue("P01");
             while (q.Count > 0) { var c = q.Dequeue(); if (adj.TryGetValue(c, out var ns)) foreach (var n in ns) if (seen.Add(n)) q.Enqueue(n); }
             foreach (var m in rep.maps) if (!seen.Contains(m.id)) P.Add("새 게임에서 도달할 수 없는 맵: " + m.id);
-            if (!seen.Contains("M47")) P.Add("마지막 맵 M47 에 도달할 수 없음");
+            if (!seen.Contains("M46")) P.Add("마지막 맵 M46 에 도달할 수 없음");
             // 4) 사건 ID
             var evIds = new HashSet<string>(StoryEvents.EventIds);
             foreach (var m in rep.maps) foreach (var ev in m.events.Distinct()) if (!evIds.Contains(ev)) P.Add(m.id + ": 없는 사건 ID " + ev);

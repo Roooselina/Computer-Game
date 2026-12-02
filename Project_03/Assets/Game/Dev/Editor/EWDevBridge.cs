@@ -23,7 +23,28 @@ namespace EW.Dev
         static string Dir => Path.GetFullPath(Path.Combine(Application.dataPath, "../Temp/EWBridge"));
         static string CmdFile => Path.Combine(Dir, "cmd.txt");
         static string ResultFile => Path.Combine(Dir, "result.txt");
+        const string AutomationMenu = "EW/Development/Enable File Automation";
+        const string AutomationSessionKey = "ew_file_automation_enabled";
+        static bool AutomationEnabled => SessionState.GetBool(AutomationSessionKey, false);
         static double next;
+
+        [MenuItem(AutomationMenu)]
+        static void ToggleAutomation()
+        {
+            // Commands left on disk by an earlier run must never be replayed.
+            if (File.Exists(CmdFile))
+                File.Move(CmdFile, Path.Combine(Dir, "discarded-" + Guid.NewGuid().ToString("N") + ".txt"));
+            SessionState.SetInt("ew_rec_stage", 0);
+            SessionState.SetInt("ew_shot_stage", 0);
+            SessionState.SetBool(AutomationSessionKey, !AutomationEnabled);
+        }
+
+        [MenuItem(AutomationMenu, true)]
+        static bool ValidateAutomation()
+        {
+            Menu.SetChecked(AutomationMenu, AutomationEnabled);
+            return !EditorApplication.isPlayingOrWillChangePlaymode;
+        }
 
         static EWDevBridge()
         {
@@ -31,7 +52,24 @@ namespace EW.Dev
             EditorApplication.update += Tick;
             EditorApplication.update += RecTick;
             CompilationPipeline.assemblyCompilationFinished += OnCompiled;
+            EditorApplication.playModeStateChanged += OnPlayMode;
             Log("bridge loaded; playing=" + EditorApplication.isPlaying);
+        }
+
+        /// <summary>
+        /// 2026-11-27 4차 1번: 플레이 모드 도메인 리로드가 꺼져 있어, 녹화(rec)·테스트가 켠 자동 진행이 다음 Play 에 남았다.
+        /// Play 를 끝낼 때 게임 쪽 EW.GameInput.ResetTestHooks 를 불러 일반 플레이 값으로 되돌린다.
+        /// </summary>
+        static void OnPlayMode(PlayModeStateChange s)
+        {
+            if (s != PlayModeStateChange.ExitingPlayMode && s != PlayModeStateChange.EnteredEditMode) return;
+            try
+            {
+                var t = UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies().Select(a => a.GetType("EW.GameInput")).FirstOrDefault(x => x != null);
+                var m = t != null ? t.GetMethod("ResetTestHooks", BindingFlags.Public | BindingFlags.Static) : null;
+                if (m != null) m.Invoke(null, null);
+            }
+            catch (Exception e) { Debug.LogWarning("[EW] 테스트 설정 되돌리기 실패: " + e.Message); }
         }
 
         public static void Log(string s)
@@ -51,7 +89,7 @@ namespace EW.Dev
 
         static void Tick()
         {
-            if (EditorApplication.timeSinceStartup < next) return;
+            if (!AutomationEnabled || EditorApplication.timeSinceStartup < next) return;
             next = EditorApplication.timeSinceStartup + 0.5;
             PendingShot();
             if (!File.Exists(CmdFile)) return;
@@ -101,7 +139,7 @@ namespace EW.Dev
 
         static void Call(string type, string method, params object[] args)
         {
-            var t = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType(type)).FirstOrDefault(x => x != null);
+            var t = UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies().Select(a => a.GetType(type)).FirstOrDefault(x => x != null);
             if (t == null) { Log("type not found: " + type); return; }
             var m = t.GetMethod(method, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
             if (m == null) { Log("method not found: " + method); return; }
@@ -140,6 +178,7 @@ namespace EW.Dev
         // ---------------- 실시간 녹화 (프레임 PNG)
         static void RecTick()
         {
+            if (!AutomationEnabled) return;
             int stage = SessionState.GetInt("ew_rec_stage", 0);
             if (stage == 0) return;
             double now = EditorApplication.timeSinceStartup;

@@ -10,7 +10,7 @@ namespace EW
     /// </summary>
     public static class SaveSystem
     {
-        public const int CurrentVersion = 4;
+        public const int CurrentVersion = 5;
         public const string FileName = "ew_lastlight_save.json";
 
         public enum LoadResult { Ok, RecoveredFromBackup, NoSave, Corrupt, TooNew }
@@ -168,7 +168,45 @@ namespace EW
                 // 시설 경보는 베넬 만남에서 끝난다 (v3 변환이 붙인 경보 플래그를 3장 결말 뒤 저장에서는 지운다)
                 if (d.flags.Contains("c3_boss_done")) d.flags.Remove("lab_alarm");
             }
+            if (d.version < 5) MigrateToRebuild(d);
             d.version = CurrentVersion;
+        }
+
+        /// <summary>
+        /// v4 → v5 (2026-11-25 스토리 재구성, Docs/기획/REBUILD_PLAN.md 2.3): 이야기 흐름 자체가 바뀌어 중간 상태를 그대로 옮길 수 없다.
+        /// 프롤로그와 컴퓨터 안은 그대로 두고, 그 뒤는 옛 장 번호 → 새 장의 시작 사건 프리셋(world_layout.json events)으로 다시 채운다.
+        /// 루의 레벨, 경험치, 과자와 붕대, 플레이 시간, 난이도는 유지한다. 옛 베넬 상태: 동행 → 초콜릿, 생존 비동행 → 도망, 사망 → 처치.
+        /// </summary>
+        public static void MigrateToRebuild(SaveData d)
+        {
+            d.Sanitize();
+            string map = d.mapId ?? "";
+            if (map == "P01" || map == "P02" || map == "P03" || string.IsNullOrEmpty(d.chapterId) || d.chapterId == "prologue") return;
+            string ev;
+            switch (d.chapterId)
+            {
+                case "ch1": case "ch2": case "ch3": ev = "ch1_lab"; break;
+                case "ch4": ev = "ch3_dark"; break;
+                case "ch5": case "ch6": ev = "ch4_parts"; break;
+                case "ch7": ev = "ch7_holding"; break;
+                case "ch8": ev = "ch8_raviel"; break;
+                case "ch9": ev = "ch9_lacrimosa"; break;
+                case "ch10": ev = "ch10_analyzer"; break;
+                default: ev = "ch11_ending"; break;
+            }
+            var e = WorldLayout.I != null ? WorldLayout.I.GetEvent(ev) : null;
+            if (e == null) { d.mapId = "C01"; d.spawnId = "tank"; d.hasPos = false; return; }
+            string v = d.venelleState == "ally" ? "ally" : d.venelleState == "dead" ? "kill" : d.venelleState == "apart" ? "flee" : (ev == "ch1_lab" ? "pending" : "ally");
+            if (ev == "ch1_lab") v = "pending";
+            var fresh = SaveData.NewGame();
+            fresh.lu = d.lu; fresh.playSeconds = d.playSeconds; fresh.difficulty = d.difficulty;
+            foreach (var kv in d.items) if (kv.k == "snack" || kv.k == "bandage") fresh.items.Add(new KV(kv.k, kv.v));
+            fresh.dialogueSeen.AddRange(d.dialogueSeen);
+            var preset = ReviewMode.BuildPreset(fresh, e, v, out _);
+            preset.version = CurrentVersion;
+            preset.mapId = e.map; preset.spawnId = string.IsNullOrEmpty(e.spawn) ? "start" : e.spawn; preset.hasPos = false;
+            if (!preset.flags.Contains("migrated_v5")) preset.flags.Add("migrated_v5");
+            JsonUtility.FromJsonOverwrite(JsonUtility.ToJson(preset), d);
         }
 
         public static void DeleteAll()

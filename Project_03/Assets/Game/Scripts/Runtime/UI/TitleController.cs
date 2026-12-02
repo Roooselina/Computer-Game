@@ -22,22 +22,43 @@ namespace EW
             var cam = Camera.main;
             if (cam != null) PixelScreen.Ensure().Attach(cam);
             canvas = UIKit.MakeCanvas("TitleCanvas", 5, transform);
-            var title = UIKit.Label(canvas.transform, "Title", "ELECTRIC WORLD: LAST LIGHT", 11, TextAnchor.UpperCenter, UIKit.Accent);
-            title.fontSize = 22;
-            title.rectTransform.offsetMax = new Vector2(0, -70);
-            var sub = UIKit.Label(canvas.transform, "Sub", "일렉트릭 월드: 라스트 라이트", 11, TextAnchor.UpperCenter, UIKit.Ink);
-            sub.rectTransform.offsetMax = new Vector2(0, -104);
-            var band = UIKit.Rect("InfoBand", canvas.transform, new Vector2(0, 0), new Vector2(1, 0), Vector2.zero, new Vector2(0, 26));
-            band.gameObject.AddComponent<Image>().color = new Color(0.03f, 0.03f, 0.06f, 0.85f);
+            AddTitleArt(canvas.transform);
             info = UIKit.Label(canvas.transform, "Info", "", 11, TextAnchor.LowerCenter, UIKit.Ink);
             info.rectTransform.offsetMin = new Vector2(20, 8);
-            info.text = "개발용 임시 그래픽 사용 중 · " + GameInput.Pair(Act.Left, Act.Right) + " 이동  " + GameInput.Label(Act.Jump) + " 점프  " + GameInput.Label(Act.Down) + " 웅크리기  "
-                        + GameInput.Label(Act.Dodge) + " · 대시  " + GameInput.Label(Act.Skill1) + "/" + GameInput.Label(Act.Skill2) + "/" + GameInput.Label(Act.Skill3) + "/" + GameInput.Label(Act.Skill4) + " 기술  "
-                        + GameInput.Label(Act.Interact) + " 조사·결정  " + GameInput.Label(Act.Cancel) + " 취소·일시정지 (설정에서 키 변경)";
             menu = new MenuList(canvas.transform, "Menu", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 1f), new Vector2(0, -6), 130, 18);
             menu.SetItems(new[] { "새 게임", "이어하기", "설정", "종료" }, new[] { true, SaveSystem.HasAnySave, true, true });
-            if (SaveSystem.HasAnySave) { menu.index = 1; menu.Refresh(); }
-            if (AudioManager.I != null) { AudioManager.I.PlayAmbience(null, 0.5f); AudioManager.I.PlayMusic("bgm_title", 1f, 0.6f); }
+            AudioManager.I?.StopAll(0f);
+            SoundDirector.ResetAll(0f);
+        }
+
+        static void AddTitleArt(Transform parent)
+        {
+            var background = Resources.Load<Texture2D>("EW/Title/LastLightTitleBackground");
+            if (background != null)
+                AddArt(parent, "TitleBackground", background, AspectRatioFitter.AspectMode.EnvelopeParent);
+
+            var logo = Resources.Load<Texture2D>("EW/Title/LastLightTitleLogo");
+            if (logo != null)
+            {
+                var lockup = UIKit.Rect("LogoLockup", parent, new Vector2(0.225f, 1f), new Vector2(0.775f, 1f),
+                    new Vector2(0f, -124f), new Vector2(0f, -30f));
+                AddArt(lockup, "EnglishLogo", logo, AspectRatioFitter.AspectMode.FitInParent);
+                return;
+            }
+
+            UIKit.Label(parent, "EnglishLogo", "ELECTRIC WORLD: LAST LIGHT", 22,
+                TextAnchor.UpperCenter, UIKit.Accent).rectTransform.offsetMax = new Vector2(0f, -80f);
+        }
+
+        static void AddArt(Transform parent, string name, Texture2D texture, AspectRatioFitter.AspectMode mode)
+        {
+            var rect = UIKit.Fill(name, parent);
+            var image = rect.gameObject.AddComponent<RawImage>();
+            image.texture = texture;
+            image.raycastTarget = false;
+            var fit = rect.gameObject.AddComponent<AspectRatioFitter>();
+            fit.aspectRatio = texture.width / (float)texture.height;
+            fit.aspectMode = mode;
         }
 
         void Update()

@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 namespace EW
 {
     /// <summary>
-    /// 입력 동작. 키 변경은 동작 단위로 한다 (Docs/INPUT_GUIDE.md).
+    /// 입력 동작. 키 변경은 동작 단위로 한다.
     /// Skill1~4 = Q/E/R/F 직접 슬롯. MenuUp(기본 W)은 사다리·단말·메뉴의 위 이동이다.
     /// </summary>
     public enum Act { Left, Right, Jump, Down, Dodge, Skill1, Skill2, Skill3, Skill4, Interact, Cancel, Skip, MenuUp }
@@ -154,6 +154,14 @@ namespace EW
             if (Context != before) OnContextChanged();
         }
 
+        /// <summary>한 종류의 입력 상태를 모두 닫는다 (조작 복귀 안전장치용).</summary>
+        public static void RemoveContexts(InputCtx c)
+        {
+            var before = Context;
+            stack.RemoveAll(e => e.ctx == c);
+            if (Context != before) OnContextChanged();
+        }
+
         public static void ClearContexts()
         {
             stack.Clear();
@@ -181,10 +189,37 @@ namespace EW
             public static bool Skip;
         }
 
-        /// <summary>자동 테스트용: 켜 두면 대사가 저절로 넘어간다 (선택지는 넘기지 않는다).</summary>
-        public static bool AutoAdvance;
-        /// <summary>녹화·재생 확인용: 0 보다 크면 글자가 다 나온 뒤 이 시간(초)만큼 읽고 넘어간다.</summary>
-        public static float AutoReadDelay;
+        static bool autoAdvance;
+        static float autoReadDelay;
+        /// <summary>
+        /// 자동 테스트용: 켜 두면 대사가 저절로 넘어간다 (선택지는 넘기지 않는다).
+        /// 2026-11-27 4차 1번: 에디터(테스트, 개발 다리)와 빌드 자체 점검에서만 동작한다. 일반 빌드에서는 항상 false.
+        /// 플레이 모드 도메인 리로드가 꺼져 있어 값이 다음 Play 로 남던 문제는 ResetTestHooks 가 Play 시작마다 지운다.
+        /// </summary>
+        public static bool AutoAdvance { get => autoAdvance && TestHooksAllowed; set => autoAdvance = value; }
+        /// <summary>녹화·재생 확인용: 0 보다 크면 글자가 다 나온 뒤 이 시간(초)만큼 읽고 넘어간다. AutoAdvance 와 같은 제한.</summary>
+        public static float AutoReadDelay { get => TestHooksAllowed ? autoReadDelay : 0f; set => autoReadDelay = value; }
+        /// <summary>테스트용 자동 진행을 허용하는 환경: 에디터 또는 빌드 자체 점검(-ewsmoke).</summary>
+        public static bool TestHooksAllowed => Application.isEditor || BuildSmoke.Running;
+
+        /// <summary>테스트·개발 다리가 켜 둔 자동 진행, 가상 입력, 시간 배율을 모두 일반 플레이 값으로 되돌린다.</summary>
+        public static void ResetTestHooks()
+        {
+            autoAdvance = false; autoReadDelay = 0f;
+            Virtual.ReleaseAll(); Virtual.Skip = false;
+            MenuList.ScriptedChoices.Clear();
+            TimeCtl.ClearAll();
+            Time.timeScale = 1f;
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetOnPlayStart()
+        {
+            ResetTestHooks();
+            Game.SkipMapEnterEvents = false;
+            ReviewMode.OnReturnToTitle();
+            SaveSystem.OverrideDirectory = null;
+        }
 
         static Keyboard K => Keyboard.current;
         static Gamepad G => Gamepad.current;

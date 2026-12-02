@@ -1,0 +1,41 @@
+{
+  "atlases": {
+    "a": [
+      "Atlas.png",
+      6,
+      2
+    ]
+  },
+  "sheets": {
+    "MemberA_Cheer": [
+      "a:6",
+      "a:1"
+    ],
+    "MemberA_Down": [
+      "a:7"
+    ],
+    "MemberA_Hurt": [
+      "a:8"
+    ],
+    "MemberA_Idle": [
+      "a:0",
+      "a:1"
+    ],
+    "MemberA_Scared": [
+      "a:9"
+    ],
+    "MemberA_Sit": [
+      "a:10"
+    ],
+    "MemberA_Wait": [
+      "a:11",
+      "a:1"
+    ],
+    "MemberA_Walk": [
+      "a:2",
+      "a:3",
+      "a:4",
+      "a:5"
+    ]
+  }
+}

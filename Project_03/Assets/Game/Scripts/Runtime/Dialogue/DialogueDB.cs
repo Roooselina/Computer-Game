@@ -10,7 +10,9 @@ namespace EW
     /// pos = "L"/"R" (생략 시 화자 기본 위치), hide = true 이면 이 줄부터 스탠딩을 모두 숨긴다 (컷신 동작이 가려질 때).
     /// wait = 이 줄을 띄우기 전 침묵(초). added = GDD 원문에 없는 연결용 대사.
     /// </summary>
-    [Serializable] public class DLine { public string s; public string t; public bool added; public string e; public string p; public string pos; public bool hide; public float wait; }
+    [Serializable] public class DLine { public string s; public string t; public bool added; public string e; public string p; public string pos; public bool hide; public float wait;
+        // 2026-11-26 지문 박자 (Tools/stage_directions.py): beat 은 대화창에 쓰지 않고 효과음, 모션, 흔들림으로 실행. goal 은 화면 위 목표 표시, toast 는 알림.
+        public bool beat, goal, toast; public string sfx; public string act; public float shake; public float beatTime; }
     [Serializable] public class DEntry { public string id; public string src; public DLine[] lines; public string[] choices; }
     [Serializable] public class DBubble { public string id; public string cond; public string who; public string map; public string need; public DLine[] lines; }
     [Serializable] public class DDoc { public string id; public string title; public string body; public bool added; }

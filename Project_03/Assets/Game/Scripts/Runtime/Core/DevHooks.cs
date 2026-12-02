@@ -146,6 +146,33 @@ namespace EW
             b.DebugForceGrab();
         }
 
+        /// <summary>
+        /// 2026-11-27 5차 6번: 맵 도착 사건 없이 그 맵만 본다 (마지막 맵처럼 들어오자마자 엔딩이 도는 맵의 스크린샷).
+        /// Temp/EWBridge/probe.txt 에 "맵ID [x]" 를 적는다. 개발 저장 폴더만 쓴다.
+        /// </summary>
+        public static void ShotMapQuiet() { DevSave(); Run(ShotMapQuietCo()); }
+        static IEnumerator ShotMapQuietCo()
+        {
+            yield return WaitGame(); var g = Game.I;
+            string map = "M46"; float x = -1f;
+            try
+            {
+                var parts = System.IO.File.ReadAllText(System.IO.Path.Combine(Application.dataPath, "../Temp/EWBridge/probe.txt")).Trim().Split(' ');
+                map = parts[0];
+                if (parts.Length > 1) x = float.Parse(parts[1], System.Globalization.CultureInfo.InvariantCulture);
+            }
+            catch { }
+            Game.SkipMapEnterEvents = true;
+            g.HardReset();
+            if (g.State == null) g.SetState(new GameState(SaveData.NewGame(), g.Db));
+            g.GoToMap(map, "start");
+            for (float t = 0; t < 8f && (g.Loading || g.CurrentMapId != map); t += Time.unscaledDeltaTime) yield return null;
+            g.UI.SetFade(0f);
+            if (x >= 0 && g.Player != null) g.Player.Teleport(new Vector2(x, g.Player.transform.position.y));
+            yield return new WaitForSecondsRealtime(2f);
+            Game.SkipMapEnterEvents = false;
+        }
+
         public static void ShotMapAt() { Run(ShotMapAtCo()); }
         static IEnumerator ShotMapAtCo()
         {
@@ -163,6 +190,14 @@ namespace EW
             g.Player.Teleport(new Vector2(x, y < 0 ? g.Player.transform.position.y : y));
         }
 
+        /// <summary>2026-11-27 4차 5번: ShotMapAt 과 같지만 경보를 끈다 (붉은 경보 빛 없이 배경 색 확인).</summary>
+        public static void ShotMapCalm() { Run(ShotMapCalmCo()); }
+        static IEnumerator ShotMapCalmCo()
+        {
+            yield return ShotMapAtCo();
+            var g = Game.I; if (g != null && g.State != null) { g.State.Set(Facility.AlarmFlag, false); g.State.Set("lab_alarm", false); }
+        }
+
         /// <summary>C06: 베넬 복도 (만남 연출 건너뛰고 대결 시작).</summary>
         public static void ShotC06() { Run(ShotC06Co()); }
         static IEnumerator ShotC06Co()
@@ -174,6 +209,73 @@ namespace EW
         }
 
         public static void AutoAdvance(bool on) { GameInput.AutoAdvance = on; }
+
+        /// <summary>
+        /// 2026-11-27 4차 7번: 크레딧을 화면 비율별(16:9, 16:10, 21:9)로 렌더 텍스처에 그려 진행률 0/25/50/75/100% 를 PNG 로 남긴다.
+        /// Temp/EWBridge/credits_비율_퍼센트.png. 텍스트가 실제로 올라가는지 (보이는 밝은 픽셀의 세로 위치) 를 credits_shots.txt 에 적는다.
+        /// </summary>
+        public static void CreditsAspectShots() { Run(CreditsAspectShotsCo()); }
+        static IEnumerator CreditsAspectShotsCo()
+        {
+            yield return WaitGame();
+            var dir = System.IO.Path.Combine(Application.dataPath, "../Temp/EWBridge");
+            var log = new System.Text.StringBuilder();
+            foreach (var (name, w, h) in new[] { ("16x9", 1280, 720), ("16x10", 1280, 800), ("21x9", 1680, 720) })
+            {
+                var rtex = new RenderTexture(w, h, 24);
+                var camGo = new GameObject("CreditsShotCam"); var cam = camGo.AddComponent<Camera>();
+                cam.orthographic = true; cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Color.magenta; cam.targetTexture = rtex; cam.cullingMask = 1 << 5;
+                var canvas = EndingScreens.BuildCredits(null, cam);
+                canvas.gameObject.layer = 5; foreach (Transform t in canvas.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = 5;
+                yield return null;
+                foreach (var pct in new[] { 0, 25, 50, 75, 100 })
+                {
+                    EndingScreens.SetCreditsProgress(canvas, pct / 100f);
+                    Canvas.ForceUpdateCanvases();
+                    cam.Render();
+                    var prev = RenderTexture.active; RenderTexture.active = rtex;
+                    var tex = new Texture2D(w, h, TextureFormat.RGB24, false); tex.ReadPixels(new Rect(0, 0, w, h), 0, 0); tex.Apply();
+                    RenderTexture.active = prev;
+                    System.IO.File.WriteAllBytes(System.IO.Path.Combine(dir, "credits_" + name + "_" + pct + ".png"), tex.EncodeToPNG());
+                    int minY = -1, maxY = -1;
+                    for (int y = 0; y < h; y += 2) for (int x = 0; x < w; x += 4) { var c = tex.GetPixel(x, y); if (c.r > 0.5f && c.g > 0.5f) { if (minY < 0) minY = y; maxY = y; break; } }
+                    log.AppendLine(name + " " + pct + "% bright rows " + (minY < 0 ? "none" : minY + ".." + maxY) + " of " + h);
+                    Object.Destroy(tex);
+                    yield return null;
+                }
+                Object.Destroy(canvas.gameObject); Object.Destroy(camGo); rtex.Release();
+            }
+            System.IO.File.WriteAllText(System.IO.Path.Combine(dir, "credits_shots.txt"), log.ToString());
+            Debug.Log("[EW] 크레딧 비율별 스크린샷\n" + log);
+        }
+
+        /// <summary>
+        /// 2026-11-26 장면 확인용 (개발 저장 폴더만 쓴다): Temp/EWBridge/probe.txt 에 "검수사건id [x 또는 -] [ally|apart|downed] [read초]" 를 적고
+        /// rec 또는 shot 으로 부른다. 그 사건의 검수 프리셋으로 맵에 들어가고 대사는 자동으로 넘어간다. x 를 주면 도입 뒤 그 위치로 옮긴다.
+        /// </summary>
+        public static void PlayPreset() { DevSave(); Run(PlayPresetCo()); }
+        static IEnumerator PlayPresetCo()
+        {
+            yield return WaitGame(); var g = Game.I;
+            var parts = System.IO.File.ReadAllText(System.IO.Path.Combine(Application.dataPath, "../Temp/EWBridge/probe.txt")).Trim().Split(' ');
+            WorldLayout.Event e = null;
+            foreach (var x in WorldLayout.I.Events) if (x.id == parts[0]) e = x;
+            if (e == null) { Debug.LogError("[EW] 없는 검수 사건 " + parts[0]); yield break; }
+            var d = ReviewMode.BuildPreset(SaveData.NewGame(), e, parts.Length > 2 ? parts[2] : "ally", out _);
+            g.State = new GameState(d, g.Db);
+            GameInput.AutoAdvance = true;
+            MenuList.ScriptedChoices.Clear(); for (int i = 0; i < 8; i++) MenuList.ScriptedChoices.Enqueue(0);   // 선택지는 첫 항목
+            GameInput.AutoReadDelay = parts.Length > 3 ? float.Parse(parts[3], System.Globalization.CultureInfo.InvariantCulture) : 0.7f;
+            g.GoToMap(e.map, string.IsNullOrEmpty(e.spawn) ? "start" : e.spawn);
+            if (!string.IsNullOrEmpty(e.run)) g.StartCoroutine(ReviewMode.RunAfter(g, e.map, e.run));
+            float t = 0;
+            while ((g.CurrentMapId != e.map || g.Loading || g.Player == null) && t < 20) { t += Time.unscaledDeltaTime; yield return null; }
+            if (parts.Length > 1 && parts[1] != "-")
+            {
+                while (g.InEvent && t < 60) { t += Time.unscaledDeltaTime; yield return null; }
+                if (g.Player != null) g.Player.Teleport(new Vector2(float.Parse(parts[1], System.Globalization.CultureInfo.InvariantCulture), g.Player.transform.position.y));
+            }
+        }
 
         public static string Probe()
         {
@@ -222,15 +324,6 @@ namespace EW
             return "pos=" + (Vector2)g.Player.transform.position + " all=" + Interactable.All.Count + " sw=" + Object.FindObjectsByType<ArenaSwitch>().Length + " " + ProbeInteract() + " | user=" + (ArenaSwitch.User != null ? ArenaSwitch.User.GetType().Name : "null") + " ev=" + g.InEvent + " cut=" + Cutscene.Running;
         }
 
-        public static string DebugLacProbe()
-        {
-            var b = Object.FindAnyObjectByType<LacrimosaBoss>(); var g = Game.I;
-            if (b == null) return "no boss";
-            if (b.State != LacrimosaBoss.LState.Stopped) { b.SetMixer(2, true, true, 2); return "mixer set; state=" + b.State + " fb=" + b.Feedback; }
-            g.Player.Teleport((Vector2)b.transform.position + Vector2.left * 1.0f);
-            return "talkOpen=" + b.TalkOpen + " " + ProbeInteract();
-        }
-
         public static string Status()
         {
             var g = Game.I; if (g == null || g.State == null) return "no game";
@@ -259,105 +352,6 @@ namespace EW
             System.IO.Directory.CreateDirectory(dir);
             g.StartCoroutine(Recorder(dir, 0.25f));
             StartOpeningDemo();
-        }
-
-        /// <summary>녹화: 정전된 실험실 첫 조작부터 C02 탈출까지 (Temp/EWRec, 4fps JPG).</summary>
-        public static void StartLabDemoRecorded()
-        {
-            DevSave(); var g = Game.Ensure();
-            string dir = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Temp/EWRec"));
-            if (System.IO.Directory.Exists(dir)) System.IO.Directory.Delete(dir, true);
-            System.IO.Directory.CreateDirectory(dir);
-            try { System.IO.File.Delete(StealthDemo.OutFile); } catch { }
-            g.StartCoroutine(Recorder(dir, 0.25f));
-            StealthDemo.StartFromLab();
-        }
-
-        /// <summary>녹화: 첫 조작부터 베넬 협상까지 전체 (시간 측정용).</summary>
-        public static void StartFullDemoRecorded()
-        {
-            DevSave(); var g = Game.Ensure();
-            string dir = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Temp/EWRec"));
-            if (System.IO.Directory.Exists(dir)) System.IO.Directory.Delete(dir, true);
-            System.IO.Directory.CreateDirectory(dir);
-            try { System.IO.File.Delete(StealthDemo.OutFile); } catch { }
-            g.StartCoroutine(Recorder(dir, 0.25f));
-            StealthDemo.StartFromLab();
-        }
-
-        /// <summary>녹화: 타이틀 새 게임부터 시연 끝까지 전체 자동 재생 (Temp/EWRec 4fps, 시간 기록 Temp/EWBridge/demo.txt).</summary>
-        public static void StartWholeDemoRecorded()
-        {
-            DevSave(); var g = Game.Ensure();
-            string dir = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Temp/EWRec"));
-            if (System.IO.Directory.Exists(dir)) System.IO.Directory.Delete(dir, true);
-            System.IO.Directory.CreateDirectory(dir);
-            try { System.IO.File.Delete(StealthDemo.OutFile); } catch { }
-            try { System.IO.File.Delete(System.IO.Path.Combine(Application.dataPath, "../Temp/EWBridge/cuts.txt")); } catch { }
-            g.StartCoroutine(Recorder(dir, 0.25f));
-            StealthDemo.StartFull();
-        }
-
-        /// <summary>
-        /// 4~6장 자동 진행: 승강장 세이브 복사본으로 이어하기 → 7장 수용동 연결문까지 (Temp/EWBridge/ch46.txt 로 분기 선택).
-        /// 녹화 Temp/EWRec (4fps), 기록 Temp/EWBridge/demo.txt. 사용자 저장은 읽기만 한다.
-        /// </summary>
-        public static void StartCh46Recorded()
-        {
-            DevSave(); var g = Game.Ensure();
-            string dir = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Temp/EWRec"));
-            if (System.IO.Directory.Exists(dir)) System.IO.Directory.Delete(dir, true);
-            System.IO.Directory.CreateDirectory(dir);
-            try { System.IO.File.Delete(System.IO.Path.Combine(Application.dataPath, "../Temp/EWBridge/cuts.txt")); } catch { }
-            Ch46Demo.ReadConfig();
-            g.StartCoroutine(Recorder(dir, 0.25f));
-            g.StartCoroutine(Ch46Demo.Run(g));
-        }
-
-        /// <summary>7~11장 자동 진행: 배치 데이터의 사건 프리셋(기본 ch7_release_before)에서 엔딩까지 (녹화).</summary>
-        public static void StartCh711Recorded()
-        {
-            DevSave(); var g = Game.Ensure();
-            string dir = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Temp/EWRec"));
-            if (System.IO.Directory.Exists(dir)) System.IO.Directory.Delete(dir, true);
-            System.IO.Directory.CreateDirectory(dir);
-            try { System.IO.File.Delete(System.IO.Path.Combine(Application.dataPath, "../Temp/EWBridge/cuts.txt")); } catch { }
-            Ch46Demo.ReadConfig();
-            EndingScreens.EndingTestMode = true;
-            g.StartCoroutine(Recorder(dir, 0.25f));
-            g.StartCoroutine(Ch711Co(g));
-        }
-
-        static IEnumerator Ch711Co(Game g) { yield return Ch711Demo.StartFromPreset(g); yield return Ch711Demo.Run(g); }
-
-        /// <summary>새 게임 → 오프닝·1~3장 → 승강장 → 4~6장 → 7~11장 → 엔딩까지 한 번에 (정상 출구·사건만, 녹화 2초 간격).</summary>
-        public static void StartGameToEndRecorded()
-        {
-            DevSave(); var g = Game.Ensure();
-            string dir = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Temp/EWRec"));
-            if (System.IO.Directory.Exists(dir)) System.IO.Directory.Delete(dir, true);
-            System.IO.Directory.CreateDirectory(dir);
-            try { System.IO.File.Delete(StealthDemo.OutFile); } catch { }
-            try { System.IO.File.Delete(System.IO.Path.Combine(Application.dataPath, "../Temp/EWBridge/cuts.txt")); } catch { }
-            Ch46Demo.ReadConfig(); Ch46Demo.Through = true; Ch46Demo.FromCurrent = true;
-            EndingScreens.EndingTestMode = true;
-            StealthDemo.After = gg => Ch46Demo.Run(gg);
-            g.StartCoroutine(Recorder(dir, 2f));
-            StealthDemo.StartFull();
-        }
-
-        /// <summary>4~6장 자동 진행 (녹화 없음, 빠른 확인용).</summary>
-        public static void StartCh46()
-        {
-            DevSave(); var g = Game.Ensure();
-            Ch46Demo.ReadConfig();
-            g.StartCoroutine(Ch46Demo.Run(g));
-        }
-
-        public static void StartLabDemo()
-        {
-            try { System.IO.File.Delete(StealthDemo.OutFile); } catch { }
-            StealthDemo.StartFromLab();
         }
 
         static IEnumerator Recorder(string dir, float interval)
@@ -415,7 +409,6 @@ namespace EW
             g.NewGame();
             yield return Until(() => g.CurrentMapId == "C01" && g.State.Has("op_tank_done") && !Cutscene.Running && g.FieldInputAllowed);
             yield return new WaitForSeconds(1.0f);
-            yield return StealthDemo.Run(g);
             GameInput.AutoReadDelay = 0;
             Debug.Log("[EW] 자동 재생 끝: " + Status());
         }

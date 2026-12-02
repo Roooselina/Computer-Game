@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "\uC0DD\uC874\uC790"
   controller: {fileID: 9100000, guid: ca62182d33331af4f8aa2c5d9b8b4236, type: 2}
   defaultSprite: {fileID: 5466057837258254443, guid: 95fd226382172e140a4a8874344a9e50, type: 3}
-  facesRight: 0
+  facesRight: 1
   flipForLeft: 1
   leftController: {fileID: 0}
   height: 1.45

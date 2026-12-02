@@ -97,7 +97,7 @@ namespace EW.Tests
         [UnityTest]
         public IEnumerator DoubleTapDash_ActualPlayer_DirectionCooldownAndContext()
         {
-            yield return StartAt("C03", "start", st=>st.Set("c3_enter_said"));
+            yield return StartAt("M20", "start", st=>st.Set("f_light_on"));
             var p=G.Player;
             foreach(var e in UnityEngine.Object.FindObjectsByType<Guard>()) UnityEngine.Object.Destroy(e.gameObject);
             p.Teleport(new Vector2(3,p.transform.position.y)); p.ResetCombatTimers();
@@ -132,7 +132,7 @@ namespace EW.Tests
         [UnityTest]
         public IEnumerator DoubleTapKeyboard_RealEdges_NoShiftOrRepeat_FocusAndTeleportReset()
         {
-            yield return StartAt("C03","start");
+            yield return StartAt("M20","start",st=>st.Set("f_light_on"));
             var p=G.Player;p.ResetCombatTimers();p.Teleport(new Vector2(10,p.transform.position.y));
             foreach(var guard in UnityEngine.Object.FindObjectsByType<Guard>()) UnityEngine.Object.Destroy(guard.gameObject);
             var settings=UnityEngine.InputSystem.InputSystem.settings;
@@ -180,7 +180,7 @@ namespace EW.Tests
         [UnityTest]
         public IEnumerator PixelSamples_ActualTilemaps_OriginalLu_CollisionAndIndependentParallax()
         {
-            yield return StartAt("C03","start");
+            yield return StartAt("M20","start",st=>st.Set("f_light_on"));
             UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode("Assets/Game/Art/PixelSamples/Tests/PixelConnectionTest.unity",new LoadSceneParameters(LoadSceneMode.Single));
             yield return Until(()=>G.Map!=null&&G.Map.mapId=="ART_TEST"&&G.Player!=null,10,"pixel sample scene");
             yield return Frames(8);
@@ -221,7 +221,7 @@ namespace EW.Tests
         [UnityTest]
         public IEnumerator Space_InteractionConsumesJump_HeightAndWallRejectTargets()
         {
-            yield return StartAt("C03","start");var p=G.Player;
+            yield return StartAt("M20","start",st=>st.Set("f_light_on"));var p=G.Player;
             yield return Until(()=>p.Grounded,3,"지상");
             var go=new GameObject("InteractionProbe");go.transform.position=p.transform.position+Vector3.right*0.45f;
             var target=go.AddComponent<TestInteraction>();target.promptText="조사";
@@ -240,7 +240,7 @@ namespace EW.Tests
         [UnityTest]
         public IEnumerator Venelle_PressureAttackHasReachableSafeZone_AndNoExitDoorBlock()
         {
-            yield return StartAt("C06","start",gs=>gs.Set("c3_boss_intro"));
+            yield return StartAt("C02","start",gs=>gs.Set("c3_boss_intro"));
             var b=Find<VenelleBoss>();var p=G.Player;
             Assert.That(GameObject.Find("BackDoorBlock"),Is.Null,"물리 진행문 제거");
             b.TakeHit(Mathf.CeilToInt(ActionTuning.I.venelle.hp*0.6f),0,p.transform.position,"test");
@@ -254,6 +254,7 @@ namespace EW.Tests
         }
 
         // ================================================================ 1. 입력: Space 점프 / J 조사 / Q·W 즉시 사용 / W 와 사다리 분리 / 대화 종료 J 가 다음 조사로 새지 않음
+        [Ignore("2026-11-25 스토리 재구성: 이 검사가 쓰던 CCTV 와 경비 맵(C02 잠입 구간, C03)이 삭제됐다. 단계 3 잠입 메카닉(M50, M27)과 함께 새 맵으로 옮긴다.")]
         [UnityTest]
         public IEnumerator Input_SpaceContext_QERF_WSLadder_ADExit()
         {
@@ -323,6 +324,7 @@ namespace EW.Tests
         }
 
         // ================================================================ 2. 엄폐: 고체 상자(발판)와 전경 엄폐물(뒤에 숨기) 분리, 숨으면 CCTV 판정에서 빠짐
+        [Ignore("2026-11-25 스토리 재구성: 이 검사가 쓰던 CCTV 와 경비 맵(C02 잠입 구간, C03)이 삭제됐다. 단계 3 잠입 메카닉(M50, M27)과 함께 새 맵으로 옮긴다.")]
         [UnityTest]
         public IEnumerator Cover_ForegroundHideSpotHidesFromCctv_SolidCrateBlocks()
         {
@@ -355,6 +357,7 @@ namespace EW.Tests
         }
 
         // ================================================================ 3. 발각: CCTV 신고 → 경비가 실제로 달려와 추적·공격 / 시야를 끊으면 수색 후 복귀
+        [Ignore("2026-11-25 스토리 재구성: 이 검사가 쓰던 CCTV 와 경비 맵(C02 잠입 구간, C03)이 삭제됐다. 단계 3 잠입 메카닉(M50, M27)과 함께 새 맵으로 옮긴다.")]
         [UnityTest]
         public IEnumerator Detection_CctvCallsGuardWhoChasesAndAttacks_BreakingSightEndsChase()
         {
@@ -379,6 +382,7 @@ namespace EW.Tests
         }
 
         /// <summary>경비가 없는 구역: CCTV 가 신고하면 화면 밖 출입구에서 지원 드론이 온다 (맵당 최대 2대).</summary>
+        [Ignore("2026-11-25 스토리 재구성: 이 검사가 쓰던 CCTV 와 경비 맵(C02 잠입 구간, C03)이 삭제됐다. 단계 3 잠입 메카닉(M50, M27)과 함께 새 맵으로 옮긴다.")]
         [UnityTest]
         public IEnumerator Detection_NoGuardZone_BackupDroneComesFromOffscreen_Limited()
         {
@@ -399,14 +403,6 @@ namespace EW.Tests
         }
 
         // ================================================================ 4. 시설 경보: 탈출 뒤 ~ 베넬 등장까지
-        [UnityTest]
-        public IEnumerator FacilityAlarm_LastsFromEscapeUntilVenelle()
-        {
-            yield return StartAt("C04", "start");
-            Assert.That(Facility.AlarmOn, Is.True, "탈출 뒤 이동 중 경보 유지");
-            yield return StartAt("C06", "start", gs => gs.Set("c3_boss_intro"));
-            Assert.That(Facility.AlarmOn, Is.False, "베넬이 나타난 뒤 끝남");
-        }
 
         // ================================================================ 5. 컷신 스킵 종료 상태 + 선택지는 스킵으로 확정되지 않음
         [UnityTest]
@@ -530,7 +526,7 @@ namespace EW.Tests
         {
             // 정상 진입 (대사는 자동으로 넘김)
             GameInput.AutoAdvance = true;
-            yield return StartAt("C06", "start", null, true);
+            yield return StartAt("C02", "start", null, true);
             GameInput.AutoAdvance = false;
             var boss = Find<VenelleBoss>();
             Assert.That(boss.State, Is.EqualTo(VenelleBoss.VState.DashWindup));
@@ -544,7 +540,7 @@ namespace EW.Tests
             // 건너뛰기 진입 (Enter): 같은 시작 상태
             if (Game.I != null) UnityEngine.Object.DestroyImmediate(Game.I.gameObject);
             GameInput.Virtual.Skip = true;
-            yield return StartAt("C06", "start", gs => { }, true);
+            yield return StartAt("C02", "start", gs => { }, true);
             GameInput.Virtual.Skip = false;
             boss = Find<VenelleBoss>();
             Assert.That(Cutscene.LastSkipped, Is.True);
@@ -557,11 +553,10 @@ namespace EW.Tests
         [UnityTest]
         public IEnumerator Venelle_GrabHoldsByCollar_PausesHazards_SingleDamage_ThenThrowWithProtection()
         {
-            yield return StartAt("C06", "start", gs => gs.Set("c3_boss_intro"));
+            yield return StartAt("C02", "start", gs => gs.Set("c3_boss_intro"));
             var boss = Find<VenelleBoss>(); var p = G.Player;
             boss.transform.position = new Vector3(p.transform.position.x + 0.8f, boss.transform.position.y);
             int hp0 = G.State.D.lu.hp;
-            MenuList.ScriptedChoices.Enqueue(1);   // '나가려는 거야'
             GameInput.AutoReadDelay = 0.6f;
             boss.DebugForceGrab();
             yield return Until(() => G.UI.dialogue.Open, 5, "잡기 대화");
@@ -584,44 +579,11 @@ namespace EW.Tests
         }
 
         // ================================================================ 9. 분기: 협상 성공 / 제압 후 살림 / 죽임 — 각각 진행이 막히지 않고 상태가 맞다
-        [UnityTest]
-        public IEnumerator Venelle_NegotiationNeedsSeveralTalks_RepeatGivesNoGain()
-        {
-            yield return StartAt("C06", "start", gs => gs.Set("c3_boss_intro"));
-            var boss = Find<VenelleBoss>();
-            Hazard.ForcePause = true;
-            GameInput.AutoAdvance = true;
-            MenuList.ScriptedChoices.Enqueue(0);  // 나가려는 거야 (신뢰 +2)
-            yield return G.RunEvent(StoryEvents.VenelleTalk(G, boss));
-            Assert.That(G.State.Has("c3_boss_done"), Is.False, "한 번의 선택으로 끝나지 않는다");
-            int trust = VenelleMind.Trust;
-            MenuList.ScriptedChoices.Enqueue(0);  // 같은 말 반복
-            yield return G.RunEvent(StoryEvents.VenelleTalk(G, boss));
-            Assert.That(VenelleMind.Trust, Is.EqualTo(trust), "반복해도 무한히 오르지 않는다");
-            MenuList.ScriptedChoices.Enqueue(2);  // 자극 (역효과)
-            yield return G.RunEvent(StoryEvents.VenelleTalk(G, boss));
-            Assert.That(VenelleMind.Threat, Is.GreaterThan(5), "역효과");
-            Assert.That(G.State.Has("c3_boss_done"), Is.False, "역효과 한 번으로 초기화·실패 없음");
-            MenuList.ScriptedChoices.Enqueue(1);  // 왜 찾아
-            yield return G.RunEvent(StoryEvents.VenelleTalk(G, boss));
-            MenuList.ScriptedChoices.Enqueue(3);  // 손을 내림
-            yield return G.RunEvent(StoryEvents.VenelleTalk(G, boss));
-            // 위협이 아직 높으면 계속 싸운다. 시간이 지나 위협이 내려간 뒤 다시 손을 내리면… (반복 효과 없음) → 행동(분전함)으로 증명
-            if (!VenelleMind.WillStop) { G.State.Set("v_junction_live"); Find<JunctionHazard>().Jam(1f); VenelleMind.AddThreat(-3); }
-            MenuList.ScriptedChoices.Enqueue(1);
-            MenuList.ScriptedChoices.Enqueue(0);   // 휴식: 같이 가자 (초콜릿이 없으므로 초콜릿 질문 없음)
-            G.RunEvent(StoryEvents.VenelleTalk(G, boss));
-            yield return Until(() => G.State.Has("c3_boss_done") || G.CurrentMapId == "M15", 40, "협상 성립");
-            Assert.That(G.State.Has("c3_negotiated"), Is.True);
-            yield return Until(() => G.CurrentMapId == "M15" && !G.Loading, 30, "휴식 장소");
-            GameInput.AutoAdvance = false;
-            Hazard.ForcePause = false;
-        }
 
         [UnityTest]
         public IEnumerator Venelle_DefeatThenKill_DeadState_NoCompanionScenes_RouteOpen_SaveKeeps()
         {
-            yield return StartAt("C06", "start", gs => gs.Set("c3_boss_intro"));
+            yield return StartAt("C02", "start", gs => gs.Set("c3_boss_intro"));
             var boss = Find<VenelleBoss>(); var p = G.Player;
             boss.DebugDamage(999);
             Assert.That(boss.State, Is.EqualTo(VenelleBoss.VState.Downed), "바로 죽지 않고 쓰러짐");
@@ -640,105 +602,66 @@ namespace EW.Tests
             MenuList.ScriptedChoices.Enqueue(0);
             GameInput.AutoAdvance = true;
             yield return Until(() => G.State.Has("c3_boss_done") && !G.InEvent, 20, "처치 장면");
-            Assert.That(G.State.D.venelleState, Is.EqualTo("dead"));
-            Assert.That(G.State.Has("venelle_dead"), Is.True);
-            Assert.That(G.State.Has("c3_to_rest"), Is.False, "휴식·초콜릿 장면 없음");
+            Assert.That(G.State.D.venelleState, Is.EqualTo("downed"), "처치: 쓰러져 움직이지 않음 (7장에서 다시 나타난다)");
+            Assert.That(G.State.Has("c3_killed"), Is.True);
+            Assert.That(G.State.Has("c1_done"), Is.True);
+            Assert.That(G.State.Has("d_to_box"), Is.False, "상자 장면 없음");
             Assert.That(G.Companion, Is.Null);
-            p.Teleport(new Vector2(5.1f,p.transform.position.y));
-            GameInput.Virtual.Hold(Act.Left,true);yield return Secs(0.72f);GameInput.Virtual.Hold(Act.Left,false);
-            Assert.That(p.transform.position.x,Is.LessThan(3.3f),"전투 후 왼쪽 문 자리 통과");
-            // 저장·불러오기 후에도 유지
+            // 저장, 불러오기 후에도 유지
             G.SaveNow("test", false);
             Assert.That(SaveSystem.TryLoad(out var loaded, out _), Is.EqualTo(SaveSystem.LoadResult.Ok));
-            Assert.That(loaded.venelleState, Is.EqualTo("dead"));
-            // 주 경로 계속: 오른쪽 출구가 열려 있다
-            G.GoToMap("M13", "start");
-            yield return Until(() => G.CurrentMapId == "M13" && !G.Loading, 20, "다음 맵");
+            Assert.That(loaded.venelleState, Is.EqualTo("downed"));
+            // 주 경로 계속: 상자가 있는 방 → 승강장 복도
             G.GoToMap("M15", "start");
-            yield return Until(() => G.CurrentMapId == "M15" && !G.Loading && !G.InEvent, 20, "휴게실 (휴식 없음)");
-            Assert.That(G.State.Has("c3_rest_done"), Is.False);
+            yield return Until(() => G.CurrentMapId == "M15" && !G.Loading && !G.InEvent, 20, "상자가 있는 방 (장면 없음)");
+            G.GoToMap("M48", "start");
+            yield return Until(() => G.CurrentMapId == "M48" && !G.Loading && !G.InEvent, 30, "승강장 복도");
+            Assert.That(G.State.Has("e_alarm"), Is.True);
             GameInput.AutoAdvance = false;
         }
 
-        [UnityTest]
-        public IEnumerator Venelle_DefeatThenSpare_RestChocolateOnce_JoinOrApart_FirstWireOnce()
-        {
-            yield return StartAt("C06", "start", gs => { gs.Set("c3_boss_intro"); gs.AddItem("chocolate"); });
-            var boss = Find<VenelleBoss>(); var p = G.Player;
-            boss.DebugDamage(999);
-            p.Teleport(new Vector2(boss.transform.position.x - 1.2f, boss.transform.position.y));
-            GameInput.AutoAdvance = true;
-            MenuList.ScriptedChoices.Enqueue(1);   // 죽이지 않는다
-            MenuList.ScriptedChoices.Enqueue(0);   // 초콜릿 건넴
-            MenuList.ScriptedChoices.Enqueue(0);   // 출구까지 같이
-            yield return G.RunEvent(StoryEvents.VenelleDownedChoice(G, boss));
-            yield return Until(() => G.CurrentMapId == "M15" && G.State.Has("c3_rest_done") && !G.InEvent, 60, "휴식 장면 끝");
-            Assert.That(G.State.Has("venelle_spared"), Is.True);
-            Assert.That(G.State.Count("chocolate"), Is.EqualTo(0), "초콜릿 한 번 소비");
-            Assert.That(G.State.Has("gave_chocolate"), Is.True);
-            int trust = VenelleMind.Trust;
-            Assert.That(G.State.D.venelleState, Is.EqualTo("ally"), "경계 속 대화 뒤 임시 동행");
-            Assert.That(G.Companion, Is.Not.Null);
-            // 첫 전선 동행: 한 번만 대사, 함께 도착
-            var line = UnityEngine.Object.FindObjectsByType<PowerLine>().OrderBy(l => l.transform.position.x).First();
-            p = G.Player;
-            p.Teleport(line.transform.position);
-            G.Companion.PlaceBehindPlayer();
-            yield return Secs(0.3f);
-            yield return G.RunEvent(StoryEvents.WireTravel(G, line));
-            Assert.That(G.State.Has("wire_duo_done"), Is.True);
-            Assert.That(Vector2.Distance(G.Companion.transform.position, p.transform.position), Is.LessThan(1.6f), "동료가 반대편에 남지 않는다");
-            Assert.That(G.Companion.View.sr.enabled, Is.True);
-            int seenCount = G.State.D.dialogueSeen.Count(x => x == "w_first_1");
-            var back = line.exit.GetComponent<PowerLine>();
-            yield return G.RunEvent(StoryEvents.WireTravel(G, back));
-            Assert.That(G.State.D.dialogueSeen.Count(x => x == "w_first_1"), Is.EqualTo(seenCount), "두 번째부터 대사 반복 없음");
-            Assert.That(Vector2.Distance(G.Companion.transform.position, p.transform.position), Is.LessThan(1.6f));
-            Assert.That(VenelleMind.Trust, Is.EqualTo(trust), "반복 대화·이동으로 신뢰가 오르지 않는다");
-            GameInput.AutoAdvance = false;
-        }
 
-        [UnityTest]
-        public IEnumerator Venelle_SpareButGoAlone_ApartStateConsistent()
-        {
-            yield return StartAt("C06", "start", gs => gs.Set("c3_boss_intro"));
-            var boss = Find<VenelleBoss>(); var p = G.Player;
-            boss.DebugDamage(999);
-            p.Teleport(new Vector2(boss.transform.position.x - 1.2f, boss.transform.position.y));
-            GameInput.AutoAdvance = true;
-            MenuList.ScriptedChoices.Enqueue(1);   // 죽이지 않는다
-            MenuList.ScriptedChoices.Enqueue(1);   // 혼자 간다
-            yield return G.RunEvent(StoryEvents.VenelleDownedChoice(G, boss));
-            yield return Until(() => G.CurrentMapId == "M15" && G.State.Has("c3_rest_done") && !G.InEvent, 60, "휴식 끝");
-            Assert.That(G.State.D.venelleState, Is.EqualTo("apart"));
-            Assert.That(G.Companion, Is.Null);
-            Assert.That(G.State.Has("venelle_bench"), Is.True, "벤치에 남아 있다");
-            var line = UnityEngine.Object.FindObjectsByType<PowerLine>().OrderBy(l => l.transform.position.x).First();
-            G.Player.Teleport(line.transform.position);
-            yield return Secs(0.2f);
-            yield return G.RunEvent(StoryEvents.WireTravel(G, line));
-            Assert.That(G.State.Has("wire_duo_done"), Is.False, "혼자 이동 (동행 장면 없음)");
-            GameInput.AutoAdvance = false;
-        }
 
         // ================================================================ 10. 재시도 뒤 분기 상태 유지
+
+        // ================================================================ 9. 분기 (2026-11-25, Notes D): 살림 → 상자 장면 → 초콜릿(동료) / 도망(혼자)
         [UnityTest]
-        public IEnumerator Retry_KeepsNegotiationState()
+        public IEnumerator Venelle_Spare_BoxScene_ChocolateJoins_OrFleeAlone()
         {
-            yield return StartAt("C06", "start", gs => gs.Set("c3_boss_intro"));
-            var boss = Find<VenelleBoss>();
-            Hazard.ForcePause = true; GameInput.AutoAdvance = true;
-            MenuList.ScriptedChoices.Enqueue(0);
-            yield return G.RunEvent(StoryEvents.VenelleTalk(G, boss));
-            int trust = VenelleMind.Trust;
-            G.Checkpoint("test_cp");
-            Hazard.ForcePause = false; GameInput.AutoAdvance = false;
-            var p = G.Player;
-            G.State.D.lu.hp = 1; p.ResetCombatTimers();
-            p.Hurt(50, (Vector2)p.transform.position + Vector2.right);
-            yield return Until(() => G.Player != null && G.Player != p && !G.Loading && G.FieldInputAllowed, 20, "재시도");
-            Assert.That(VenelleMind.Trust, Is.EqualTo(trust), "재시도 뒤에도 협상 상태 유지");
-            Assert.That(G.State.Has("v_opt_leave"), Is.True, "이전 선택 기억");
+            foreach (int pick in new[] { 1, 0 })
+            {
+                if (Game.I != null) UnityEngine.Object.DestroyImmediate(Game.I.gameObject);
+                yield return StartAt("C02", "start", gs => { gs.Set("c3_boss_intro"); gs.AddItem("chocolate", 2); });
+                var boss = Find<VenelleBoss>(); var p = G.Player;
+                boss.DebugDamage(999);
+                p.Teleport(new Vector2(boss.transform.position.x - 1.2f, boss.transform.position.y));
+                GameInput.AutoAdvance = true;
+                MenuList.ScriptedChoices.Enqueue(1);      // 죽이지 않는다
+                MenuList.ScriptedChoices.Enqueue(pick);   // 상자 장면: 0 도망 / 1 초콜릿
+                G.RunEvent(StoryEvents.VenelleDownedChoice(G, boss));
+                yield return Until(() => G.State.Has("d_box_done") && !G.InEvent && !G.Loading, 90, "상자 장면 끝 (" + pick + ")");
+                if (pick == 1)
+                {
+                    Assert.That(G.CurrentMapId, Is.EqualTo("M15"));
+                    Assert.That(G.State.D.venelleState, Is.EqualTo("ally"));
+                    Assert.That(G.State.Count("chocolate"), Is.EqualTo(1), "초콜릿 1개 소모");
+                    Assert.That(G.Companion, Is.Not.Null, "동료로 합류");
+                    G.GoToMap("M48", "start");
+                    yield return Until(() => G.CurrentMapId == "M48" && !G.Loading && !G.InEvent, 30, "승강장 복도 (동행)");
+                    Assert.That(G.Companion, Is.Not.Null);
+                    Assert.That(G.State.D.dialogueSeen, Does.Contain("n_e_alarm_v"));
+                }
+                else
+                {
+                    yield return Until(() => G.CurrentMapId == "M48" && !G.Loading && !G.InEvent, 30, "도망 → 승강장 복도");
+                    Assert.That(G.State.D.venelleState, Is.EqualTo("apart"));
+                    Assert.That(G.State.Has("venelle_fled"), Is.True);
+                    Assert.That(G.Companion, Is.Null);
+                    Assert.That(G.State.Count("chocolate"), Is.EqualTo(2), "도망은 초콜릿을 쓰지 않는다");
+                    Assert.That(G.State.D.dialogueSeen, Does.Contain("n_e_alarm_solo"));
+                }
+                GameInput.AutoAdvance = false;
+            }
         }
     }
 }

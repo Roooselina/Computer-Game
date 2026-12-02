@@ -4,7 +4,7 @@ ELECTRIC WORLD: LAST LIGHT - 장면용 '임시 블록아웃' 도트 생성기.
 
 판타지 마을·무너진 집·친구 컴퓨터 바탕화면·실험실의 깊이 레이어(원경/중경/근경/전경)와 소품.
 보유 에셋에 판타지 마을 그림이 없고 유료 팩은 쓰지 않으므로, 구도와 연출을 잡기 위한 임시 그림이다.
-연구소 타일을 색만 바꿔 마을로 쓰지 않는다. 최종 아트 목록과 규격은 Docs/ART_REQUESTS.md.
+연구소 타일을 색만 바꿔 마을로 쓰지 않는다.
 
 실행: python Tools/scene_art_gen.py   (Pillow 필요)
 출력: Assets/Game/Art/Placeholder/Scene/*.png  (PPU 32, Point 필터)

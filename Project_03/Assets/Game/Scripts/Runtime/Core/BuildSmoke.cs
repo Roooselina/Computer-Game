@@ -13,15 +13,18 @@ namespace EW
     public static class BuildSmoke
     {
         static string dir;
+        /// <summary>-ewSmoke 로 실행 중 (테스트용 자동 진행 허용).</summary>
+        public static bool Running { get; private set; }
         static readonly System.Text.StringBuilder log = new System.Text.StringBuilder();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Init()
         {
-            if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-ewSmoke") < 0) return;
+            if ((!Application.isEditor && !Debug.isDebugBuild) ||
+                System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-ewSmoke") < 0) return;
+            Running = true;
             dir = Path.Combine(Path.GetTempPath(), "ew_smoke");
             Directory.CreateDirectory(dir);
-            foreach (var f in Directory.GetFiles(dir)) File.Delete(f);
             SaveSystem.OverrideDirectory = Path.Combine(dir, "save");
             var go = new GameObject("[Smoke]"); Object.DontDestroyOnLoad(go);
             go.AddComponent<Runner>().StartCoroutine(Run());
@@ -30,6 +33,12 @@ namespace EW
         class Runner : MonoBehaviour { }
 
         static void Out(string s) { log.AppendLine(System.DateTime.Now.ToString("HH:mm:ss ") + s); File.WriteAllText(Path.Combine(dir, "smoke.txt"), log.ToString()); }
+
+        static void Fail(string message)
+        {
+            Out("FAIL: " + message);
+            Application.Quit(1);
+        }
 
         static IEnumerator Wait(System.Func<bool> c, float t)
         {
@@ -58,13 +67,19 @@ namespace EW
             yield return new WaitForSeconds(2f);
             yield return Shot("01_newgame");
             GameInput.AutoAdvance = true; GameInput.AutoReadDelay = 0.4f;
-            string[] evs = { "ch7_meilin", "ch7_bulkhead", "ch8_reunion", "ch9_lacrimosa", "ch9_bin", "ch10_phase1", "ch11_talk", "ch11_ending" };
+            string[] evs = { "ch2_lift", "ch7_meilin", "ch7_observation", "ch8_lab", "ch9_lacrimosa", "ch10_analyzer", "ch10_final" };
             foreach (var id in evs)
             {
                 var e = WorldLayout.I.GetEvent(id);
+                if (e == null) { Fail("검수 프리셋 없음: " + id); yield break; }
                 string ven = e.venelle != null && e.venelle.StartsWith("choose:") ? e.venelle.Substring(7).Split(',')[0] : "keep";
                 ReviewMode.GoEvent(g, e, ven);
                 yield return Wait(() => g.CurrentMapId == e.map && !g.Loading && g.Player != null, 30);
+                if (g.CurrentMapId != e.map || g.Player == null || Camera.main == null || Camera.main.targetTexture == null)
+                {
+                    Fail("맵 또는 렌더 대상 없음: " + id);
+                    yield break;
+                }
                 yield return new WaitForSeconds(2.5f);
                 yield return Shot(id);
                 Out("검수 이동 " + id + " → " + g.CurrentMapId + " 검수모드=" + ReviewMode.Active + " 저장=" + SaveSystem.Directory + " 이벤트중=" + g.InEvent);
@@ -74,19 +89,21 @@ namespace EW
             yield return Wait(() => !ReviewMode.Active && !g.Loading && g.Player != null, 30);
             yield return new WaitForSeconds(1.5f);
             Out("검수 전 상태 복귀: " + g.CurrentMapId + " 저장=" + SaveSystem.Directory + " 검수 슬롯 폴더 존재=" + Directory.Exists(Path.Combine(dir, "save", "review")));
-            // 엔딩 가상 바탕화면
-            EndingScreens.WaitSeconds = 1f;
-            g.StartCoroutine(EndingScreens.Desktop(g));
-            yield return Wait(() => EndingScreens.DesktopShown, 10);
-            yield return new WaitForSecondsRealtime(1.6f);
-            yield return Shot("90_desktop");
-            MenuList.ScriptedChoices.Enqueue(1);
-            yield return new WaitForSecondsRealtime(2.5f);
-            MenuList.ScriptedChoices.Enqueue(0);
-            yield return Wait(() => EndingScreens.WindowClosed, 10);
-            yield return new WaitForSecondsRealtime(1f);
-            yield return Shot("91_closed");
-            Out("엔딩 화면: 대기 " + EndingScreens.WaitCount + "회, 창 닫힘 " + EndingScreens.WindowClosed);
+            // 현재 결말은 M46 연출과 오류 화면을 지나 타이틀로 돌아온다.
+            var ending = WorldLayout.I.GetEvent("ch11_ending");
+            if (ending == null) { Fail("엔딩 프리셋 없음"); yield break; }
+            ReviewMode.GoEvent(g, ending, "keep");
+            yield return Wait(() => g.CurrentMapId == ending.map && !g.Loading, 25);
+            if (g.CurrentMapId != ending.map) { Fail("엔딩 맵 진입 실패"); yield break; }
+            yield return Shot("90_ending");
+            yield return Wait(() => GameObject.Find("TitleCanvas") != null && g.State == null, 80);
+            if (GameObject.Find("TitleCanvas") == null || g.State != null)
+            {
+                Fail("엔딩 후 타이틀 복귀 실패");
+                yield break;
+            }
+            yield return Shot("91_title_return");
+            Out("엔딩 후 타이틀 복귀");
             Out("끝");
             yield return new WaitForSecondsRealtime(1f);
             Application.Quit();

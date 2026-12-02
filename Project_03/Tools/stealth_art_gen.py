@@ -5,7 +5,7 @@ ELECTRIC WORLD: LAST LIGHT - 실시간 잠입 개편용 '임시' 소품 도트 �
 어두운 청회색·탁한 녹색의 인체 개조 연구시설 소품, 잠입 기물(엄폐 상자·CCTV·제어함·전원·쟁반·셔터 제어판·경광등),
 정전된 실험실 조사 소품(구속대 침대·수술등·신체 도식·부품 수거함·번호 보관함·불투명 용기·관찰창).
 신체 묘사는 하지 않는다 (도식은 선과 번호만, 관찰창 너머는 실루엣만).
-최종 아트 요청: Docs/ART_REQUESTS.md  (교체 시 같은 파일 이름·피벗 유지)
+교체 시 같은 파일 이름·피벗 유지
 
 실행: python Tools/stealth_art_gen.py   (Pillow 필요)
 출력: Assets/Game/Art/Placeholder/Scene/S_*.png  (PPU 32, Point 필터)

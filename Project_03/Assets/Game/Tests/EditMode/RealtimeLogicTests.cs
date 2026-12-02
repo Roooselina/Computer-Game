@@ -136,32 +136,31 @@ namespace EW.Tests
         [Test]
         public void Dialogue_NewLinesExist_UserTextVerbatim()
         {
+            // 2026-11-25: 새 스토리(Docs/설정/스토리/NOTES_STORY.md) 원문이 그대로 들어갔는지, 용어가 통일됐는지
             var json = File.ReadAllText(Path.Combine(Application.dataPath, "Game/Data/Dialogue/dialogue_ko.json"));
             var db = DialogueDB.Parse(json);
             Assert.That(db.errors, Is.Empty);
-            string Text(string id) => string.Join("|", db.Get(id).lines.Select(l => l.t));
-            Assert.That(Text("lab_wake"), Is.EqualTo("여기 어디야...?|무서워..."));
-            Assert.That(Text("lab_realize"), Is.EqualTo("에...?|연구실...?|나, 연구실에 끌려온 거야...?"));
-            Assert.That(Text("lab_broadcast"), Is.EqualTo("격리 구역 이탈 감지.|실험체 E-D05-47.|보안 요원은 해당 구역을 봉쇄하고 실험체를 확보하십시오."));
-            Assert.That(Text("v_run_in"), Is.EqualTo("헉... 헉..."));
-            Assert.That(Text("v_meet_1"), Is.EqualTo("어라라?|찾으라고 했던 그 꼬맹이 아냐아아?"));
-            // 2026-11-15 사용자 지정 문구 (그대로)
-            Assert.That(Text("op_h_a") + "|" + Text("op_h_b") + "|" + Text("op_h_c") + "|" + Text("op_h_d"), Is.EqualTo("나... 로젤리나...|네가 없으면 난 어떡해..?|...|.......|이대로,... 이대로 그저 사라지고 싶어."));
-            Assert.That(Text("esc_1") + "|" + Text("esc_2") + "|" + Text("esc_3") + "|" + Text("esc_4"), Is.EqualTo("여긴... 실험실?|일단... 밖으로 나가자.|내가 또 이런 곳에 잡혀오다니...|젠장... 뭐가 됐든 여길 나가야겠어..."));
-            Assert.That(Text("v_intro_1") + "|" + Text("v_intro_2") + "|" + Text("v_intro_3"), Is.EqualTo("아이 젠장... 뭘 이렇게—딸꾹—많이 시키는 거야...|뭔 꼬맹이를 찾으라고...|난 원래 이 담당도 아니거든, 알아?|그런데...|내가 그 꼬맹이를 찾은 것 같네!!!!"));
-            Assert.That(Text("w_first_1") + "|" + Text("w_first_2") + "|" + Text("w_first_3") + "|" + Text("w_first_4"), Is.EqualTo("흠... 여긴 길이 끊겼네?|괜찮아. 나는 이런 전선을 타고 이동할 수 있으니까.|이얍!|엥?!|와! 너 이런 능력도 있어?|응, 신기하지?"));
+            string Text(string id) { var e = db.Get(id); Assert.That(e, Is.Not.Null, id); return string.Join("|", e.lines.Select(l => l.t)); }
+            Assert.That(Text("n_b_talk"), Does.Contain("오지마..!!!|그만 두란말이야!"));
+            Assert.That(Text("n_b_wake"), Is.EqualTo("윽...|젠장... 머리가....|여긴 도대체 어디야...|실험실..?"));
+            Assert.That(Text("n_c_sil"), Is.EqualTo("뭐긴 뭐야...|쥐잡이 놀이를 위한 최고의 덫이지~"));
+            Assert.That(Text("n_c_land"), Is.EqualTo("흐응~ 종이에서나 본 친구가 여기에? 하하하|반가워~ 하이 헬로 하와유~ 하하하하"));
+            Assert.That(db.Get("n_d_choc").lines[0].t, Is.EqualTo("엥..? 초코?"));
+            Assert.That(db.Get("n_d_ask").choices, Is.EqualTo(new[] { "도망간다", "초콜릿을 건넨다" }));
             Assert.That(db.Get("v_down_ask").choices, Is.EqualTo(new[] { "죽인다.", "죽이지 않는다." }));
-            foreach (var id in new[] { "v_grab_first", "v_talk_open", "r_8" })
-                Assert.That(string.Join("", db.Get(id).choices).Contains("린든"), Is.False, id);
-            // 루가 아직 모르는 린든의 이름을 정답 선택지로 쓰지 않는다
-            foreach (var id in new[] { "v_talk1", "v_talk2", "v_talk3" })
-            {
-                var e = db.Get(id);
-                Assert.That(e.choices.Length, Is.InRange(2, 3), id);
-                Assert.That(string.Join("", e.choices).Contains("린든"), Is.False, id);
-            }
-            // 깨달음 대사는 어떤 단서를 먼저 봐도 어색하지 않게 단서 이름을 직접 말하지 않는다
-            Assert.That(Text("lab_realize").Contains("도식") || Text("lab_realize").Contains("번호") || Text("lab_realize").Contains("표지판"), Is.False);
+            Assert.That(db.Get("n_j_ask").choices, Is.EqualTo(new[] { "좋아.", "싫어." }));
+            Assert.That(db.Get("n_l_008").choices.Length, Is.EqualTo(3));
+            Assert.That(db.Get("n_n_caged2").choices, Is.EqualTo(new[] { "그냥 지나간다.", "도와준다." }));
+            Assert.That(db.Get("n_q_ask").choices, Is.EqualTo(new[] { "도망친다", "싸운다" }));
+            Assert.That(db.Get("n_r_files").choices, Is.EqualTo(new[] { "예", "아니오" }));
+            Assert.That(Text("n_l_in_v"), Does.Contain("E-D05-47 실험체와 베넬이 같이 도주중"));
+            Assert.That(Text("n_x_wake"), Does.EndWith("잘자, 라비엘"));
+            Assert.That(Text("w_first_1") + "|" + Text("w_first_2") + "|" + Text("w_first_3") + "|" + Text("w_first_4"), Is.EqualTo("흠... 여긴 길이 끊겼네?|괜찮아. 나는 이런 전선을 타고 이동할 수 있으니까.|이얍!|엥?!|와! 너 이런 능력도 있어?|응, 신기하지?"));
+            Assert.That(Text("op_h_a") + "|" + Text("op_h_b") + "|" + Text("op_h_c") + "|" + Text("op_h_d"), Is.EqualTo("나... 로젤리나...|네가 없으면 난 어떡해..?|...|.......|이대로,... 이대로 그저 사라지고 싶어."));
+            // 용어 통일 (REBUILD_PROMPT 3장)
+            foreach (var bad in new[] { "E-005", "배넬", "라크라모사", "아우엘리우스" }) Assert.That(json.Contains(bad), Is.False, bad);
+            // 옛 스토리 대사는 남기지 않는다 (협상, 휴게실, 아이비, 공연장, 휴지통)
+            foreach (var old in new[] { "v_talk_open", "r_8", "c7_meilin_v", "c9_bin_list", "c11_last_lines", "iv_1" }) Assert.That(db.Get(old), Is.Null, old);
         }
 
         [Test]

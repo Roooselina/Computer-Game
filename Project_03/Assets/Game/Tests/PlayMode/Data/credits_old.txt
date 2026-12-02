@@ -1,0 +1,17 @@
+# 2026-11-28 6차 7번: 교체 전 크레딧 (Assets/Game/Scripts/Runtime/UI/EndingScreens.cs credits 배열 그대로). 한 줄이 화면의 한 줄.
+# 외부 에셋 표기가 있다: "Foozle Sci-Fi Lab", "ansimuz" (개발 중 임시 그래픽). 새 크레딧에는 이 표기가 없다. 라이선스상 표기가 필요한지 개발자 판단이 필요하다.
+ELECTRIC WORLD: LAST LIGHT
+
+원안 · 기획
+프로젝트 작성자
+
+등장인물
+루 · 베넬 · 라비엘 · 메이린 · 라크리모사 · 아우렐리우스 · F · 008
+
+개발 중 임시 그래픽
+개별 도트 임시 그림 (Tools 생성기) · Foozle Sci-Fi Lab · ansimuz
+
+임시 효과음
+개발용 생성 효과음
+
+

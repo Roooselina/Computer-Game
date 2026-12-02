@@ -1,0 +1,24 @@
+# 경로 추적 밖의 시험에서 실행을 확인한 신호 (FinalPolishTests, FinalPolishSoundTests, FinalPolishRKeyTests)
+lu_walk
+lu_jump
+skill_q
+ui_move
+ui_confirm
+dialogue_open
+lu_hurt
+stairs_gun
+venelle_door
+venelle_door_hack
+defaultAmbience
+# FP_Sound_BossSkillCues (2026-11-30 13:57, 18:25 통과) 의 실행 신호
+meilin_dash
+meilin_stab_dash
+lac_spread
+lac_wide
+lac_purple
+analyzer_battle
+analyzer_band
+aurelius1_blue
+aurelius1_blue_hit
+aurelius1_red
+aurelius1_gray

@@ -1,0 +1,246 @@
+{
+  "atlases": {
+    "m": [
+      "Lu_motion_master.png",
+      6,
+      4
+    ],
+    "a": [
+      "Lu_actions_master.png",
+      6,
+      4
+    ]
+  },
+  "sheets": {
+    "Lu_BackAway": [
+      "m:21",
+      "m:22",
+      "m:21:-1",
+      "m:22:1"
+    ],
+    "Lu_BackIdle": [
+      "m:21",
+      "m:21:1"
+    ],
+    "Lu_BackLook": [
+      "m:22"
+    ],
+    "Lu_Carry": [
+      "m:17",
+      "m:17:1",
+      "m:17",
+      "m:17:-1"
+    ],
+    "Lu_Charge": [
+      "a:6",
+      "a:7"
+    ],
+    "Lu_ChargeEyes": [
+      "a:6",
+      "a:7",
+      "a:6:1"
+    ],
+    "Lu_Climb": [
+      "m:18",
+      "m:19"
+    ],
+    "Lu_Cold": [
+      "a:14",
+      "a:14:1"
+    ],
+    "Lu_Connect": [
+      "a:1",
+      "a:3",
+      "a:8"
+    ],
+    "Lu_Crouch": [
+      "m:6",
+      "a:18"
+    ],
+    "Lu_CrouchWalk": [
+      "m:6",
+      "m:7",
+      "m:6:1",
+      "m:7:-1"
+    ],
+    "Lu_Discharge": [
+      "a:6",
+      "a:8"
+    ],
+    "Lu_Disgust": [
+      "a:15",
+      "a:15:-1"
+    ],
+    "Lu_Dodge": [
+      "m:8"
+    ],
+    "Lu_Down": [
+      "m:12"
+    ],
+    "Lu_Electrify": [
+      "a:7",
+      "a:6"
+    ],
+    "Lu_EyesClosed": [
+      "a:16"
+    ],
+    "Lu_Fall": [
+      "m:10"
+    ],
+    "Lu_Fear": [
+      "a:17",
+      "m:23"
+    ],
+    "Lu_Flick": [
+      "a:1",
+      "a:9",
+      "a:0"
+    ],
+    "Lu_GetUp": [
+      "m:13",
+      "m:14",
+      "a:22"
+    ],
+    "Lu_HairUp": [
+      "a:6",
+      "a:7"
+    ],
+    "Lu_HandHold": [
+      "a:23"
+    ],
+    "Lu_HandsUp": [
+      "a:4",
+      "a:4:1"
+    ],
+    "Lu_HeadHold": [
+      "a:5",
+      "a:19"
+    ],
+    "Lu_HoldHand": [
+      "a:23"
+    ],
+    "Lu_Hurt": [
+      "m:15"
+    ],
+    "Lu_Idle": [
+      "m:0",
+      "m:1"
+    ],
+    "Lu_Jump": [
+      "m:9"
+    ],
+    "Lu_Kick": [
+      "a:6",
+      "a:10",
+      "m:11"
+    ],
+    "Lu_Kneel": [
+      "m:14"
+    ],
+    "Lu_Knock": [
+      "a:1",
+      "a:2",
+      "a:1:1"
+    ],
+    "Lu_Land": [
+      "m:11"
+    ],
+    "Lu_Lie": [
+      "m:13"
+    ],
+    "Lu_Lifted": [
+      "a:21",
+      "a:22",
+      "a:17",
+      "a:22"
+    ],
+    "Lu_Limit": [
+      "a:6",
+      "a:7"
+    ],
+    "Lu_Limp": [
+      "a:12",
+      "a:13",
+      "a:12:1",
+      "a:13:1",
+      "a:12:-1",
+      "a:13:-1"
+    ],
+    "Lu_LimpIdle": [
+      "a:13",
+      "a:13:1"
+    ],
+    "Lu_LookAround": [
+      "m:0",
+      "m:22",
+      "m:0:1",
+      "m:1"
+    ],
+    "Lu_Point": [
+      "m:0",
+      "a:0",
+      "a:0:1"
+    ],
+    "Lu_ReachPC": [
+      "m:0",
+      "a:1"
+    ],
+    "Lu_Recover": [
+      "m:14",
+      "m:0"
+    ],
+    "Lu_Release": [
+      "a:8"
+    ],
+    "Lu_Sad": [
+      "a:16",
+      "a:13"
+    ],
+    "Lu_Share": [
+      "a:3"
+    ],
+    "Lu_Sit": [
+      "m:20"
+    ],
+    "Lu_Squeeze": [
+      "a:14",
+      "a:6",
+      "a:20",
+      "a:6:1"
+    ],
+    "Lu_Swing": [
+      "a:6",
+      "a:11",
+      "a:2"
+    ],
+    "Lu_TankCower": [
+      "a:19",
+      "m:23"
+    ],
+    "Lu_TankCrouch": [
+      "a:18",
+      "m:6"
+    ],
+    "Lu_TankStruggle": [
+      "a:20",
+      "a:22"
+    ],
+    "Lu_Thrown": [
+      "a:21"
+    ],
+    "Lu_Walk": [
+      "m:2",
+      "m:3",
+      "m:4",
+      "m:5"
+    ],
+    "Lu_WallLean": [
+      "m:16",
+      "m:16:1"
+    ],
+    "Lu_Wind": [
+      "a:6",
+      "a:7"
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "fairness": { "minWindup": 0.5, "minGap": 0.8, "maxSameInRow": 2, "noAttackInCutscene": true },
+  "learnedMix": 0.1,
+  "sim": { "dt": 0.05, "episodeSeconds": 90, "playerHp": 52, "playerHitDamage": 1, "playerHitInterval": 0.4, "playerReach": 1.7, "playerRangedDamage": 1, "playerRangedInterval": 1.5, "playerRangedReach": 8,
+           "jumpVelocity": 12.6, "gravity": 38, "walk": 4.0, "dashDistance": 2.4, "dashTime": 0.15, "dashInvuln": 0.15, "dashCooldown": 0.55,
+           "standHeight": 1.3, "crouchHeight": 0.95, "hurtInvuln": 1.1, "reactSeconds": 0.3, "skilledErrorRate": 0.2,
+           "skilledWinLow": 0.5, "skilledWinHigh": 0.85 },
+  "train": { "episodes": 6000, "learningRate": 0.12, "discount": 0.6, "epsilonStart": 1.0, "epsilonEnd": 0.05, "epsilonDecayEpisodes": 4500, "seed": 20261128, "evalEpisodes": 300, "whiffPenalty": 0.1, "maxSeconds": 180, "fairEvalEvery": 150, "fairEvalEpisodes": 80, "fairPenalty": 1.5 },
+  "bosses": [
+    { "id": "meilin", "playerHp": 40, "name": "메이린", "hp": 40, "arena": 24, "bodyHeight": 1.6, "phase": 0,
+      "personality": { "style": "melee", "preferMin": 0.0, "preferMax": 2.6, "aggression": 0.85, "feintChance": 0.25, "dashMove": true, "moveSpeed": 6.0 },
+      "skills": [
+        { "id": "roller", "name": "롤러 돌진", "kind": "dash", "rangeMin": 3, "rangeMax": 99, "windup": 0.7, "active": 1.2, "cooldown": 3.0, "damage": 10, "speed": 13, "width": 1.0, "band": [0, 1.6], "dodge": ["jump", "dash"], "selfStun": 0 },
+        { "id": "needles", "name": "바늘 부채", "kind": "volley", "rangeMin": 2, "rangeMax": 12, "windup": 0.5, "active": 0.9, "cooldown": 2.4, "damage": 6, "count": 2, "speed": 9, "width": 0.5, "band": [0.6, 1.0], "dodge": ["move", "jump", "dash"], "selfStun": 0 },
+        { "id": "stab", "name": "가위 찌르기", "kind": "melee", "rangeMin": 0, "rangeMax": 3.5, "windup": 0.5, "active": 0.2, "cooldown": 2.6, "damage": 12, "width": 2.0, "band": [0, 1.5], "dodge": ["move", "dash"], "selfStun": 1.6 },
+        { "id": "floorNeedles", "name": "바닥 바늘", "kind": "floor", "rangeMin": 0, "rangeMax": 99, "windup": 0.7, "active": 0.15, "cooldown": 3.0, "damage": 9, "count": 3, "width": 1.4, "band": [0, 1.7], "dodge": ["move", "dash"], "selfStun": 0 },
+        { "id": "ceilingNeedles", "name": "천장 바늘", "kind": "column", "rangeMin": 0, "rangeMax": 99, "windup": 1.0, "active": 0.1, "cooldown": 3.4, "damage": 9, "count": 3, "width": 1.4, "band": [0, 6], "dodge": ["move"], "selfStun": 1.4 },
+        { "id": "skewer", "name": "바늘 꿰기", "kind": "grab", "rangeMin": 0, "rangeMax": 8, "windup": 0.9, "active": 0.75, "cooldown": 5.0, "damage": 14, "width": 1.2, "band": [0, 5], "dodge": ["move", "dash"], "selfStun": 1.2 },
+        { "id": "feint", "name": "페인트 대시", "kind": "feint", "rangeMin": 0, "rangeMax": 6, "windup": 0.5, "active": 0.4, "cooldown": 4.0, "damage": 0, "speed": 12, "dodge": ["none-needed"], "selfStun": 0 },
+        { "id": "approach", "name": "대시 접근", "kind": "move", "rangeMin": 2.6, "rangeMax": 99, "windup": 0, "active": 0.5, "cooldown": 0.6, "damage": 0, "speed": 8, "dodge": ["none-needed"] },
+        { "id": "retreat", "name": "대시 이탈", "kind": "move", "rangeMin": 0, "rangeMax": 2.0, "windup": 0, "active": 0.4, "cooldown": 1.5, "damage": 0, "speed": -9, "dodge": ["none-needed"] }
+      ] },
+    { "id": "lacrimosa", "playerHp": 40, "name": "라크리모사", "hp": 40, "damageScale": 1.75, "arena": 26, "bodyHeight": 1.8, "phase": 0,
+      "personality": { "style": "ranged", "preferMin": 5.0, "preferMax": 10.0, "aggression": 0.7, "counterBias": 0.7, "dashMove": false, "moveSpeed": 3.2 },
+      "skills": [
+        { "id": "shockwave", "name": "음파 충격파", "kind": "wave", "rangeMin": 0, "rangeMax": 20, "windup": 0.6, "active": 2.8, "cooldown": 2.6, "damage": 8, "count": 1, "speed": 7, "width": 0.8, "band": [0, 0.7], "dodge": ["jump"], "counters": ["crouch", "idle"], "selfStun": 0 },
+        { "id": "resonance", "name": "공명 폭발", "kind": "column", "rangeMin": 0, "rangeMax": 99, "windup": 1.0, "active": 0.1, "cooldown": 3.0, "damage": 9, "count": 1, "width": 1.6, "band": [0, 6], "dodge": ["move", "dash"], "counters": ["air", "idle", "crouch"], "selfStun": 0 },
+        { "id": "laser", "name": "고주파 레이저", "kind": "beam", "rangeMin": 0, "rangeMax": 99, "windup": 0.8, "active": 0.25, "cooldown": 3.6, "damage": 10, "width": 99, "band": [1.0, 1.15], "dodge": ["crouch", "jump"], "counters": ["idle", "move"], "selfStun": 1.2 },
+        { "id": "scream", "name": "절규", "kind": "melee", "rangeMin": 0, "rangeMax": 6, "windup": 0.8, "active": 0.1, "cooldown": 4.0, "damage": 5, "width": 12, "band": [0, 3], "dodge": ["move"], "counters": ["idle", "crouch"], "selfStun": 0 },
+        { "id": "collapse", "name": "진동 붕괴", "kind": "column", "rangeMin": 0, "rangeMax": 99, "windup": 1.1, "active": 0.1, "cooldown": 4.5, "damage": 8, "count": 1, "width": 1.4, "band": [0, 6], "dodge": ["move"], "counters": ["crouch", "idle"], "selfStun": 1.8 },
+        { "id": "retreat", "name": "거리 벌리기", "kind": "move", "rangeMin": 0, "rangeMax": 5.0, "windup": 0, "active": 0.8, "cooldown": 1.2, "damage": 0, "speed": -3.2, "dodge": ["none-needed"] },
+        { "id": "approach", "name": "다가가기", "kind": "move", "rangeMin": 10.0, "rangeMax": 99, "windup": 0, "active": 0.8, "cooldown": 1.2, "damage": 0, "speed": 3.2, "dodge": ["none-needed"] }
+      ] },
+    { "id": "aurelius1", "playerHp": 24, "name": "아우렐리우스 1단계", "hp": 40, "arena": 42, "bodyHeight": 2.2, "phase": 1,
+      "tempo": { "v2": false, "decisionPeriod": 0.3, "restTime": 0.15, "restTimeMax": 0.55, "startDelay": 1.0 },
+      "personality": { "style": "pattern", "preferMin": 0, "preferMax": 99, "aggression": 0.8, "dashMove": false, "moveSpeed": 0 },
+      "skills": [
+        { "id": "blackHand", "name": "검은 손 압사", "kind": "column", "rangeMin": 0, "rangeMax": 99, "windup": 0.8, "active": 0.1, "cooldown": 2.6, "damage": 14, "count": 2, "width": 2.0, "band": [0, 6], "dodge": ["move", "dash"], "selfStun": 0 },
+        { "id": "floorElectric", "name": "바닥 전기", "kind": "floor", "rangeMin": 0, "rangeMax": 99, "windup": 1.0, "active": 0.15, "cooldown": 2.2, "damage": 10, "count": 1, "width": 20, "band": [0, 0.6], "dodge": ["jump", "move"], "selfStun": 0 },
+        { "id": "barrage", "name": "탄막", "kind": "ring", "rangeMin": 0, "rangeMax": 99, "windup": 0.5, "active": 1.4, "cooldown": 3.4, "damage": 6, "count": 3, "speed": 3.8, "band": [0, 2.5], "dodge": ["move", "jump", "dash"], "selfStun": 0.9, "selfStunChance": 0.4 }
+      ] },
+    { "id": "aurelius2", "playerHp": 16, "name": "아우렐리우스 2단계 (세 아이들)", "hp": 30, "arena": 42, "bodyHeight": 2.2, "phase": 2,
+      "tempo": { "v2": false, "decisionPeriod": 0.3, "restTime": 0.15, "restTimeMax": 0.55, "startDelay": 1.0 },
+      "personality": { "style": "pattern", "preferMin": 0, "preferMax": 99, "aggression": 0.8, "counterBias": 0.4, "dashMove": false, "moveSpeed": 0 },
+      "skills": [
+        { "id": "acid", "name": "약품 웅덩이 (베넬)", "kind": "floor", "rangeMin": 0, "rangeMax": 99, "windup": 0.6, "active": 0.15, "cooldown": 1.3, "damage": 8, "count": 1, "width": 2.4, "band": [0, 0.4], "dodge": ["jump", "move"], "counters": ["crouch", "idle"], "selfStun": 0 },
+        { "id": "spray", "name": "분사 (베넬)", "kind": "volley", "rangeMin": 0, "rangeMax": 14, "windup": 0.5, "active": 0.5, "cooldown": 1.2, "damage": 6, "count": 1, "speed": 7.5, "width": 0.6, "band": [0.6, 1.0], "dodge": ["jump", "dash", "crouch"], "counters": ["idle", "move"], "selfStun": 0 },
+        { "id": "needles", "name": "바늘 부채 (메이린)", "kind": "volley", "rangeMin": 0, "rangeMax": 14, "windup": 0.5, "active": 0.8, "cooldown": 1.4, "damage": 6, "count": 2, "speed": 9.5, "width": 0.5, "band": [0.4, 1.0], "dodge": ["move", "jump", "dash"], "counters": ["idle", "crouch"], "selfStun": 0 },
+        { "id": "ceiling", "name": "천장 바늘 (메이린)", "kind": "column", "rangeMin": 0, "rangeMax": 99, "windup": 0.6, "active": 0.1, "cooldown": 1.8, "damage": 9, "count": 3, "stagger": 0.25, "tail": 0.15, "width": 0.9, "band": [0, 6], "dodge": ["move"], "counters": ["crouch", "idle", "air"], "selfStun": 0 },
+        { "id": "shockwave", "name": "음파 (라크리모사)", "kind": "wave", "rangeMin": 0, "rangeMax": 18, "windup": 0.6, "active": 2.0, "cooldown": 1.3, "damage": 8, "count": 1, "speed": 9, "width": 0.8, "band": [0, 0.7], "dodge": ["jump"], "counters": ["crouch", "idle"], "selfStun": 0 },
+        { "id": "laser", "name": "고주파 레이저 (라크리모사)", "kind": "beam", "rangeMin": 0, "rangeMax": 99, "windup": 0.7, "active": 0.25, "cooldown": 1.9, "damage": 10, "width": 99, "band": [1.0, 1.15], "dodge": ["crouch", "jump"], "counters": ["idle", "move"], "selfStun": 0 }
+      ] },
+    { "id": "aurelius3", "playerHp": 16, "name": "아우렐리우스 3단계 (UI 간섭)", "hp": 30, "arena": 42, "bodyHeight": 2.2, "phase": 3,
+      "tempo": { "v2": false, "decisionPeriod": 0.3, "restTime": 0.15, "restTimeMax": 0.4, "startDelay": 1.0 },
+      "personality": { "style": "pattern", "preferMin": 0, "preferMax": 99, "aggression": 0.9, "dashMove": false, "moveSpeed": 0, "speedMul": 0.8 },
+      "skills": [
+        { "id": "blackHand", "name": "검은 손 압사", "kind": "column", "rangeMin": 0, "rangeMax": 99, "windup": 0.64, "active": 0.1, "cooldown": 2.6, "damage": 14, "count": 2, "width": 2.0, "band": [0, 6], "dodge": ["move", "dash"], "selfStun": 0 },
+        { "id": "floorElectric", "name": "바닥 전기", "kind": "floor", "rangeMin": 0, "rangeMax": 99, "windup": 0.8, "active": 0.15, "cooldown": 2.2, "damage": 10, "count": 1, "width": 20, "band": [0, 0.6], "dodge": ["jump", "move"], "selfStun": 0 },
+        { "id": "barrage", "name": "탄막", "kind": "ring", "rangeMin": 0, "rangeMax": 99, "windup": 0.5, "active": 1.2, "cooldown": 3.4, "damage": 6, "count": 3, "speed": 3.8, "band": [0, 2.5], "dodge": ["move", "jump", "dash"], "selfStun": 0.9, "selfStunChance": 0.4 }
+      ] },
+    { "id": "security", "playerHp": 32, "name": "보안 프로그램", "hp": 24, "arena": 20, "bodyHeight": 1.4, "phase": 0,
+      "personality": { "style": "ranged", "preferMin": 3, "preferMax": 99, "aggression": 0.75, "dashMove": false, "moveSpeed": 0 },
+      "skills": [
+        { "id": "ring", "name": "둥근 탄막", "kind": "ring", "rangeMin": 0, "rangeMax": 99, "windup": 0.5, "active": 1.8, "cooldown": 2.4, "damage": 5, "count": 3, "speed": 4.5, "band": [0, 2.5], "dodge": ["move", "jump", "dash"], "selfStun": 0 },
+        { "id": "aimed", "name": "조준 탄", "kind": "volley", "rangeMin": 0, "rangeMax": 99, "windup": 0.5, "active": 2.0, "cooldown": 2.4, "damage": 5, "count": 4, "speed": 7, "width": 0.5, "band": [0.4, 1.0], "dodge": ["move", "jump", "dash"], "selfStun": 0 },
+        { "id": "scan", "name": "가로 스캔 빔", "kind": "beam", "rangeMin": 0, "rangeMax": 99, "windup": 1.1, "active": 0.5, "cooldown": 3.0, "damage": 8, "width": 99, "band": [0, 1.2], "anchor": "player", "dodge": ["move"], "selfStun": 1.6 }
+      ] }
+  ]
+}

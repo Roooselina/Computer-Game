@@ -238,6 +238,7 @@ namespace EW.Tests
             {
                 @"(?:Say|Ask)\(""([a-z0-9_]+)""",
                 @"SayOnce\(g, ""([a-z0-9_]+)""",
+                @"(?:MonologueId|DevNote|Mono|MonoOnce|Body)\((?:g, )?""([a-z0-9_]+)""",
                 @"speakerLine = ""([a-z0-9_]+)""",
                 @"dialogueId = ""([a-z0-9_]+)""",
                 @"blockedDialogue: ""([a-z0-9_]+)""",
@@ -274,7 +275,7 @@ namespace EW.Tests
             // 사용자 지정 오프닝 대사 원문 유지
             Assert.That(db.Get("op_v_2").lines[0].t, Is.EqualTo("다... 끝난 거야...?"));
             Assert.That(db.Get("op_h_3").lines[0].t, Is.EqualTo("난 이제 어떻게 살아야 해..?"));
-            Assert.That(db.Get("op_t_stop").lines[0].t, Is.EqualTo("오지 말랬잖아!"));
+            Assert.That(string.Join("|", db.Get("n_b_talk").lines.Select(l => l.t)), Does.Contain("오지마..!!!"));
             Assert.That(db.SpeakerName("researcher1"), Is.EqualTo("연구원 1"));
             // 화자 이름 고정
             Assert.That(db.SpeakerName("venelle"), Is.EqualTo("베넬"));

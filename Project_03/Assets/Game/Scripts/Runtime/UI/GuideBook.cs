@@ -171,7 +171,7 @@ namespace EW
                 "<b>비용</b>  " + cost + "    <b>재사용</b>  " + cd + effect + "\n" +
                 "<b>쓰는 법</b>  " + howTo + "\n\n" +
                 "<color=#2b5a2b><b>예)</b> " + System.Text.RegularExpressions.Regex.Replace(s.example ?? "", @"\b[WER]\b", m => GameInput.Label(m.Value == "W" ? Act.Skill2 : m.Value == "E" ? Act.Skill3 : Act.Skill4)) + "</color>";
-            c.keys.text = slot >= 0 ? "슬롯: " + GameInput.Label(GameInput.SkillAct(slot)) : "일시정지 메뉴 '기술 장착'에서\nQ/E/R/F 슬롯에 넣을 수 있다.";
+            c.keys.text = slot >= 0 ? "슬롯: " + GameInput.Label(GameInput.SkillAct(slot)) : "이 기술은 Q/E/R/F 슬롯에 들어 있지 않다.\n(이야기 중에 필요한 때 슬롯에 들어온다.)";
             BuildPreview(g, c, s.kind == "attack" ? "tok" : s.kind);
         }
 

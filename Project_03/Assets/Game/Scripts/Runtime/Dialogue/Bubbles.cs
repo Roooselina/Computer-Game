@@ -120,7 +120,7 @@ namespace EW
                 bubbleRt.anchoredPosition = game.UI.WorldToCanvas(actor.transform.position + Vector3.up * 1.75f);
                 bubbleRt.gameObject.SetActive(true);
                 game.UI.AddLog(game.Dialogue.SpeakerName(l.s), l.t);
-                float hold = 1.6f + l.t.Length * 0.07f;
+                float hold = Mathf.Max(1.6f + l.t.Length * 0.07f, ActionTuning.ReadableSeconds(l.t));   // 최소 글자 수 x 0.12 + 1.0 초
                 for (float t = 0; t < hold; t += Time.deltaTime)
                 {
                     if (!Safe) { bubbleRt.gameObject.SetActive(false); while (!Safe) yield return null; bubbleRt.gameObject.SetActive(true); }

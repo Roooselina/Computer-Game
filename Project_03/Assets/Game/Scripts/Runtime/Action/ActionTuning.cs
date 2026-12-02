@@ -6,7 +6,7 @@ namespace EW
 {
     /// <summary>
     /// 실시간 잠입·액션 수치. Resources/EW/action_tuning.json 에서 읽는다 (코드 수정 없이 조정).
-    /// 시간은 모두 초 단위. 턴제 비용·지속 턴은 쓰지 않는다. 설명: Docs/STEALTH_COMBAT_SPEC.md
+    /// 시간은 모두 초 단위. 턴제 비용·지속 턴은 쓰지 않는다. 설명: Docs/기획/STEALTH_COMBAT_SPEC.md
     /// </summary>
     [Serializable]
     public class ActionTuning
@@ -96,6 +96,8 @@ namespace EW
             public float sprayWindup = 0.7f, sprayRange = 4.2f; public int sprayDamage = 6;
             public float grabWindup = 0.75f, grabLunge = 1.5f; public int grabDamage = 6;
             public float remixTime = 2.6f, puddleWidth = 1.6f, thrownInvuln = 1.3f; public int puddleMax = 2;
+            /// <summary>몇 번 공격마다 약을 섞는 빈틈을 둘지. 0 이면 섞지 않고 바로 다음 공격 (2026-11-26 플레이 메모 C02).</summary>
+            public int remixEvery = 3;
         }
 
         [Serializable]
@@ -105,6 +107,34 @@ namespace EW
             public float enemyDamage = 0.65f, suspicionMul = 0.75f, targetingTimeScale = 0.08f, windupMul = 1.15f;
         }
 
+        /// <summary>대화창과 자동 말풍선 속도 (2026-11-27 4차 1번). 테스트 가속과 무관한 일반 플레이 값.</summary>
+        [Serializable]
+        public class UiT
+        {
+            /// <summary>초당 글자 수. 설정 메뉴의 글자 속도 배율을 곱한다. 가속 전 원래 값 23.</summary>
+            public float textCharsPerSecond = 23f;
+            /// <summary>줄이 시작된 뒤 이 시간 동안은 넘기기 입력을 무시한다.</summary>
+            public float dialogueInputDelay = 0.2f;
+            /// <summary>입력 없이 사라지는 말풍선의 최소 표시 시간 = 글자 수 x perChar + base.</summary>
+            public float autoBubblePerChar = 0.12f, autoBubbleBase = 1.0f;
+            /// <summary>크레딧 스크롤 시간 (초). 예전 22초의 약 60% (13.2초) 이지만 최소 20초.</summary>
+            public float creditsScrollSeconds = 20f;
+            /// <summary>2026-11-28 6차 7번: 크레딧 스크롤 속도 (화면 높이 / 초). 0 이하이면 creditsScrollSeconds 로 정한다.</summary>
+            public float creditsScrollSpeed = 0f;
+            /// <summary>2026-11-28 6차 2번: 연출 걷기 속도 배율 (SceneWalk 를 켠 장면에서만). timeScale 은 바꾸지 않는다.</summary>
+            public float sceneWalkSpeedMultiplier = 1.35f;
+        }
+
+        [Serializable]
+        public class MeilinT
+        {
+            public float attackFrequency = 0.88f;
+            public float evadeChance = 0.35f;
+            public float evadeReaction = 0.16f, evadeCooldown = 1.6f, evadeRange = 2.6f, evadeSpeed = 7.5f;
+        }
+
+        public MeilinT meilin = new MeilinT();
+        public UiT ui = new UiT();
         public PlayerT player = new PlayerT();
         public List<SkillT> skills = new List<SkillT>();
         public List<EnemyT> enemies = new List<EnemyT>();
@@ -113,6 +143,11 @@ namespace EW
         public List<DifficultyT> difficulties = new List<DifficultyT>();
         /// <summary>진행 보상 (경험치). 적을 쓰러뜨려 얻는 경험치는 없다 — 생존·탐색·목표로 성장한다.</summary>
         public int expClue = 8, expSection = 20, expQuiet = 12, expNegotiate = 30;
+        /// <summary>2026-11-28 6차 8-3: 보스 AI 방식. Scripted (규칙 기반) / Learned (학습 정책, 없으면 규칙 기반으로 대체).</summary>
+        public string bossAIMode = "Scripted";
+        /// <summary>2026-11-28 7차 7번: 보스별 AI 방식 (Scripted / Learned(=v1) / Learned_v2). 없는 보스는 bossAIMode 를 쓴다.</summary>
+        public List<BossModeT> bossAIModes = new List<BossModeT>();
+        [Serializable] public class BossModeT { public string boss, mode; }
 
         static ActionTuning cached;
         public static ActionTuning I
@@ -134,6 +169,13 @@ namespace EW
         }
 
         public static void Reload() { cached = null; }
+
+        /// <summary>입력 없이 사라지는 글자의 최소 표시 시간 (글자 수 x 0.12 + 1.0 초).</summary>
+        public static float ReadableSeconds(string text)
+        {
+            var u = I.ui;
+            return (string.IsNullOrEmpty(text) ? 0 : text.Length) * u.autoBubblePerChar + u.autoBubbleBase;
+        }
 
         public SkillT Skill(string id) { foreach (var s in skills) if (s.id == id) return s; return null; }
         public EnemyT Enemy(string id) { foreach (var e in enemies) if (e.id == id) return e; return enemies.Count > 0 ? enemies[0] : new EnemyT(); }

@@ -1,0 +1,483 @@
+[
+ {
+  "file": "1. Intro.wav",
+  "id": "bgm_intro",
+  "bus": "Bgm"
+ },
+ {
+  "file": "1층 문 폐쇄.wav",
+  "id": "floor1_door_shut",
+  "bus": "Sfx"
+ },
+ {
+  "file": "2. 루가 아이콘(인터넷, 문서) 건들때 나는 소리.mp3",
+  "id": "ui_icon_touch",
+  "bus": "Ui"
+ },
+ {
+  "file": "2. 컴퓨터 접속시 나는 소리.mp3",
+  "id": "pc_connect",
+  "bus": "Sfx"
+ },
+ {
+  "file": "2. 컴퓨터에서 연구실로 보낼 때 소리.wav",
+  "id": "pc_send_lab",
+  "bus": "Sfx"
+ },
+ {
+  "file": "3. 경고등 소리.mp3",
+  "id": "alarm_light",
+  "bus": "Ambience"
+ },
+ {
+  "file": "3. 낌새를 눈치챈 소리.mp3",
+  "id": "suspicion",
+  "bus": "Ambience"
+ },
+ {
+  "file": "3. 문 열리는 소리.wav",
+  "id": "door_open",
+  "bus": "Sfx"
+ },
+ {
+  "file": "3. 연구실 소리.mp3",
+  "id": "lab_room",
+  "bus": "Ambience"
+ },
+ {
+  "file": "F의 탈출 참여.wav",
+  "id": "bgm_f_joins",
+  "bus": "Bgm"
+ },
+ {
+  "file": "Thud  소리.mp3",
+  "id": "thud",
+  "bus": "Sfx"
+ },
+ {
+  "file": "건물 붕괴.wav",
+  "id": "building_collapse",
+  "bus": "Sfx"
+ },
+ {
+  "file": "경비 봇 빔 소리.wav",
+  "id": "bot_beam",
+  "bus": "Sfx"
+ },
+ {
+  "file": "경비봇 공격 소리.wav",
+  "id": "bot_attack",
+  "bus": "Sfx"
+ },
+ {
+  "file": "경비봇 돌아다니는 소리.wav",
+  "id": "bot_patrol",
+  "bus": "Sfx",
+  "loopStart": 0.5,
+  "loopEnd": 1.0
+ },
+ {
+  "file": "경비봇 생성.wav",
+  "id": "bot_spawn",
+  "bus": "Sfx"
+ },
+ {
+  "file": "경비봇 의심 게이지 차오르는 소리.wav",
+  "id": "bot_suspicion",
+  "bus": "Sfx"
+ },
+ {
+  "file": "구두 소리.mp3",
+  "id": "heels",
+  "bus": "Sfx"
+ },
+ {
+  "file": "긴급 상황_bass.mp3",
+  "id": "emergency_bass",
+  "bus": "Bgm"
+ },
+ {
+  "file": "나뭇잎.wav",
+  "id": "leaves",
+  "bus": "Sfx"
+ },
+ {
+  "file": "넌 내 진짜 동생이야.wav",
+  "id": "bgm_real_brother",
+  "bus": "Bgm"
+ },
+ {
+  "file": "따발총 소리.mp3",
+  "id": "gunfire",
+  "bus": "Sfx"
+ },
+ {
+  "file": "라크리모사 등장.wav",
+  "id": "bgm_lacrimosa",
+  "bus": "Bgm"
+ },
+ {
+  "file": "라크리모사 OST.wav",
+  "id": "bgm_lacrimosa_ost",
+  "bus": "Bgm"
+ },
+ {
+  "file": "라크리모사 전 영역 공격.wav",
+  "id": "lac_full_attack",
+  "bus": "Sfx"
+ },
+ {
+  "file": "라크리모사 퍼지는 공격.wav",
+  "id": "lac_spread_attack",
+  "bus": "Sfx"
+ },
+ {
+  "file": "루 f키.mp3",
+  "id": "lu_f",
+  "bus": "Sfx"
+ },
+ {
+  "file": "루 q키.wav",
+  "id": "lu_q",
+  "bus": "Sfx"
+ },
+ {
+  "file": "루 걷는소리_ deafult.wav",
+  "id": "lu_walk",
+  "bus": "Sfx"
+ },
+ {
+  "file": "루 대쉬 소리.mp3",
+  "id": "lu_dash",
+  "bus": "Sfx"
+ },
+ {
+  "file": "루 라비엘의 재회.wav",
+  "id": "bgm_raviel_reunion",
+  "bus": "Bgm"
+ },
+ {
+  "file": "루 문 두드리는 소리.mp3",
+  "id": "lu_knock",
+  "bus": "Sfx"
+ },
+ {
+  "file": "루 바닥에 던져지는 소리.mp3",
+  "id": "lu_thrown",
+  "bus": "Sfx"
+ },
+ {
+  "file": "루 스캔.mp3",
+  "id": "lu_scan",
+  "bus": "Sfx"
+ },
+ {
+  "file": "루 약한 전기.mp3",
+  "id": "lu_weak_elec",
+  "bus": "Sfx"
+ },
+ {
+  "file": "루 에너지 충전.mp3",
+  "id": "lu_charge",
+  "bus": "Sfx"
+ },
+ {
+  "file": "루 점프.wav",
+  "id": "lu_jump",
+  "bus": "Sfx"
+ },
+ {
+  "file": "메이린 꽂히는 공격.wav",
+  "id": "meilin_plunge",
+  "bus": "Sfx"
+ },
+ {
+  "file": "메이린 등장 씬.mp3",
+  "id": "bgm_meilin_entrance",
+  "bus": "Bgm"
+ },
+ {
+  "file": "메이린 전투 OST.wav",
+  "id": "bgm_meilin_battle",
+  "bus": "Bgm"
+ },
+ {
+  "file": "문 해킹.wav",
+  "id": "door_hack",
+  "bus": "Sfx"
+ },
+ {
+  "file": "바이너리 분석기 레이저.mp3",
+  "id": "analyzer_laser",
+  "bus": "Sfx"
+ },
+ {
+  "file": "바이너리 분석기 전기 공격.wav",
+  "id": "analyzer_elec",
+  "bus": "Sfx"
+ },
+ {
+  "file": "바이너리 분석기 전투_bass.mp3",
+  "id": "bgm_analyzer_battle",
+  "bus": "Bgm"
+ },
+ {
+  "file": "바이너리 분석기 타이머.wav",
+  "id": "analyzer_timer",
+  "bus": "Sfx"
+ },
+ {
+  "file": "바이너리 분석기 탈출.wav",
+  "id": "analyzer_escape",
+  "bus": "Sfx"
+ },
+ {
+  "file": "바이너리 분석기 회로 확인.wav",
+  "id": "analyzer_circuit_ok",
+  "bus": "Sfx"
+ },
+ {
+  "file": "베넬 가스 분출.mp3",
+  "id": "venelle_gas",
+  "bus": "Sfx"
+ },
+ {
+  "file": "베넬 뛰는 소리.wav",
+  "id": "venelle_run",
+  "bus": "Sfx"
+ },
+ {
+  "file": "베넬 선택.wav",
+  "id": "bgm_venelle_choice",
+  "bus": "Bgm"
+ },
+ {
+  "file": "베넬 압력 공격.mp3",
+  "id": "venelle_pressure",
+  "bus": "Sfx"
+ },
+ {
+  "file": "베넬 용액 분사.mp3",
+  "id": "venelle_spray",
+  "bus": "Sfx"
+ },
+ {
+  "file": "베넬 일반 공격.mp3",
+  "id": "venelle_attack",
+  "bus": "Sfx"
+ },
+ {
+  "file": "베넬 전투 ost.wav",
+  "id": "bgm_venelle_battle",
+  "bus": "Bgm"
+ },
+ {
+  "file": "보스 대쉬 소리.mp3",
+  "id": "boss_dash",
+  "bus": "Sfx"
+ },
+ {
+  "file": "불타는 건물.mp3",
+  "id": "burning_building",
+  "bus": "Ambience"
+ },
+ {
+  "file": "생존자가 여기 있다.mp3",
+  "id": "survivor_here",
+  "bus": "Sfx"
+ },
+ {
+  "file": "수용소 신음소리.mp3",
+  "id": "holding_moans",
+  "bus": "Ambience"
+ },
+ {
+  "file": "승강기 1차 붕괴.wav",
+  "id": "lift_collapse1",
+  "bus": "Sfx"
+ },
+ {
+  "file": "승강기 2차 붕괴.wav",
+  "id": "lift_collapse2",
+  "bus": "Sfx"
+ },
+ {
+  "file": "승강기 3차 붕괴.wav",
+  "id": "lift_collapse3",
+  "bus": "Sfx"
+ },
+ {
+  "file": "승강기 부딪힌 소리.mp3",
+  "id": "lift_impact",
+  "bus": "Sfx"
+ },
+ {
+  "file": "신호 없음.wav",
+  "id": "no_signal",
+  "bus": "Sfx"
+ },
+ {
+  "file": "쓰레기장 ost.mp3",
+  "id": "bgm_junkyard",
+  "bus": "Bgm"
+ },
+ {
+  "file": "아우렐리우스 1차 전투.wav",
+  "id": "bgm_aurelius1",
+  "bus": "Bgm"
+ },
+ {
+  "file": "아우렐리우스 3차 공격.wav",
+  "id": "bgm_aurelius3",
+  "bus": "Bgm"
+ },
+ {
+  "file": "아우렐리우스 공격 판정.mp3",
+  "id": "aur_hit",
+  "bus": "Sfx"
+ },
+ {
+  "file": "아우렐리우스 손.wav",
+  "id": "aur_hand",
+  "bus": "Sfx"
+ },
+ {
+  "file": "아우렐리우스 에너지 빔.wav",
+  "id": "aur_energy_beam",
+  "bus": "Sfx"
+ },
+ {
+  "file": "아우렐리우스 에너지 충전.mp3",
+  "id": "aur_energy_charge",
+  "bus": "Sfx"
+ },
+ {
+  "file": "아우렐리우스 최후.wav",
+  "id": "bgm_aurelius_end",
+  "bus": "Bgm"
+ },
+ {
+  "file": "아이템 픽업.mp3",
+  "id": "item_pickup",
+  "bus": "Sfx"
+ },
+ {
+  "file": "에러.mp3",
+  "id": "error",
+  "bus": "Sfx"
+ },
+ {
+  "file": "전기 소리.wav",
+  "id": "elec",
+  "bus": "Sfx"
+ },
+ {
+  "file": "전기소리 1.wav",
+  "id": "elec1",
+  "bus": "Sfx"
+ },
+ {
+  "file": "전등 불 키기.wav",
+  "id": "light_on",
+  "bus": "Sfx"
+ },
+ {
+  "file": "철창 문 열리는 소리.mp3",
+  "id": "cell_door_open",
+  "bus": "Sfx"
+ },
+ {
+  "file": "펀치 소리.mp3",
+  "id": "punch",
+  "bus": "Sfx"
+ },
+ {
+  "file": "포식자 망가지는 소리.mp3",
+  "id": "predator_break",
+  "bus": "Sfx"
+ },
+ {
+  "file": "포식자 쓰러지는 소리.mp3",
+  "id": "predator_fall",
+  "bus": "Sfx"
+ },
+ {
+  "file": "포식자 예열음.mp3",
+  "id": "predator_warm",
+  "bus": "Ambience"
+ },
+ {
+  "file": "포식자 작동음.mp3",
+  "id": "predator_run",
+  "bus": "Ambience",
+  "loopStart": 1.1,
+  "loopEnd": 0.0
+ },
+ {
+  "file": "포식자 쾅.mp3",
+  "id": "predator_slam",
+  "bus": "Sfx"
+ },
+ {
+  "file": "포식자_bass.mp3",
+  "id": "predator_bass",
+  "bus": "Bgm",
+  "loopStart": 3.0,
+  "loopEnd": 4.0
+ },
+ {
+  "file": "폭발 카운트다운.mp3",
+  "id": "explosion_countdown",
+  "bus": "Sfx"
+ },
+ {
+  "file": "폭발소리.mp3",
+  "id": "explosion",
+  "bus": "Sfx"
+ },
+ {
+  "file": "회상씬_루_걸음소리.mp3",
+  "id": "flashback_steps",
+  "bus": "Sfx"
+ },
+ {
+  "file": "아우렐리우스 건물 붕괴.wav",
+  "id": "aur_building_collapse",
+  "bus": "Sfx"
+ },
+ {
+  "file": "ui.mp3",
+  "id": "ui_select",
+  "bus": "Ui"
+ },
+ {
+  "file": "대화창.mp3",
+  "id": "dialogue_open",
+  "bus": "Ui"
+ },
+ {
+  "file": "루 다쳤을 때.mp3",
+  "id": "lu_hurt",
+  "bus": "Sfx"
+ },
+ {
+  "file": "수용소 철문 개방.mp3",
+  "id": "holding_gate",
+  "bus": "Sfx"
+ },
+ {
+  "file": "핏자국 소리.mp3",
+  "id": "blood_splat",
+  "bus": "Sfx"
+ },
+ {
+  "file": "루 쓰레기장 발소리.mp3",
+  "id": "lu_junk_walk",
+  "bus": "Sfx"
+ },
+ {
+  "file": "바이너리 분석기 전투 OST.wav",
+  "id": "bgm_analyzer_ost",
+  "bus": "Bgm"
+ }
+]

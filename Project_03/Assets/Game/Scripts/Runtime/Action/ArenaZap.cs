@@ -13,8 +13,7 @@ namespace EW
         public override float PullPriority => 2f;
         public override void Pull(PowerSource src)
         {
-            if (User is MeilinBoss m) m.FloorZap();
-            else if (User is AureliusBoss a) a.CapacitorZap(this);
+            // 2026-11-25: 옛 메이린, 아우렐리우스 경기장 장치는 삭제됐다 (새 보스는 이 장치를 쓰지 않는다)
         }
     }
 }

@@ -76,8 +76,8 @@ namespace EW.EditorTools
         public static List<RoomDef> All()
         {
             if (cache != null) return cache;
-            cache = new List<RoomDef> { P01(), P02(), P03(), C01(), C02(), C03(), M09(), C04(), C05(), C06(), M14(), M13(), M15() };
-            cache.AddRange(UndergroundRooms().Concat(LateRooms()));   // 4~6장: EWRoomsUnderground.cs
+            cache = new List<RoomDef> { P01(), P02(), P03(), C01(), M58(), M63(), C02(), M15() };
+            cache.AddRange(UndergroundRooms().Concat(LateRooms()).Concat(RebuildRooms()));   // EWRoomsUnderground.cs, EWRoomsLate.cs, EWRoomsRebuild.cs
             return cache;
         }
 
@@ -222,8 +222,9 @@ namespace EW.EditorTools
                     it.promptOffset = new Vector2(0, 1.25f);
                     return it;
                 }
-                Icon(6f, 5f, "D_Icon_guide", "pc_guide", null, "pc_guide", "E-D05-47 안내서");
-                Icon(14f, 5f, "D_Icon_status", "pc_internet", null, "pc_internet", "인터넷 · 잠김");
+                // 2026-11-26 플레이 메모 P03: 맵 한가운데가 아니라 보통 컴퓨터 바탕화면처럼 왼쪽 위부터 세로로 정렬
+                Icon(1.6f, 9.0f, "D_Icon_guide", "pc_guide", null, "pc_guide", "E-D05-47 안내서");
+                Icon(1.6f, 6.8f, "D_Icon_status", "pc_internet", null, "pc_internet", "인터넷");
                 c.EventZone(1, 1, 18, 10, "pc_enter");
             };
             return r;
@@ -233,6 +234,7 @@ namespace EW.EditorTools
         // 왼쪽(0~24)은 인체 개조 실험실(조사 공간), 가운데(28.5)는 실험 통, 오른쪽(43.5)은 연구원이 들어온 문(방전에 비틀림).
         static RoomDef C01()
         {
+            // 2026-11-26 플레이 메모 C01: 이 맵에서는 절뚝거리며 걷는다 (아래 r.limp)
             const float OX = 22f;   // 옛 실험 통 방 좌표를 오른쪽으로 옮긴 양
             var g = new Grid(48, 13);
             g.Rect(0, 0, 47, 0, '#').Rect(0, 0, 0, 11, '#').Rect(45, 0, 47, 11, '#').Rect(0, 12, 47, 12, '#');
@@ -240,7 +242,7 @@ namespace EW.EditorTools
             g.Rect(1, 11, 9, 11, '#');
             var r = R("C01", "C01_TankLab", "실험실", Theme.Lab, g.Rows());
             r.altAmbienceFlag = "c1_tank_broken"; r.altAmbience = "amb_lab_dark";
-            r.useAlarmAmbience = true;
+            r.useAlarmAmbience = true; r.limp = true;
             r.layers = c => EWSceneBuilder.LabLayers(c, 0, c.H - 12 + 1.6f, c.H - 2.6f);
             r.extra = c =>
             {
@@ -252,6 +254,8 @@ namespace EW.EditorTools
                 c.Mark("tank", tankPos);
                 c.Spawn(28, 11, "tank", -1);
                 c.Spawn(28, 11, "start", -1);
+                // 2026-11-27 4차 3번: 두 출발점이 바닥 높이라 통 받침(높이 0.5, TankWall) 안에 몸이 묻힌 채 시작했다 (일어서면 겹쳐 움직이지 못함). 받침 윗면으로 올린다
+                foreach (var sn in new[] { "Spawn_tank", "Spawn_start" }) { var st = c.root.Find(sn); if (st != null) st.position += Vector3.up * 0.52f; }
                 var walls = new List<Collider2D>();
                 // 통 안 바닥 (받침 윗면 0.5): 루가 받침 위에 서서 몸 전체가 유리 안쪽에 들어간다
                 foreach (var (ox, oy, w, h) in new[] { (-1.1f, 1.7f, 0.15f, 3.4f), (1.1f, 1.7f, 0.15f, 3.4f), (0f, 3.4f, 2.4f, 0.12f), (0f, 0.25f, 2.05f, 0.5f) })
@@ -272,20 +276,15 @@ namespace EW.EditorTools
                 c.Mark("door", Vector2.zero, door.gameObject);
                 c.Decor(doorPos + new Vector2(0, 3.0f), Ctx.S("S_SignIsolation"), -1, 1, "SignIsolation");
                 c.Mark("clue_gap", doorPos + new Vector2(0, 2.2f));
-                var gap = c.Inspect(doorPos, null, "c01_gap", null, ev: "op_gap", prompt: "문틈", range: 1.3f);
+                var gap = c.Inspect(doorPos, null, "c01_door", null, ev: "c01_door", prompt: "문", range: 1.3f);
                 gap.requireFlag = "op_tank_done"; gap.promptOffset = new Vector2(0, 2.8f);
                 // ---- 압수품 바구니 (탈출 경로 위): 루의 겉옷 주머니에 초콜릿이 남아 있다 (베넬에게 건넬 수 있는 근거)
                 var basket = c.Decor(new Vector2(18.6f + OX, floor), Ctx.P0("Prop_Clothes"), -1, 1, "Confiscated");
-                var bk = c.Inspect(new Vector2(18.6f + OX, floor), null, "c01_confiscated", null, ev: "lab_pouch", prompt: "압수품 바구니", range: 1.0f);
-                bk.requireFlag = "op_tank_done"; bk.hideFlag = "got_pouch";
-                c.FlagSwitch("PouchTaken", "got_pouch", null, new[] { basket });
                 // ---- 제어 콘솔 (켜짐 → 파손, 잔류 스파크)
                 foreach (var (x, n) in new[] { (10.6f + OX, 1), (14.8f + OX, 2) })
                 {
                     c.Frames(new Vector2(x, floor), Ctx.SF("L_Console"), -2, "Console" + n, ("c1_tank_broken", 2));
                     c.Sparks(new Vector2(x, floor + 0.9f), "c1_tank_broken", 0.4f);
-                    var ci = c.Inspect(new Vector2(x, floor), null, "c01_console_" + n, "c1_console_broken", prompt: "콘솔");
-                    ci.requireFlag = "op_tank_done";
                 }
                 // ---- 천장 조명 (방전 때 꺼짐)
                 var glows = new List<GameObject>();
@@ -301,45 +300,29 @@ namespace EW.EditorTools
                 var em = Ctx.P("Prop_EmergencyLight");
                 c.Decor(new Vector2(17f + OX, floor + 3.6f), em.FirstOrDefault(), 2, 1, "EmergencyLight");
                 c.Glow(new Vector2(17f + OX, floor + 3.8f), 1.6f, new Color(1f, 0.25f, 0.2f, 0.45f), 42, null, true);
-                var ei = c.Inspect(new Vector2(17f + OX, floor), null, "c01_emergency", null, ev: "lab_emergency", prompt: "비상등", range: 1.0f);
-                ei.requireFlag = "op_tank_done";
                 c.Decor(new Vector2(5f, floor + 4.2f), em.FirstOrDefault(), 2, 1, "EmergencyLight2");
                 c.Glow(new Vector2(5f, floor + 4.4f), 1.4f, new Color(1f, 0.3f, 0.22f, 0.35f), 42, null, true);
                 // ---- 정전된 실험실 (조사 공간). 진행 대상은 밝게, 장식은 어둡게.
                 float step = floor + 1f;   // 낮은 단 윗면
                 // 불투명 실험 용기 (소리만)
                 c.Decor(new Vector2(2.2f, step), Ctx.S("S_Jar1"), -2, 1, "Jar"); c.Decor(new Vector2(3.2f, step), Ctx.S("S_Jar0"), -2, 1, "Jar");
-                var jars = c.Inspect(new Vector2(2.7f, step), null, "c01_jars", null, ev: "lab_jars", prompt: "용기", range: 0.9f);
-                jars.requireFlag = "op_tank_done";
                 // 구속대 침대 + 꺼진 수술등 (다가가기 꺼림)
                 c.Decor(new Vector2(6.5f, step), Ctx.S("S_RestraintBed"), -1, 1, "RestraintBed");
                 c.Decor(new Vector2(6.5f, floor + 6.2f), Ctx.S("S_SurgLamp"), 2, 1, "SurgLamp");
                 c.Mark("bed", new Vector2(6.5f, step));
-                var bed = c.Inspect(new Vector2(8.6f, step), null, "c01_bed", null, ev: "lab_bed", prompt: "침대", range: 1.6f);
-                bed.requireFlag = "op_tank_done"; bed.promptOffset = new Vector2(-1.5f, 1.6f);
                 // 의료 도구 쟁반 (만지는 동작)
                 var tray = c.Decor(new Vector2(11.5f, floor), Ctx.S("S_ToolTray"), -1, 1, "ToolTray");
                 c.Mark("tools", Vector2.zero, tray);
-                var ti = c.Inspect(new Vector2(11.5f, floor), null, "c01_tools", null, ev: "lab_tools", prompt: "도구", range: 0.9f);
-                ti.requireFlag = "op_tank_done";
                 // 신체 도식 판 (핵심 단서: 확대)
                 c.Decor(new Vector2(14.5f, floor + 1.2f), Ctx.S("S_BodyBoard"), -3, 1, "BodyBoard");
                 c.Mark("clue_board", new Vector2(14.5f, floor + 1.9f));
-                var bd = c.Inspect(new Vector2(14.5f, floor), null, "c01_board", null, ev: "lab_board", prompt: "벽의 도식", range: 1.1f);
-                bd.requireFlag = "op_tank_done"; bd.promptOffset = new Vector2(0, 2.8f);
                 // 개조 부품 수거함 (소리만 들리는 반응)
                 var bin = c.Decor(new Vector2(17.6f, floor), Ctx.S("S_PartsBin"), -1, 1, "PartsBin");
                 c.Mark("bin", Vector2.zero, bin);
-                var bi = c.Inspect(new Vector2(17.6f, floor), null, "c01_bin", null, ev: "lab_bin", prompt: "수거함", range: 0.9f);
-                bi.requireFlag = "op_tank_done";
                 // 관찰창 (유리 뒤 실루엣)
                 c.Decor(new Vector2(20.8f, floor + 1.2f), Ctx.S("S_ObsWindow"), -20, 1, "ObsWindow");
-                var wi = c.Inspect(new Vector2(20.8f, floor), null, "c01_window", null, ev: "lab_window", prompt: "관찰창", range: 1.0f);
-                wi.requireFlag = "op_tank_done"; wi.promptOffset = new Vector2(0, 3.2f);
                 // 번호가 붙은 보관함
                 c.Decor(new Vector2(24.2f, floor), Ctx.S("S_Lockers"), -3, 1, "Lockers");
-                var lk = c.Inspect(new Vector2(24.2f, floor), null, "c01_lockers", null, ev: "lab_lockers", prompt: "보관함 (47번)", range: 1.0f);
-                lk.requireFlag = "op_tank_done"; lk.promptOffset = new Vector2(0, 1.8f);
                 // ---- 작업등 4개 (깨달음 뒤 차례로 켜짐) + 경광등 (경보 때만)
                 int li = 1;
                 foreach (var x in new[] { 26f, 18f, 10f, 3.5f }) c.WorkLamp(new Vector2(x, floor + 6.4f), "lab_power_" + (li++));
@@ -362,395 +345,145 @@ namespace EW.EditorTools
                 c.Mark("r1_stop", new Vector2(17.6f + OX, floor)); c.Mark("r2_stop", new Vector2(19.3f + OX, floor));
                 c.Mark("r1_near", new Vector2(9.0f + OX, floor)); c.Mark("r2_near", new Vector2(10.3f + OX, floor));
                 c.Mark("r1_down", new Vector2(12.2f + OX, floor)); c.Mark("r2_down", new Vector2(15.6f + OX, floor));
-                foreach (var (n, x) in new[] { (1, 12.2f + OX), (2, 15.6f + OX) })
-                {
-                    var ri = c.Inspect(new Vector2(x, floor), null, "c01_researcher_" + n, null, ev: "lab_researcher", prompt: "연구원");
-                    ri.requireFlag = "c1_researchers_down";
-                }
                 c.Mark("cam_lab", new Vector2(14f + OX, floor + 1.9f));
             };
             return r;
         }
 
-        // ================================================================ C02 감시 복도 (2026-11-15): 짧은 직선 가속 → CCTV(W 로 잠깐 끄기) → 전경 엄폐 구간 → 출구
-        // 경비가 없는 구역: CCTV 가 신고하면 오른쪽 끝 출입구에서 지원 드론이 온다 (Reinforcements).
-        static RoomDef C02()
+        // ================================================================ M58 격리 실험동 복도 (2026-11-26 플레이 메모 C02: 베넬을 만나기 전 걷던 복도 복원)
+        // 2026-11-26 플레이 메모 B1: 튜토리얼 구간 1. 경보등이 돌고 경비봇이 순찰한다 (실험실 문을 나서면 경보가 켜진다).
+        // 이동 -> 점프 (낮은 턱) -> 대시 -> 엎드리기 (천장이 낮은 배관 밑) -> 숨기 (순찰 경비봇 앞 엄폐물) 를 차례로 한 번씩 안내한다.
+        static RoomDef M58()
         {
             var g = new Grid(58, 12);
             g.Rect(0, 0, 57, 0, '#').Rect(0, 0, 0, 11, '#').Rect(57, 0, 57, 11, '#').Rect(0, 11, 57, 11, '#');
             g.Rect(57, 6, 57, 10, '.');
-            // 엄폐 구간 위의 짧은 높은 통로 (CCTV2 를 머리 위로 지나가는 다른 길)
-            g.Rect(37, 9, 45, 9, '=');
-            var r = R("C02", "C02_EscapeWing", "격리 실험동 복도", Theme.Lab, g.Rows());
+            g.Rect(11, 10, 12, 10, '#');                 // 낮은 턱 (점프)
+            g.Rect(25, 1, 30, 9, '#');                   // 낮은 배관 (밑으로 엎드려 지나간다, 틈 높이 1)
+            var r = R("M58", "M58_IsolationHall", "격리 실험동 복도", Theme.Lab, g.Rows());
             r.useAlarmAmbience = true;
             r.layers = c => EWSceneBuilder.LabLayers(c, 1);
             r.extra = c =>
             {
                 float floor = c.H - 11;
-                c.Spawn(2, 10, "from_lab", 1);
                 c.Spawn(2, 10, "start", 1);
-                c.Spawn(55, 10, "from_c03", -1);
                 c.Decor(new Vector2(1.3f, floor), Ctx.SF("L_Door").ElementAtOrDefault(2), -6, 1, "GapDoor");
                 c.Checkpoint(2, 6, 4, 10);
                 foreach (var x in new[] { 6f, 20f, 34f, 50f }) c.Alarm(new Vector2(x, floor + 5.6f));
-                // A. 직선 가속 구간 (x 3~13): 아무것도 없다 — 달린다
-                // B. CCTV 1 (x 14~24): W 로 잠깐 끄고 지나간다. 고체 상자(발판)는 시야를 막는 엄폐가 아니라 길막·발판
-                c.Camera(new Vector2(19.5f, floor + 4.6f), "C02_cam1", -150f, -30f, 0.25f);
-                c.Crate(23.25f, floor);
-                c.EventZone(11, 6, 12, 10, "c2s_jam_tut");
-                // C. CCTV 2 + 전경 엄폐물 (x 27~46): 시선이 지나갈 때 선반 뒤에 S 로 숨는다 (또는 W, 또는 위 통로)
-                c.Checkpoint(25, 6, 26, 10);
-                c.Camera(new Vector2(36.5f, floor + 4.6f), "C02_cam2", -165f, -15f, 0.6f);
-                c.HideCover(30.2f, floor, "S_HideRack");
+                c.Tip(4.5f, floor, "tut_move", "A  D   좌우 이동", 3f);
+                c.Tip(9.2f, floor, "tut_jump", "Space   점프");
+                c.Tip(17f, floor, "tut_dash", "같은 방향키 두 번   대시");
+                c.Tip(23.2f, floor, "tut_crouch", "S   엎드리기 (낮은 곳을 지나간다)");
+                // 숨기: 순찰 경비봇이 오가는 앞에 엄폐물
+                c.Tip(33.5f, floor, "tut_hide", "엄폐물 앞에서 Space   숨기");
                 c.HideCover(35.6f, floor, "S_HideSacks");
-                c.HideCover(41.4f, floor, "S_HideRack");
+                c.HideCover(43.4f, floor, "S_HideRack");
                 c.Crate(39.0f, floor, "S_CrateS");
-                c.EventZone(27, 6, 28, 10, "c2s_cover_tut");
-                // D. 출구 앞 짧은 직선 (지원 드론이 들어오는 문)
-                c.Reinforce(new Vector2(56.2f, floor + 2.6f));
-                c.Checkpoint(48, 6, 49, 10);
-                c.Exit(57, 6, 57, 10, "C03", "start");
+                c.Guard(48, 10, "M58_g1", "patrol_guard", 37f, 54f, -1);
+                c.Spawn(55, 10, "from_m63", -1);
+                LExit(c, "M58.east", 57, 6, 57, 10);
             };
             return r;
         }
 
-        // ================================================================ C03 설비실 (2026-11-15): 높낮이 + 순찰 경비(Q 경직 → Shift 로 빠져나감) + 노출 전원으로 셔터 제어판 파괴(E)
-        static RoomDef C03()
+        // ================================================================ M63 실험동 배선실 (2026-11-26 플레이 메모 B1: 튜토리얼 구간 2)
+        // 경비봇 둘 (Q 전기 방출로 멈추기, E 간섭으로 잠깐 끄기), 높은 출구까지 전선 (F 전선 타기). 경보등이 돈다.
+        static RoomDef M63()
         {
-            var g = new Grid(64, 14);
-            g.Rect(0, 0, 63, 0, '#').Rect(0, 0, 0, 13, '#').Rect(63, 0, 63, 13, '#').Rect(0, 13, 63, 13, '#');
-            g.Rect(0, 9, 0, 12, '.').Rect(63, 9, 63, 12, '.');
-            // 높낮이: 왼쪽 설비 단 (발판 두 층) + 오른쪽 자료실 위층 (사다리)
-            g.Rect(8, 11, 13, 11, '=').Rect(14, 9, 19, 9, '=');
-            g.Set(39, 7, '^'); g.Rect(39, 8, 39, 12, 'H'); g.Rect(40, 7, 58, 7, '=');
-            g.Set(50, 6, 'k');
-            var r = R("C03", "C03_SpecimenArchive", "설비실 · 자료실", Theme.Lab, g.Rows());
-            r.layers = c =>
-            {
-                EWSceneBuilder.LabLayers(c, 0);
-                float floor = c.H - 13;
-                foreach (var x in new[] { 33f })
-                    c.Layer(Ctx.S("L_Chamber"), new Vector2(x, floor + 1.7f), -42, 0.12f, new Color(0.8f, 0.85f, 0.95f), 1f, "Chamber");
-            };
+            var g = new Grid(32, 12);
+            g.Rect(0, 0, 31, 0, '#').Rect(0, 0, 0, 11, '#').Rect(31, 0, 31, 11, '#').Rect(0, 11, 31, 11, '#');
+            g.Rect(0, 6, 0, 10, '.');
+            g.Rect(26, 6, 30, 10, '#');                  // 높은 층계 (점프로는 못 오른다, 전선으로)
+            g.Rect(31, 2, 31, 5, '.');
+            var r = R("M63", "M63_WiringRoom", "실험동 배선실", Theme.Lab, g.Rows());
+            r.useAlarmAmbience = true;
+            r.layers = c => EWSceneBuilder.LabLayers(c, 0);
             r.extra = c =>
             {
-                float floor = c.H - 13;
-                c.Spawn(2, 12, "start", 1);
-                c.Spawn(2, 12, "from_c02", 1);
-                c.Spawn(61, 12, "from_cargo", -1);
-                c.Spawn(54, 6, "from_cafe", -1);
-                c.Checkpoint(1, 9, 2, 12);
-                // A. 설비 단 아래 순찰 경비: Q(톡!)로 경직시킨 뒤 Shift 로 지나가거나, 위 발판으로 넘어간다
-                c.Guard(18, 12, "C03_guard1", "patrol_guard", 14f, 23f, -1);
-                c.HideCover(6.2f, floor, "S_HideSacks");
-                c.Crate(24.25f, floor, "S_CrateS");
-                // B. 셔터 (x 27): 옆 노출 전원에서 E 로 제어판을 터뜨려 연다
-                c.PowerSrc(new Vector2(22.4f, floor + 3.1f), "C03_src", 1);
-                var sp = c.Panel(new Vector2(26.0f, floor), "C03_panel", "c03_shutter_open");
-                var shutterPos = new Vector2(27.5f, floor);
-                var sh = c.Frames(shutterPos, Ctx.SF("L_Door"), -1, "Shutter", ("c03_shutter_open", 1));
-                var blk = c.Obj("ShutterBlock", shutterPos + new Vector2(0, 2f));
-                var bbc = blk.AddComponent<BoxCollider2D>(); bbc.size = new Vector2(0.9f, 4f);
-                c.FlagSwitch("ShutterC03", "c03_shutter_open", null, null, new Collider2D[] { bbc });
-                var si = c.Inspect(shutterPos + new Vector2(-0.7f, 0), null, "c03_shutter", "c3_shutter_locked", prompt: "셔터");
-                si.hideFlag = "c03_shutter_open";
-                c.Checkpoint(29, 9, 29, 12);
-                // C. 자료실 (광고·오래된 양식·기록은 그대로) + CCTV + 순찰 경비 + 엄폐
-                Inspect Poster(int x, string id, string dlg, string ev = null, string prompt = "광고") =>
-                    c.Inspect(c.Cell(x, 12) + new Vector2(0, 0.9f), Ctx.P0("Prop_PosterEmblem"), id, dlg, ev: ev, order: -6, prompt: prompt);
-                Poster(31, "m08_ad_aurelius", "c2_ad_aurelius");
-                Poster(34, "m08_ad_meilin", "c2_ad_meilin");
-                Poster(37, "m08_ad_lacrimosa", "c2_ad_lacrimosa");
-                Poster(44, "m08_old_form", null, "c2_ad_first", "오래된 양식");
-                c.Decor(c.Cell(48, 12), Ctx.P0("Prop_Desk"), -2); c.Doc(48, 12, "D01", "m08_doc_d01");
-                c.Camera(new Vector2(35.5f, floor + 4.2f), "C03_cam", -160f, -60f, 0.3f);
-                c.Guard(52, 12, "C03_guard", "patrol_guard", 45.5f, 55.5f, -1);
-                c.HideCover(47.2f, floor, "S_HideRack");
-                c.Crate(53.75f, floor);
-                c.Tray(new Vector2(57.5f, floor + 5.7f), "C03_tray");
-                c.Door(56, 6, "M09", "from_archive", "직원 식당");
-                c.Reinforce(new Vector2(62.5f, floor + 2.8f));
-                c.Exit(0, 9, 0, 12, "C02", "from_c03");
-                c.Exit(63, 9, 63, 12, "C04", "start");
-            };
-            r.useAlarmAmbience = true;
-            return r;
-        }
-
-        static RoomDef M09()
-        {
-            var r = R("M09", "M09_StaffCafeteria", "직원 식당", Theme.Lab,
-                "######################",
-                "#....................#",
-                "#....................#",
-                "#....................#",
-                "#....................#",
-                "#....................#",
-                "#....................#",
-                "#....................#",
-                "#....................#",
-                "#....................#",
-                "#.Df......V.R..T.T...#",
-                "######################");
-            r.legend['D'] = (c, x, y) => c.Door(x, y, "C03", "from_cafe", "자료실로");
-            r.legend['f'] = (c, x, y) => c.Spawn(x, y, "from_archive", 1);
-            r.legend['V'] = (c, x, y) =>
-            {
-                var fr = Ctx.P("Prop_Vending");
-                var d = c.Device(c.Cell(x, y), "M09_vending", DeviceKind.Vending, new[] { fr[0] }, new[] { fr[1] }, new[] { fr[2] }, essential: true, order: 1);
-                var it = d.gameObject.AddComponent<Inspect>(); it.id = "m09_vending"; it.eventId = "c2_vending"; it.promptText = "자판기"; it.promptOffset = new Vector2(0, 2.3f);
-            };
-            r.legend['R'] = (c, x, y) => c.Inspect(c.Cell(x, y), Ctx.P0("Prop_Lever"), "m09_lever", null, ev: "c2_lever", prompt: "수동 리셋");
-            r.legend['T'] = (c, x, y) => c.Decor(c.Cell(x, y), Ctx.P0("Prop_Desk"), -2);
-            r.extra = c => c.BubbleZone(8, 2, 12, 10, "vending");
-            return r;
-        }
-
-        // ================================================================ 화물 적재장: 가운데 큰 기계, 두 높이, 전원선 우회
-        static RoomDef C04()
-        {
-            string inner = "#" + new string('.', 44) + ".";
-            var rows = new List<string>
-            {
-                new string('#', 46),
-                inner, inner, inner,
-                "#" + new string('.', 27) + "k" + new string('.', 16) + ".",
-                "#" + new string('.', 21) + new string('=', 12) + "^" + new string('.', 8) + "r" + "..",
-                "#" + new string('.', 33) + "H" + new string('.', 5) + new string('#', 6),
-                "#" + new string('.', 33) + "H" + new string('.', 10) + "#",
-                "#" + new string('.', 33) + "H" + new string('.', 10) + "#",
-                "#" + new string('.', 33) + "H" + new string('.', 10) + "#",
-                ".." + "s.k..C" + new string('.', 23) + "E.." + "H" + new string('.', 10) + "#",
-                new string('#', 20) + new string('.', 8) + new string('#', 18),
-            };
-            var r = R("C04", "C04_CargoBay", "화물 적재장", Theme.Lab, rows.ToArray());
-            Open(r, 0, 1, 10);
-            r.layers = c =>
-            {
-                EWSceneBuilder.LabLayers(c, 1);
-                // 중경의 큰 크레인 (공간의 중심)
-                c.Layer(Ctx.S("L_Crane"), new Vector2(24f, c.H - 12f), -30, 0.15f, new Color(0.75f, 0.72f, 0.7f), 1f, "Crane");
-            };
-            r.legend['s'] = (c, x, y) => { c.Spawn(x, y, "start", 1); c.Spawn(x, y, "from_c03", 1); };
-            r.legend['r'] = (c, x, y) => c.Spawn(x, y, "from_lab", -1);
-            r.legend['C'] = (c, x, y) => c.Guard(x, y, "C04_carrier", "carrier_bot", x - 2.5f, x + 6f, 1);
-            r.legend['E'] = (c, x, y) => c.Guard(x, y, "C04_drone", "capture_drone", x - 6f, x + 1f, -1, null, true, 3.4f);
-            r.useAlarmAmbience = true;
-            r.extra = c =>
-            {
-                c.PowerLinePair("C04_line1", 17, 10, 23, 4, new[] { c.Cell(17, 7) + new Vector2(0, 0.5f), c.Cell(23, 5) + new Vector2(0, 0.5f) });
-                c.EventZone(13, 1, 15, 10, "c2_line_tutorial");
-                c.PowerLinePair("C04_line2", 38, 10, 43, 5, new[] { c.Cell(38, 6) + new Vector2(0, 0.5f), c.Cell(43, 7) });
-                c.Exit(0, 1, 0, 10, "C03", "from_cargo");
-                c.Exit(45, 1, 45, 5, "C05", "start");
                 float floor = c.H - 11;
-                c.Checkpoint(1, 1, 2, 10);
-                c.Crate(13.25f, floor); c.Crate(26.25f, floor, "S_CrateS");
-                c.Camera(new Vector2(30.5f, floor + 4.3f), "C04_cam", -170f, -40f, 0.5f);
-                c.HideCover(8.6f, floor, "S_HideRack");
-                c.Reinforce(new Vector2(44.5f, floor + 8.6f));
-                c.Tray(new Vector2(9.5f, floor + 5.6f), "C04_tray");
-                c.Decor(c.Cell(10, 10), Ctx.Named("Foozle_SciFiLab_Tileset/full_decor_tiles.png", "decor_6"), -4);
-                c.Decor(c.Cell(11, 10), Ctx.Named("Foozle_SciFiLab_Tileset/full_decor_tiles.png", "decor_7"), -4);
-                c.Inspect(c.Cell(5, 10), Ctx.Named("Foozle_SciFiLab_Tileset/full_decor_tiles.png", "decor_6"), "m10_crate", "sys_crate", order: -3, prompt: "상자");
+                c.Spawn(2, 10, "start", 1);
+                c.Checkpoint(1, 6, 3, 10);
+                foreach (var x in new[] { 7f, 18f, 28f }) c.Alarm(new Vector2(x, floor + 5.6f));
+                c.Tip(4.5f, floor, "tut_tok", "Q   전기 방출 (가까운 기계를 멈춘다)", 3f);
+                c.Guard(10, 10, "M63_g1", "patrol_guard", 7f, 13f, -1);
+                c.Tip(15f, floor, "tut_jam", "E   간섭 (앞쪽 기계를 잠깐 끈다)", 2.4f);
+                // 2026-11-30 R 키 기믹 1 (학습, 선택): 끊어진 굵은 전선에서 전력을 끌어와 순찰 경비봇을 쓰러뜨린다. E 로 지나가도 된다.
+                c.PowerSrc(new Vector2(16.8f, floor), "M63_power", 3, "끊어진 굵은 전선");
+                c.Tip(17.6f, floor, "tut_pull", "R   외부 전력 (전원의 전력으로 기계를 크게 부순다)", 1.4f);
+                c.Guard(20, 10, "M63_g2", "patrol_guard", 18f, 23.5f, -1);
+                c.Tip(23.8f, floor, "tut_wire", "전선 입구 옆에서 F   전선 타기", 2.4f);
+                c.PowerLinePair("M63_line", 24, 10, 28, 5, new[] { c.Cell(24, 3), c.Cell(28, 3) });
+                LExit(c, "M63.west", 0, 6, 0, 10);
+                LExit(c, "M63.east", 31, 2, 31, 5);
             };
             return r;
         }
 
-        // ================================================================ 3장
-        static RoomDef C05()
+        // ================================================================ C02 격리 복도 (2026-11-25, Notes C): 베넬 전투장
+        // 2026-11-26 플레이 메모: 가로 48 -> 24 (1/2), 베넬이 나오는 문은 맵 오른쪽 끝. 들어오는 쪽(왼쪽)은 M58 복도.
+        static RoomDef C02()
         {
-            var r = R("C05", "C05_CultureRoom", "배양실", Theme.Lab,
-                "################################################",
-                "#..............................................#",
-                "#..............................................#",
-                "#..............................................#",
-                "#...................................u.T........#",
-                "#...............................^========......#",
-                "#...............................H..............#",
-                "#...............................H..............#",
-                "#...............................H..............#",
-                "#...............................H..............#",
-                "#.s.1.k....G.....k...w....K.....H.6.....B.k..r.#",
-                "################################################");
-            Open(r, 0, 1, 10);
-            Open(r, 47, 1, 10);
-            r.legend['s'] = (c, x, y) => c.Spawn(x, y, "start", 1);
-            r.legend['r'] = (c, x, y) => c.Spawn(x, y, "from_mix", -1);
-            r.legend['u'] = (c, x, y) => c.Spawn(x, y, "from_greenhouse", -1);
-            r.legend['T'] = (c, x, y) => c.Door(x, y, "M14", "from_lab", "약품 온실");
-            r.legend['G'] = (c, x, y) => c.Guard(x, y, "C05_guard", "patrol_guard", x - 4f, x + 5f, 1);
-            r.legend['K'] = (c, x, y) => c.Guard(x, y, "C05_carrier", "carrier_bot", x - 4f, x + 4f, -1);
-            r.legend['w'] = (c, x, y) => c.ExposedWire(x, y, "C05_wire", 1);
-            r.useAlarmAmbience = true;
-            r.legend['B'] = (c, x, y) => c.Rest(c.Cell(x, y), Ctx.P0("Prop_Bench"), "pre_boss", "Bench_C05");
-            r.layers = c =>
-            {
-                EWSceneBuilder.LabLayers(c, 0);
-                foreach (var x in new[] { 10f, 24f, 37f })
-                    c.Layer(Ctx.S("L_Chamber"), new Vector2(x, c.H - 11f + 1.7f), -42, 0.12f, new Color(0.6f, 0.85f, 0.7f), 1f, "CultureTank");
-            };
-            r.extra = c =>
-            {
-                c.BubbleZone(18, 2, 26, 10, "smell");
-                c.Inspect(c.Cell(8, 10), Ctx.Named("Foozle_SciFiLab_Tileset/full_decor_tiles.png", "decor_5"), "m12_tank", "c3_lab_note", order: -3, prompt: "배양 통");
-                c.Exit(0, 2, 0, 10, "C04", "from_lab");
-                c.Exit(47, 2, 47, 10, "C06", "start");
-                float floor = c.H - 11;
-                c.Checkpoint(1, 2, 2, 10);
-                c.Crate(14.25f, floor); c.Crate(19.75f, floor, "S_CrateTall"); c.Crate(29.25f, floor);
-                c.Camera(new Vector2(38.5f, floor + 4.6f), "C05_cam", -165f, -50f, 0.2f);
-                c.HideCover(12.2f, floor, "S_HideSacks");
-                c.HideCover(25.6f, floor, "S_HideRack");
-                c.Reinforce(new Vector2(46.5f, floor + 3f));
-            };
-            return r;
-        }
-
-        // ================================================================ 베넬 복도: 위아래 발판 없는 좁고 긴 단층 복도 (실시간 첫 만남)
-        static RoomDef C06()
-        {
-            var g = new Grid(48, 8);
-            g.Rect(0, 0, 47, 0, '#').Rect(0, 0, 0, 7, '#').Rect(47, 0, 47, 7, '#').Rect(0, 7, 47, 7, '#');
-            g.Rect(0, 3, 0, 6, '.').Rect(47, 3, 47, 6, '.');
-            var r = R("C06", "C06_LongCorridor", "연결 복도", Theme.Lab, g.Rows());
+            var g = new Grid(24, 8);
+            g.Rect(0, 0, 23, 0, '#').Rect(0, 0, 0, 7, '#').Rect(23, 0, 23, 7, '#').Rect(0, 7, 23, 7, '#');
+            g.Rect(23, 3, 23, 6, '.');
+            var r = R("C02", "C02_EscapeWing", "격리 복도", Theme.Lab, g.Rows());
             r.useAlarmAmbience = true;
             r.layers = c => EWSceneBuilder.LabLayers(c, 0);
             r.extra = c =>
             {
                 float floor = c.H - 7;
                 c.Spawn(2, 6, "start", 1);
-                c.Spawn(45, 6, "from_mix", -1);
-                c.Mark("lu_enter", new Vector2(1.2f, floor));
-                c.Mark("lu_lean", new Vector2(6.2f, floor));
-                c.Mark("venelle_start", new Vector2(19.1f, floor));
-                var entry=c.Frames(new Vector2(19.1f,floor),Ctx.SF("L_Door"),-2,"VenelleEntrance");
-                c.Mark("venelle_door",Vector2.zero,entry.gameObject);
-                c.Mark("venelle_stop", new Vector2(14.6f, floor));
-                // 루 뒤의 문: 들어올 땐 열려 있고, 베넬이 루를 알아보는 순간 '쾅' 닫힌다 (뒤로 도망칠 수 없음)
+                c.Spawn(21, 6, "from_box", -1);
+                // 2026-11-27 플레이 메모 3차 2: 시작 1.2 는 왼쪽 벽 칸 (0~1) 과 몸 폭 (0.56) 이 겹쳐 벽에 끼어 제자리걸음을 했다. 벽에서 띄우고 더 멀리 걷는다
+                c.Mark("lu_enter", new Vector2(2.0f, floor));
+                c.Mark("lu_lean", new Vector2(6.8f, floor));
+                // 베넬이 나오는 문: 맵 오른쪽 끝 (출구 문 바로 앞)
+                c.Mark("venelle_start", new Vector2(21.6f, floor));
+                var entry = c.Frames(new Vector2(21.6f, floor), Ctx.SF("L_Door"), -2, "VenelleEntrance");
+                c.Mark("venelle_door", Vector2.zero, entry.gameObject);
+                c.Mark("venelle_stop", new Vector2(13.8f, floor));   // 2026-11-27 3차 2: 루가 멈추는 자리를 1.6 옮긴 만큼 (전투 시작 간격 7.45 유지)
+                // 루 뒤의 문: 들어올 땐 열려 있고, 루가 숨을 고르는 순간 '쾅' 닫힌다 (뒤로 도망칠 수 없음)
                 var bdoor = c.Frames(new Vector2(3.4f, floor), Ctx.SF("L_Door"), 2, "BackDoor", ("c6_door_open", 1));
                 c.Mark("back_door", Vector2.zero, bdoor.gameObject);
-                // Entrance door is scenery only: never obstruct post-fight passage.
                 c.Mark("v_alarm", new Vector2(8f, floor + 5.4f));
-                foreach (var x in new[] { 8f, 24f, 40f }) c.Alarm(new Vector2(x, floor + 5.4f));
-                foreach (var x in new[] { 12f, 30f }) c.WorkLamp(new Vector2(x, floor + 5.6f), "lab_power", 2.6f);
-                // 베넬 (등장 연출 → 실시간 만남). 결말 뒤에는 숨긴다.
-                var v = c.ActorEx(new Vector2(44f, floor), "venelle", "venelle", -1, null, null, Vector2.zero);
-                v.hideFlag = "c3_boss_done";
+                foreach (var x in new[] { 6f, 12f, 18f }) c.Alarm(new Vector2(x, floor + 5.4f));
+                foreach (var x in new[] { 8f, 16f }) c.WorkLamp(new Vector2(x, floor + 5.6f), "lab_power", 2.6f);
+                // 베넬 (등장 연출 → 실시간 전투). 상자 장면으로 옮긴 뒤(살림)에는 숨긴다. 처치 루트는 쓰러진 채 남는다.
+                var v = c.ActorEx(new Vector2(21.6f, floor), "venelle", "venelle", -1, null, null, Vector2.zero);
+                v.hideFlag = "venelle_spared";
                 var boss = v.gameObject.AddComponent<VenelleBoss>();
-                boss.corridorMin = 4.6f; boss.corridorMax = 42.4f;
-                // 3단계 위험 장치: 과부하 분전함 (벽)
-                var jgo = c.Obj("Junction", new Vector2(24.5f, floor + 0.6f));
+                boss.corridorMin = 3.6f; boss.corridorMax = 20.4f;
+                var jgo = c.Obj("Junction", new Vector2(12.5f, floor + 0.6f));
                 c.Sprite(jgo, Ctx.S("S_Junction"), 2);
-                var jh = jgo.AddComponent<JunctionHazard>(); jh.id = "C06_junction"; jh.displayName = "과부하 분전함"; jh.size = new Vector2(0.8f, 0.9f); jh.aimOffset = new Vector2(0, 0.45f);
+                var jh = jgo.AddComponent<JunctionHazard>(); jh.id = "C02_junction"; jh.displayName = "과부하 분전함"; jh.size = new Vector2(0.8f, 0.9f); jh.aimOffset = new Vector2(0, 0.45f);
                 boss.junction = jgo.transform;
-                c.Exit(0, 3, 0, 6, "C05", "from_mix", blockFlag: "c6_combat_locked", blockedDialogue: "sys_locked");
-                c.Exit(47, 3, 47, 6, "M13", "start", requireFlag: "c3_boss_done", blockedDialogue: "sys_locked");
+                LExit(c, "C02.east", 23, 3, 23, 6);
             };
             return r;
         }
 
-        static RoomDef M13()
-        {
-            var r = R("M13", "M13_MixingRoom", "혼합실", Theme.Lab,
-                "##############################",
-                "#............................#",
-                "#............................#",
-                "#............................#",
-                "#............................#",
-                "#..................====......#",
-                "#............................#",
-                "#............................#",
-                "#............................#",
-                "#............................#",
-                "#.s..k..Q..2.....p.V......r..#",
-                "##############################");
-            Open(r, 0, 1, 10);
-            Open(r, 29, 1, 10);
-            r.legend['s'] = (c, x, y) => c.Spawn(x, y, "start", 1);
-            r.legend['r'] = (c, x, y) => c.Spawn(x, y, "from_rest", -1);
-            r.legend['Q'] = (c, x, y) => c.Inspect(c.Cell(x, y), Ctx.Named("Foozle_SciFiLab_Tileset/full_decor_tiles.png", "decor_1"), "m13_shelf", "c3_chem_shelf", order: -3, prompt: "약품 선반");
-            r.legend['p'] = (c, x, y) => c.Puddle(x, y, 5, "M13_puddle");
-            r.legend['V'] = (c, x, y) => c.Inspect(c.Cell(x, y), Ctx.TP("Foozle_SciFiLab_Pickups/chemical_pot_item.png").FirstOrDefault(), "m13_mix", "c3_chem_shelf", order: -3, prompt: "혼합 장치");
-            r.layers = c =>
-            {
-                EWSceneBuilder.LabLayers(c, 1);
-                // 약품 통이 늘어선 높은 단 (베넬이 처음 서 있는 곳)
-                foreach (var x in new[] { 17f, 23.5f })
-                    c.Layer(Ctx.S("L_Chamber"), new Vector2(x, c.H - 6f), -30, 0.05f, new Color(0.55f, 0.85f, 0.6f), 0.8f, "MixTank");
-            };
-            r.extra = c =>
-            {
-                c.BubbleZone(15, 2, 21, 10, "puddle");
-                c.Exit(0, 2, 0, 10, "C06", "from_mix", blockFlag: "venelle_carried", blockedDialogue: "sys_locked");
-                c.Exit(29, 2, 29, 10, "M15", "start");
-                for (int i = 0; i < 3; i++)
-                    c.Decor(c.Cell(22 + i, 10), Ctx.TP("Foozle_SciFiLab_Pickups/chemical_pot_item.png").FirstOrDefault(), -3);
-            };
-            return r;
-        }
-
-        static RoomDef M14()
-        {
-            var r = R("M14", "M14_ChemGreenhouse", "약품 온실", Theme.Lab,
-                "############################",
-                "#..........................#",
-                "#..........................#",
-                "#..........................#",
-                "#..........................#",
-                "#..........................#",
-                "#..........................#",
-                "#..........................#",
-                "#..........................#",
-                "#..........................#",
-                "#Df...6.k...p...E...6.k.6..#",
-                "############################");
-            r.legend['D'] = (c, x, y) => c.Door(x, y, "C05", "from_greenhouse", "배양실로");
-            r.legend['f'] = (c, x, y) => c.Spawn(x, y, "from_lab", 1);
-            r.legend['p'] = (c, x, y) => c.Puddle(x, y, 4, "M14_puddle");
-            r.legend['E'] = (c, x, y) => c.Guard(x, y, "M14_drone", "capture_drone", x - 4f, x + 4f, -1, null, true, 3.2f);
-            r.extra = c => c.BubbleZone(4, 2, 10, 10, "smell");
-            return r;
-        }
-
+        // ================================================================ M15 상자가 있는 방 (2026-11-25, Notes D): 살림 루트의 상자 장면
         static RoomDef M15()
         {
-            var r = R("M15", "M15_ObservationLounge", "관찰 휴게실", Theme.Lab,
-                "##################################################",
-                "#................................................#",
-                "#................................................#",
-                "#................................................#",
-                "#.........................k......................#",
-                "#................^==============.................#",
-                "#................H...............................#",
-                "#................H...............................#",
-                "#................H...##########..................#",
-                "#................H...............................#",
-                "#.s...B...k......H...............................#",
-                "####################################......########");
-            Open(r, 0, 1, 10);
-            Open(r, 49, 1, 10);
-            r.legend['s'] = (c, x, y) => { c.Spawn(x, y, "start", 1); };
-            r.legend['B'] = (c, x, y) =>
-            {
-                c.Rest(c.Cell(x, y), Ctx.P0("Prop_Bench"), "m15_rest", "RestBench", null);
-                c.Spawn(x + 1, y, "rest_seat", -1);
-                c.Actor(x, y, "venelle_rest", "venelle", 1, "venelle_bench", "c3_joined", "venelle_dead", "Sit", -0.4f);
-                c.Decor(c.Cell(x, y) + new Vector2(0.6f, 0.4f), Ctx.P0("Prop_Water"), 3, 1, "Water");
-            };
+            var g = new Grid(30, 10);
+            g.Rect(0, 0, 29, 0, '#').Rect(0, 0, 0, 9, '#').Rect(29, 0, 29, 9, '#').Rect(0, 9, 29, 9, '#');
+            g.Rect(0, 5, 0, 8, '.').Rect(29, 5, 29, 8, '.');
+            var r = R("M15", "M15_ObservationLounge", "상자가 있는 방", Theme.Lab, g.Rows());
+            r.ambience = "amb_lab_dark";
+            r.layers = c => EWSceneBuilder.LabLayers(c, 1);
             r.extra = c =>
             {
-                c.BubbleZone(5, 2, 8, 10, "bench");
-                c.BubbleZone(13, 2, 15, 10, "fork");
-                c.BubbleZone(16, 6, 18, 10, "ladder");
-                c.BubbleZone(19, 9, 21, 10, "low_ceiling");
-                c.PowerLinePair("M15_line", 34, 10, 42, 10, new[] { c.Cell(35, 5), c.Cell(41, 5) });
-                c.Inspect(c.Cell(45, 10), Ctx.P0("Prop_Door"), "m15_lift_sign", "c3_lift_sign", order: -3, prompt: "표지판");
-                // 2026-11-15 (4장 연결): 시연 종료 대신 실제 출구 → 화물 승강장. 돌아올 때 도착 지점.
-                c.Exit(49, 1, 49, 10, "M16", "start", requireFlag: "c3_boss_done", blockedDialogue: "sys_locked");
-                c.Spawn(47, 10, "from_lift", -1);
-                c.EventZone(33, 1, 34, 10, "m15_gap_look");
-                c.Exit(0, 2, 0, 10, "M13", "from_rest");
+                float floor = c.H - 9;
+                c.Spawn(2, 8, "start", 1);
+                c.Spawn(27, 8, "from_rush", -1);
+                c.Spawn(13, 8, "box", -1);
+                // 적당한 상자 (베넬을 앉히는 곳)
+                c.Decor(new Vector2(11.5f, floor), Ctx.S("S_CrateS"), -1, 1, "Box");
+                c.Actor(11, 8, "venelle_box", "venelle", 1, "show_venelle_box", "hide_venelle_box", "d_box_done", "Sit", 0f);
+                foreach (var x in new[] { 6f, 20f }) c.BgBox(x, floor);
+                c.WorkLamp(new Vector2(12f, floor + 4.6f), null, 2.8f);
+                LExit(c, "M15.west", 0, 5, 0, 8);
+                LExit(c, "M15.east", 29, 5, 29, 8);
             };
             return r;
         }

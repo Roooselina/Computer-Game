@@ -8,7 +8,7 @@ namespace EW
     /// 건물 배치 데이터 (Resources/EW/world_layout.json, 2026-11-15).
     /// 맵 고유 ID·표시 이름·장·구역·층, 출입구 ID → 도착 맵·스폰, 잠금·봉쇄 조건, 정상 진행의 다음 맵 후보,
     /// 장면 링크(출구가 아닌 사건으로 넘어가는 연결), 사라진 맵의 안전 지점 매핑, 공간 의존 대사 목록, 검수용 주요 사건.
-    /// 지금의 연결은 GDD 기준 임시 배치다 — 도면이 오면 이 파일과 방 정의를 함께 고친다 (Docs/BUILDING_LAYOUT_GUIDE.md).
+    /// 지금의 연결은 GDD 기준 임시 배치다 — 도면이 오면 이 파일과 방 정의를 함께 고친다 (Docs/가이드/BUILDING_LAYOUT_GUIDE.md).
     /// 이 파일만 바꾼다고 맵 지형·대사·연출이 자동으로 바뀌지는 않는다.
     /// </summary>
     public class WorldLayout
@@ -39,7 +39,17 @@ namespace EW
             public string[] items = new string[0];
             /// <summary>저장 필드 지정: friendRoute=flee, reunionChoice=hand, lacrimosaResult=subdued, wasteResult=repair, limitReleases=N, shelter+그룹</summary>
             public string[] sets = new string[0];
+            /// <summary>2026-11-28 6차 6번: 이 프리셋에서 시작하면 재생되는 연출 id (검수 프리셋 누락 검사, PresetCoverageTests).</summary>
+            public string[] covers = new string[0];
+            /// <summary>2026-11-28 6차 6번: 연출 시작점 프리셋. 비어 있지 않으면 베넬 상태까지 적용한 뒤 플래그를 이 목록으로 바꾼다 (루트에서 그 연출이 시작된 순간의 플래그).</summary>
+            public string[] flagsAfter = new string[0];
+            /// <summary>연출 시작점 프리셋: 플래그를 바꾼 뒤 베넬 상태 (ally / apart / downed / dead). 비어 있으면 그대로.</summary>
+            public string venelleAfter;
+            /// <summary>이 프리셋으로 이동할 때 미리 정해 두는 선택지 답 (차례대로). 연출 뒤 선택에 따라 나오는 연출을 바로 보려고.</summary>
+            public int[] choices = new int[0];
             public string before;           // 이 사건 전 단계의 사건 id (선행 상태를 이어 붙인다)
+            /// <summary>2026-11-26 플레이 메모 C1: 도착한 뒤 실행할 사건 (rv_win: 전투를 바로 이겨 전투 직후 대사와 연출부터 본다).</summary>
+            public string run;
         }
         [Serializable] class File
         {

@@ -8,7 +8,7 @@ ELECTRIC WORLD: LAST LIGHT - 임시 스탠딩 일러스트 생성기.
 
 실행: python Tools/portrait_gen.py   (Pillow 필요, Windows 맑은 고딕 글꼴 사용)
 출력: Assets/Game/Art/Portraits/<인물>_<표정>.png  (600×900, 투명 배경, 발 대신 허리 아래가 잘린 반신)
-규격: Docs/ART_REQUESTS.md 의 '스탠딩' 항목.
+규격: Docs/가이드/Character_Replacement_Guide.md.
 """
 import os
 from PIL import Image, ImageDraw, ImageFont
