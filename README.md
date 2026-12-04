@@ -79,26 +79,3 @@
 | Dodge | `Assets/Scenes/SampleScene.unity` |
 | Zombie Survivor | `Assets/Scenes/Main.unity` |
 | Term Project | `Assets/Game/Scenes/Title.unity` |
-
-## 저장소 구조
-
-```
-Computer-Game/
-├── README.md           ← 이 문서
-├── .gitignore          ← 모든 프로젝트 공통 (Library, Temp, Build 등 제외)
-├── .gitattributes
-├── UniRun/             ← 1번 프로젝트
-├── Dodge/              ← 2번 프로젝트
-├── W10_Zombie-start/   ← 3번 프로젝트 Zombie Survivor
-└── Term Project/       ← 4번 프로젝트 ELECTRIC WORLD: LAST LIGHT
-```
-
-각 프로젝트 폴더에는 `Assets/`, `Packages/`, `ProjectSettings/`, `README.md`가 있습니다.
-
-## 프로젝트 추가 방법
-
-1. 저장소 최상위에 게임 이름의 새 폴더를 만들고 Unity 프로젝트의 `Assets/`, `Packages/`, `ProjectSettings/`를 복사합니다.
-   - `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `Build/`, `Builds/`는 최상위 `.gitignore`가 자동으로 제외합니다.
-2. 프로젝트 폴더에 `README.md`를 작성합니다.
-3. 이 문서의 **프로젝트 목록** 표에 한 줄을 추가합니다.
-4. `git add <폴더>` → `git commit` → `git push`
