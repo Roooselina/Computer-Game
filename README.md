@@ -17,7 +17,7 @@
 |---|---|---|---|---|
 | 1 | **UniRun** | 2D 러너 (Classic + Adventure) | 6000.6.4f1 | [`UniRun/`](UniRun/) |
 | 2 | **Dodge** | 3D 탄알 피하기 (쉴드 · 랭킹) | 6000.6.0f1 | [`Dodge/`](Dodge/) |
-| 3 | **ELECTRIC WORLD: LAST LIGHT** | 2D 횡스크롤 실시간 스텔스 액션 | 6000.6.x | [`Project_03/`](Project_03/) |
+| 3 | **ELECTRIC WORLD: LAST LIGHT** | 2D 횡스크롤 실시간 스텔스 액션 | 6000.6.0f1 | [`Term Project/`](Term%20Project/) |
 
 ### 1. UniRun
 
@@ -37,6 +37,18 @@
 - **추가**: 쉴드(Space, 3초 무적 + 5초 쿨다운), 메인 메뉴, 최고 점수 및 Top 3 랭킹 저장, ESC 일시정지 메뉴, 2단계 피격 연출(파티클 · 화면 Flash · 카메라 흔들림 · Hit Stop · 사운드)
 
 자세한 내용은 [Dodge/README.md](Dodge/README.md)를 참고하세요.
+
+### 3. ELECTRIC WORLD: LAST LIGHT (Term Project)
+
+루가 전기 능력으로 연구시설을 탐색하고 탈출하는 2D 픽셀아트 사이드뷰 SF 액션 어드벤처입니다.
+
+- **조작**: 이동, 점프, 대시, 전기 기술(Q / E / R / F)
+- **스토리**: 선택에 따라 달라지는 베넬의 세 경로와 공통 결말, 월드 데이터에 등록한 맵 42개
+- **전투**: 공격 범위를 미리 표시하는 보스전, 일부 보스에 학습한 AI(v1) 적용
+- **Windows 빌드**: `Term Project/Builds/Windows/ElectricWorld_LastLight.exe`
+  - 용량이 큰 파일 하나는 Git LFS로 관리합니다. [Git LFS](https://git-lfs.com/)를 설치한 뒤 Clone해야 빌드가 실행됩니다.
+
+자세한 내용은 [Term Project/README.md](Term%20Project/README.md)와 [텀프로젝트 보고서](Term%20Project/Docs/텀프로젝트_보고서_최종.pptx)를 참고하세요.
 
 ## 실행 방법
 
@@ -70,12 +82,13 @@ Computer-Game/
 │   ├── ProjectSettings/
 │   ├── Documentation/
 │   └── README.md
-├── Project_03/      ← 3번 프로젝트 ELECTRIC WORLD: LAST LIGHT (독립 Unity 프로젝트)
-│   ├── Assets/
-│   ├── Packages/
-│   ├── ProjectSettings/
-│   ├── Docs/
-│   └── README.md
+└── Term Project/    ← 3번 프로젝트 ELECTRIC WORLD: LAST LIGHT (독립 Unity 프로젝트)
+    ├── Assets/
+    ├── Packages/
+    ├── ProjectSettings/
+    ├── Builds/
+    ├── Docs/
+    └── README.md
 ```
 
 ## 향후 프로젝트 추가 방법

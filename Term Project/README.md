@@ -33,6 +33,7 @@ Windows Build Support가 설치된 같은 버전의 Unity에서 Build Profiles�
 
 | 문서 | 내용 |
 |---|---|
+| [텀프로젝트 보고서](Docs/텀프로젝트_보고서_최종.pptx) | 최종 개발 보고서 (PPT) |
 | [GDD](Docs/GDD.md) | 게임 기획서 |
 | [설정/스토리](Docs/설정/스토리) | 스토리 원문([NOTES_STORY](Docs/설정/스토리/NOTES_STORY.md)), 스토리 기획서, 연출 참고, 스케치 |
 | [설정/캐릭터](Docs/설정/캐릭터) | 인물별 디자인·색상 레퍼런스 |
