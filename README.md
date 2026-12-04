@@ -1,6 +1,6 @@
 # 컴퓨터 게임
 
-> 컴퓨터 게임 텀프로젝트 통합 저장소
+> 컴퓨터 게임 과목의 Unity 프로젝트 통합 저장소
 
 | 항목 | 내용 |
 |---|---|
@@ -8,7 +8,7 @@
 | 학기 | 4학년 2학기 |
 | 엔진 | Unity (프로젝트별 버전은 아래 표 참고) |
 
-이 저장소는 컴퓨터 게임 과목에서 진행하는 여러 텀프로젝트를 한곳에서 관리합니다.
+컴퓨터 게임 과목에서 진행한 Unity 프로젝트를 한곳에서 관리합니다.
 각 프로젝트는 **자기 폴더 안에 `Assets/`, `Packages/`, `ProjectSettings/`를 따로 가지는 독립된 Unity 프로젝트**이므로 서로 영향을 주지 않습니다.
 
 ## 프로젝트 목록
@@ -17,7 +17,8 @@
 |---|---|---|---|---|
 | 1 | **UniRun** | 2D 러너 (Classic + Adventure) | 6000.6.4f1 | [`UniRun/`](UniRun/) |
 | 2 | **Dodge** | 3D 탄알 피하기 (쉴드 · 랭킹) | 6000.6.0f1 | [`Dodge/`](Dodge/) |
-| 3 | **ELECTRIC WORLD: LAST LIGHT** | 2D 횡스크롤 실시간 스텔스 액션 | 6000.6.0f1 | [`Term Project/`](Term%20Project/) |
+| 3 | **Zombie Survivor** | 3D 좀비 서바이벌 슈터 | 6000.6.4f1 | [`W10_Zombie-start/`](W10_Zombie-start/) |
+| 4 | **ELECTRIC WORLD: LAST LIGHT** (Term Project) | 2D 횡스크롤 실시간 스텔스 액션 | 6000.6.0f1 | [`Term Project/`](Term%20Project/) |
 
 ### 1. UniRun
 
@@ -38,63 +39,66 @@
 
 자세한 내용은 [Dodge/README.md](Dodge/README.md)를 참고하세요.
 
-### 3. ELECTRIC WORLD: LAST LIGHT (Term Project)
+### 3. Zombie Survivor
+
+카메라를 기준으로 이동하면서 좀비 웨이브를 상대하는 싱글플레이 3D 서바이벌 슈터입니다.
+
+- **조작**: WASD 이동, 마우스 조준과 사격, R 재장전, G 수류탄, Space 회피 대시, ESC 일시정지
+- **전투**: 일반 · 고속 · 중장갑 좀비, NavMesh 추적과 근접 공격, 거리별 폭발 피해를 주는 수류탄
+- **기타**: 체력팩 · 탄약팩 · 코인 · 수류탄팩 획득, HUD, 마우스 감도 설정
+
+자세한 내용은 [W10_Zombie-start/README.md](W10_Zombie-start/README.md)를 참고하세요.
+
+### 4. ELECTRIC WORLD: LAST LIGHT (Term Project)
 
 루가 전기 능력으로 연구시설을 탐색하고 탈출하는 2D 픽셀아트 사이드뷰 SF 액션 어드벤처입니다.
 
-- **조작**: 이동, 점프, 대시, 전기 기술(Q / E / R / F)
+- **조작**: A / D 이동, Space 점프와 상호작용, A / D 두 번으로 대시, Q / E / R / F 전기 기술
 - **스토리**: 선택에 따라 달라지는 베넬의 세 경로와 공통 결말, 월드 데이터에 등록한 맵 42개
 - **전투**: 공격 범위를 미리 표시하는 보스전, 일부 보스에 학습한 AI(v1) 적용
 - **Windows 빌드**: `Term Project/Builds/Windows/ElectricWorld_LastLight.exe`
-  - 용량이 큰 파일 하나는 Git LFS로 관리합니다. [Git LFS](https://git-lfs.com/)를 설치한 뒤 Clone해야 빌드가 실행됩니다.
 
 자세한 내용은 [Term Project/README.md](Term%20Project/README.md)와 [텀프로젝트 보고서](Term%20Project/Docs/텀프로젝트_보고서_최종.pptx)를 참고하세요.
 
 ## 실행 방법
 
-1. 저장소를 Clone합니다.
+1. [Git LFS](https://git-lfs.com/)를 설치합니다. Term Project의 Windows 빌드에 있는 대용량 파일을 받을 때 필요합니다.
+2. 저장소를 Clone합니다.
    ```bash
    git clone https://github.com/Roooselina/Computer-Game.git
    ```
-2. **Unity Hub** → **Add** → **Add project from disk** → 실행할 프로젝트 폴더(예: `Computer-Game/UniRun`)를 선택합니다.
+3. **Unity Hub** → **Add** → **Add project from disk** → 실행할 프로젝트 폴더(예: `Computer-Game/UniRun`)를 선택합니다.
    - 저장소 최상위 폴더가 아니라 **각 프로젝트 폴더**를 선택해야 합니다.
-3. 프로젝트에 맞는 Unity 버전(위 표)을 설치해 엽니다.
+4. 프로젝트에 맞는 Unity 버전(위 표)을 설치해 엽니다.
    - 처음 열 때 `Library/`를 새로 만들고 패키지를 받으므로 몇 분 걸릴 수 있습니다.
-4. 프로젝트별 README의 안내에 따라 씬을 열고 ▶ Play를 누릅니다.
+5. 아래 시작 씬을 열고 Play를 누릅니다.
+
+| 프로젝트 | 시작 씬 |
+|---|---|
+| UniRun | `Assets/Scenes/Main.unity` (Classic), `Assets/Scenes/Adventure.unity` (확장판) |
+| Dodge | `Assets/Scenes/SampleScene.unity` |
+| Zombie Survivor | `Assets/Scenes/Main.unity` |
+| Term Project | `Assets/Game/Scenes/Title.unity` |
 
 ## 저장소 구조
 
 ```
 Computer-Game/
-├── README.md        ← 이 문서
-├── .gitignore       ← 모든 프로젝트 공통 (Library, Temp, Build 등 제외)
+├── README.md           ← 이 문서
+├── .gitignore          ← 모든 프로젝트 공통 (Library, Temp, Build 등 제외)
 ├── .gitattributes
-├── UniRun/          ← 1번 프로젝트 (독립 Unity 프로젝트)
-│   ├── Assets/
-│   ├── Packages/
-│   ├── ProjectSettings/
-│   ├── Tools/
-│   ├── Documentation/
-│   └── README.md
-├── Dodge/           ← 2번 프로젝트 (독립 Unity 프로젝트)
-│   ├── Assets/
-│   ├── Packages/
-│   ├── ProjectSettings/
-│   ├── Documentation/
-│   └── README.md
-└── Term Project/    ← 3번 프로젝트 ELECTRIC WORLD: LAST LIGHT (독립 Unity 프로젝트)
-    ├── Assets/
-    ├── Packages/
-    ├── ProjectSettings/
-    ├── Builds/
-    ├── Docs/
-    └── README.md
+├── UniRun/             ← 1번 프로젝트
+├── Dodge/              ← 2번 프로젝트
+├── W10_Zombie-start/   ← 3번 프로젝트 Zombie Survivor
+└── Term Project/       ← 4번 프로젝트 ELECTRIC WORLD: LAST LIGHT
 ```
 
-## 향후 프로젝트 추가 방법
+각 프로젝트 폴더에는 `Assets/`, `Packages/`, `ProjectSettings/`, `README.md`가 있습니다.
 
-1. 저장소 최상위에 새 폴더(예: `Project_02/`, 또는 게임 이름)를 만들고 Unity 프로젝트의 `Assets/`, `Packages/`, `ProjectSettings/`를 복사합니다.
-   - `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `Build/`는 최상위 `.gitignore`가 자동으로 제외합니다.
+## 프로젝트 추가 방법
+
+1. 저장소 최상위에 게임 이름의 새 폴더를 만들고 Unity 프로젝트의 `Assets/`, `Packages/`, `ProjectSettings/`를 복사합니다.
+   - `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `Build/`, `Builds/`는 최상위 `.gitignore`가 자동으로 제외합니다.
 2. 프로젝트 폴더에 `README.md`를 작성합니다.
 3. 이 문서의 **프로젝트 목록** 표에 한 줄을 추가합니다.
 4. `git add <폴더>` → `git commit` → `git push`
